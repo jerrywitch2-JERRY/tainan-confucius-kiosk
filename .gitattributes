@@ -1,0 +1,29 @@
+# Auto-detect text files and normalize line endings across macOS & Windows
+* text=auto
+
+# Windows launchers MUST keep CRLF line endings
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# macOS / Unix scripts and source code use LF
+*.command text eol=lf
+*.sh text eol=lf
+*.rb text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+
+# Binary heritage media, fonts, and audio assets (prevent line-ending corruption)
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.svg text eol=lf
+*.otf binary
+*.ttf binary
+*.mp3 binary
+*.m4a binary
+*.wav binary

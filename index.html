@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>全臺首學・臺南孔廟｜看見古禮的透明視界 55吋透明OLED多模態互動系統</title>
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/oled-layout.css" />
+  <link rel="stylesheet" href="./styles/animations.css" />
+</head>
+<body class="bg-mode-pure">
+  <div id="workspace-shell">
+    <!-- 55" 9:16 Transparent OLED Kiosk Frame -->
+    <main id="kiosk-bezel" aria-label="臺南孔廟 55 吋透明 OLED 互動屏幕">
+      <!-- Top Sensor Bar (1860-1880mm: Camera + Dual-Array Beamforming Mic) -->
+      <div class="sensor-bar" title="頂部感測列 (1860-1880mm)：廣角鏡頭 0.8-2.0m ＋ 雙陣列波束成形麥克風 0.5-1.2m">
+        <span class="sensor-dot sensor-mic" aria-hidden="true"></span>
+        <span class="sensor-cam" aria-hidden="true"><i></i></span>
+        <span class="sensor-dot sensor-mic" aria-hidden="true"></span>
+        <span class="sensor-status-pill" id="sensor-status-pill">JETSON EDGE · ZERO-STORAGE</span>
+      </div>
+
+      <!-- 9:16 Transparent OLED Active Area (680.4 × 1209.6 mm) -->
+      <section id="oled-stage" data-state="S0_IDLE">
+        <!-- Real-Scene Optical Penetration Simulation Layer (Pure #000000 by default for real Transparent OLED) -->
+        <div id="optical-backdrop" aria-hidden="true">
+          <div class="backdrop-layer backdrop-dacheng"></div>
+          <div class="backdrop-glass-sheen"></div>
+        </div>
+
+        <!-- Global Top Navigation Bar (State 4+) -->
+        <header id="global-topbar" class="topbar hidden">
+          <button id="btn-global-back" class="pill-btn pill-red" type="button">
+            <span class="arrow">←</span>
+            <span id="label-global-back">返回</span>
+          </button>
+
+          <div id="topbar-center-badge" class="topbar-badge hidden"></div>
+
+          <div class="topbar-right-group">
+            <button id="btn-ask-liho" class="pill-btn pill-gold-mini" type="button" title="問問禮虎 AI 智慧導覽">
+              <span>🎙</span>
+              <span id="label-ask-liho">問問禮虎</span>
+            </button>
+            <button id="btn-voice-mute" class="pill-btn pill-icon-only" type="button" title="開關禮虎語音旁白" aria-label="切換禮虎語音靜音">
+              🔊
+            </button>
+            <div class="lang-dropdown-wrap">
+              <button id="btn-lang-pill" class="pill-btn pill-red lang-pill" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span id="label-current-lang">繁體中文</span>
+                <span class="caret">▾</span>
+              </button>
+              <div id="lang-menu" class="lang-menu hidden" role="listbox">
+                <button type="button" data-lang="zh-TW" class="lang-opt active">繁體中文</button>
+                <button type="button" data-lang="en" class="lang-opt">English</button>
+                <button type="button" data-lang="ja" class="lang-opt">日本語</button>
+                <button type="button" data-lang="ko" class="lang-opt">한국어</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Shared-Element Persistent Hero Li-Ho (State 2 -> State 3 -> State 4) -->
+        <div id="shared-liho-layer" class="shared-liho pos-hidden" aria-hidden="true">
+          <img id="shared-liho-img" src="./assets/liho/welcome-arms.png" alt="禮虎 Li-Ho" />
+        </div>
+
+        <!-- Main Dynamic Screen Viewport (Zero White-Flash Pure Black Layer) -->
+        <div id="screen-viewport" class="screen-viewport"></div>
+
+        <!-- Ergonomic Height Rulers Overlay (Toggleable from Simulator) -->
+        <div id="ergonomic-overlay" class="ergonomic-overlay hidden" aria-hidden="true">
+          <div class="ergo-zone ergo-visual">
+            <span class="ergo-tag">1860 mm 頂部感測 / 上方視覺資訊區 (38%)</span>
+          </div>
+          <div class="ergo-zone ergo-touch">
+            <span class="ergo-tag">1400 mm ─ 中段黃金觸控區 (41%｜成人與國小中年級友善)</span>
+          </div>
+          <div class="ergo-zone ergo-companion">
+            <span class="ergo-tag">900 mm ─ 下方狀態與禮虎陪伴區 (21%)</span>
+            <span class="ergo-tag-bottom">651 mm 螢幕底緣離地高度</span>
+          </div>
+        </div>
+
+        <!-- 45s Idle Auto-Reset Warning Overlay -->
+        <div id="idle-warning-overlay" class="idle-overlay hidden" role="dialog" aria-modal="true">
+          <div class="glass-card idle-card">
+            <img src="./assets/liho/wave.png" alt="禮虎提醒" class="idle-liho" />
+            <h3 id="idle-title">您還在嗎？</h3>
+            <p id="idle-desc">系統將於 <strong id="idle-countdown">10</strong> 秒後自動復歸並清除暫存影像</p>
+            <button id="btn-idle-stay" class="cta-btn cta-red" type="button">繼續探索</button>
+          </div>
+        </div>
+
+        <!-- Global Li-Ho Live Narration Mini-Player (Pause / Resume / Replay / Close) -->
+        <div id="liho-subtitle-bar" class="liho-subtitle-bar hidden" role="status" aria-live="polite">
+          <img src="./assets/liho/standard.png" alt="禮虎旁白" class="sub-avatar" />
+          <div class="sub-body">
+            <div class="sub-meta">
+              <span class="sub-name" id="sub-status-label">禮虎 Li-Ho 解說中</span>
+              <div class="eq-bars playing sub-eq" id="sub-eq-bars" aria-hidden="true">
+                <span class="eq-bar"></span><span class="eq-bar"></span>
+                <span class="eq-bar"></span><span class="eq-bar"></span>
+              </div>
+            </div>
+            <p id="liho-subtitle-text" class="sub-text"></p>
+            <div class="sub-progress-track">
+              <div id="sub-progress-fill" class="sub-progress-fill"></div>
+            </div>
+          </div>
+          <div class="sub-controls">
+            <button id="btn-sub-pause" class="sub-ctrl-btn primary" type="button" title="暫停或繼續語音" aria-label="暫停或繼續語音">⏸</button>
+            <button id="btn-sub-replay" class="sub-ctrl-btn" type="button" title="重聽" aria-label="重聽這段導覽">↻</button>
+            <button id="btn-sub-stop" class="sub-ctrl-btn" type="button" title="關閉語音" aria-label="停止並關閉語音">✕</button>
+          </div>
+        </div>
+
+        <!-- Ask Li-Ho AI Cultural Concierge Modal Overlay -->
+        <div id="ai-concierge-overlay" class="ai-overlay hidden" role="dialog" aria-modal="true" aria-label="問問禮虎 AI 智慧導覽"></div>
+
+        <!-- Toast Feedback -->
+        <div id="kiosk-toast" class="kiosk-toast hidden" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- Bottom Hardware Stand Caption -->
+      <div class="bezel-footer">
+        <img src="./assets/brand/logo-white-red.png" alt="全臺首學 臺南孔廟 禮虎" class="bezel-logo" />
+        <span class="bezel-spec">55" Transparent OLED · 9:16 · 離地 651 mm</span>
+      </div>
+    </main>
+
+    <!-- Collapsible Hardware & Transparent OLED Simulator Panel (Outside 9:16 Screen) -->
+    <aside id="simulator-panel" class="sim-panel" aria-label="硬體感測與透明OLED模擬器"></aside>
+
+    <!-- Floating Re-open Button when Simulator is Collapsed -->
+    <button id="btn-open-sim" class="btn-open-sim hidden" type="button" title="開啟硬體與透明OLED模擬控制台">
+      ⚙ 模擬控制台
+    </button>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

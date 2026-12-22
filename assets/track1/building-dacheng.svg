@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680">
+  <defs>
+    <!-- Soft Warm Golden OLED Ambient Glow -->
+    <radialGradient id="oledHalo" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#f5c96e" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#c85a32" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Warm Terracotta Tile Roof Gradients (matching 05-temple-map.jpg) -->
+    <linearGradient id="roofTerracotta" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e88a4f"/>
+      <stop offset="45%" stop-color="#cf6634"/>
+      <stop offset="100%" stop-color="#9e3d21"/>
+    </linearGradient>
+    <linearGradient id="roofTerracottaLower" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#df7a42"/>
+      <stop offset="60%" stop-color="#bf5528"/>
+      <stop offset="100%" stop-color="#8b3119"/>
+    </linearGradient>
+    <linearGradient id="ridgeCream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8ebd2"/>
+      <stop offset="50%" stop-color="#d8c3a0"/>
+      <stop offset="100%" stop-color="#9c8669"/>
+    </linearGradient>
+    <linearGradient id="vermilionWall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c8352d"/>
+      <stop offset="55%" stop-color="#9c221d"/>
+      <stop offset="100%" stop-color="#691412"/>
+    </linearGradient>
+    <linearGradient id="pillarRed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c1816"/>
+      <stop offset="35%" stop-color="#d43c32"/>
+      <stop offset="70%" stop-color="#a8231e"/>
+      <stop offset="100%" stop-color="#5d110f"/>
+    </linearGradient>
+    <linearGradient id="sanctuaryGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c150c"/>
+      <stop offset="55%" stop-color="#5a2b14"/>
+      <stop offset="100%" stop-color="#1e0d08"/>
+    </linearGradient>
+    <linearGradient id="goldLeaf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff0b3"/>
+      <stop offset="50%" stop-color="#e5b95c"/>
+      <stop offset="100%" stop-color="#a47524"/>
+    </linearGradient>
+    <linearGradient id="jadeDragon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c7e89b"/>
+      <stop offset="50%" stop-color="#689b55"/>
+      <stop offset="100%" stop-color="#355a30"/>
+    </linearGradient>
+    <linearGradient id="sandstoneTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2e4ca"/>
+      <stop offset="100%" stop-color="#cbb490"/>
+    </linearGradient>
+    <linearGradient id="sandstoneFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c49468"/>
+      <stop offset="100%" stop-color="#8b5d3c"/>
+    </linearGradient>
+    <linearGradient id="railRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bf4932"/>
+      <stop offset="100%" stop-color="#7c281a"/>
+    </linearGradient>
+    <filter id="warmEdgeGlow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#f5c96e" flood-opacity="0.34"/>
+    </filter>
+    <!-- Repeating Roof Tile Pattern -->
+    <pattern id="tileRibs" width="16" height="40" patternUnits="userSpaceOnUse">
+      <line x1="2" y1="0" x2="2" y2="40" stroke="#5c2112" stroke-width="1.6" opacity="0.62"/>
+      <line x1="8" y1="0" x2="8" y2="40" stroke="#ffd49c" stroke-width="1.2" opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <!-- Subtle Floating Halo (Transparent OLED - NO box background!) -->
+  <ellipse cx="500" cy="360" rx="445" ry="260" fill="url(#oledHalo)"/>
+
+  <g filter="url(#warmEdgeGlow)" stroke="#2b1710" stroke-linejoin="round" stroke-linecap="round">
+
+    <!-- ==================== 1. ROOF RIDGE ORNAMENTS ==================== -->
+    <!-- Twin Tongtian Columns (通天筒 / 藏經筒) — Left (284, 152) & Right (716, 152) -->
+    <g id="feature-tongtian">
+      <!-- Left Tongtian Column -->
+      <rect x="275" y="128" width="18" height="46" rx="3" fill="url(#roofTerracotta)" stroke-width="2.2"/>
+      <ellipse cx="284" cy="128" rx="9.5" ry="4" fill="#ffe0a8" stroke-width="1.8"/>
+      <rect x="272" y="138" width="24" height="5" rx="2" fill="url(#goldLeaf)" stroke-width="1.4"/>
+      <rect x="272" y="160" width="24" height="5" rx="2" fill="url(#goldLeaf)" stroke-width="1.4"/>
+      <!-- Right Tongtian Column -->
+      <rect x="707" y="128" width="18" height="46" rx="3" fill="url(#roofTerracotta)" stroke-width="2.2"/>
+      <ellipse cx="716" cy="128" rx="9.5" ry="4" fill="#ffe0a8" stroke-width="1.8"/>
+      <rect x="704" y="138" width="24" height="5" rx="2" fill="url(#goldLeaf)" stroke-width="1.4"/>
+      <rect x="704" y="160" width="24" height="5" rx="2" fill="url(#goldLeaf)" stroke-width="1.4"/>
+    </g>
+
+    <!-- Central Nine-Tier Pagoda & Twin Dragons (雙龍護塔 / 九層寶塔) — Center (500, 132) -->
+    <g id="feature-pagoda">
+      <!-- Left Dragon (facing pagoda) -->
+      <path d="M 342 184 C 344 156, 366 146, 382 162 C 396 176, 412 178, 424 158 C 434 142, 452 146, 464 162 L 456 172 C 446 160, 436 162, 428 174 C 414 192, 392 190, 376 174 C 366 164, 356 170, 355 186 Z" fill="url(#jadeDragon)" stroke-width="2"/>
+      <circle cx="456" cy="158" r="7" fill="url(#jadeDragon)" stroke-width="1.8"/>
+      <circle cx="458" cy="156" r="1.8" fill="#ffe89c" stroke="none"/>
+      <path d="M 462 154 L 471 151 M 462 161 L 470 163" stroke="#ffe49c" stroke-width="1.6"/>
+      <!-- Right Dragon (facing pagoda) -->
+      <path d="M 658 184 C 656 156, 634 146, 618 162 C 604 176, 588 178, 576 158 C 566 142, 548 146, 536 162 L 544 172 C 554 160, 564 162, 572 174 C 586 192, 608 190, 624 174 C 634 164, 644 170, 645 186 Z" fill="url(#jadeDragon)" stroke-width="2"/>
+      <circle cx="544" cy="158" r="7" fill="url(#jadeDragon)" stroke-width="1.8"/>
+      <circle cx="542" cy="156" r="1.8" fill="#ffe89c" stroke="none"/>
+      <path d="M 538 154 L 529 151 M 538 161 L 530 163" stroke="#ffe49c" stroke-width="1.6"/>
+      <!-- Nine-Tier Pagoda (九層寶塔) -->
+      <line x1="500" y1="68" x2="500" y2="86" stroke="#ffe49c" stroke-width="2.6"/>
+      <circle cx="500" cy="70" r="4" fill="url(#goldLeaf)" stroke-width="1.4"/>
+      <polygon points="484,186 516,186 512,175 488,175" fill="url(#goldLeaf)" stroke-width="1.6"/>
+      <polygon points="485,175 515,175 511,165 489,165" fill="url(#ridgeCream)" stroke-width="1.5"/>
+      <polygon points="486,165 514,165 510,155 490,155" fill="url(#goldLeaf)" stroke-width="1.5"/>
+      <polygon points="487,155 513,155 509,145 491,145" fill="url(#ridgeCream)" stroke-width="1.5"/>
+      <polygon points="489,145 511,145 508,135 492,135" fill="url(#goldLeaf)" stroke-width="1.4"/>
+      <polygon points="490,135 510,135 507,125 493,125" fill="url(#ridgeCream)" stroke-width="1.4"/>
+      <polygon points="491,125 509,125 506,115 494,115" fill="url(#goldLeaf)" stroke-width="1.4"/>
+      <polygon points="493,115 507,115 505,105 495,105" fill="url(#ridgeCream)" stroke-width="1.4"/>
+      <polygon points="494,105 506,105 500,86" fill="url(#goldLeaf)" stroke-width="1.5"/>
+    </g>
+
+    <!-- ==================== 2. UPPER DOUBLE-EAVE ROOF (重檐歇山) ==================== -->
+    <!-- Upper Main Roof Slope -->
+    <path d="M 250 176 Q 500 202 750 176 L 838 282 Q 500 302 162 282 Z" fill="url(#roofTerracotta)" stroke-width="2.6"/>
+    <path d="M 250 176 Q 500 202 750 176 L 838 282 Q 500 302 162 282 Z" fill="url(#tileRibs)" stroke="none"/>
+
+    <!-- Curved Upper Main Ridge with Swallowtail Ends (燕尾脊) -->
+    <path d="M 218 148 Q 252 178 308 184 Q 500 206 692 184 Q 748 178 782 148 Q 758 190 695 198 Q 500 220 305 198 Q 242 190 218 148 Z" fill="url(#ridgeCream)" stroke-width="2.4"/>
+    <!-- Decorative Ceramic Frieze along Top Ridge -->
+    <path d="M 278 189 Q 500 212 722 189" fill="none" stroke="#e5b95c" stroke-width="3" stroke-dasharray="10 6"/>
+
+    <!-- Sloping Hip Ridges (垂脊) -->
+    <path d="M 255 186 Q 214 242 140 278 Q 176 286 210 276 Q 245 236 270 194 Z" fill="url(#ridgeCream)" stroke-width="2.2"/>
+    <path d="M 745 186 Q 786 242 860 278 Q 824 286 790 276 Q 755 236 730 194 Z" fill="url(#ridgeCream)" stroke-width="2.2"/>
+
+    <!-- Terracotta Roof Owls (屋脊鴟鴞 — 有教無類) perched on both left & right eaves -->
+    <g id="feature-chixiao">
+      <!-- Right Eave Owls (Highlighted Spot at ~82%, 37.5%) -->
+      <g transform="translate(792, 224)">
+        <ellipse cx="0" cy="8" rx="7" ry="10" fill="#e8be74" stroke-width="1.6"/>
+        <circle cx="0" cy="-3" r="6" fill="#f3d28f" stroke-width="1.6"/>
+        <polygon points="-5,-8 -2,-13 0,-7" fill="#d49d4a" stroke-width="1.2"/>
+        <polygon points="5,-8 2,-13 0,-7" fill="#d49d4a" stroke-width="1.2"/>
+        <circle cx="-2.2" cy="-3.5" r="1.4" fill="#2b1710" stroke="none"/>
+        <circle cx="2.2" cy="-3.5" r="1.4" fill="#2b1710" stroke="none"/>
+      </g>
+      <g transform="translate(818, 246)">
+        <ellipse cx="0" cy="8" rx="7.5" ry="10.5" fill="#e8be74" stroke-width="1.6"/>
+        <circle cx="0" cy="-3" r="6.5" fill="#f3d28f" stroke-width="1.6"/>
+        <polygon points="-5,-8 -2,-14 0,-7" fill="#d49d4a" stroke-width="1.2"/>
+        <polygon points="5,-8 2,-14 0,-7" fill="#d49d4a" stroke-width="1.2"/>
+        <circle cx="-2.3" cy="-3.5" r="1.5" fill="#2b1710" stroke="none"/>
+        <circle cx="2.3" cy="-3.5" r="1.5" fill="#2b1710" stroke="none"/>
+      </g>
+      <g transform="translate(844, 265)">
+        <ellipse cx="0" cy="7" rx="6.8" ry="9.5" fill="#e8be74" stroke-width="1.6"/>
+        <circle cx="0" cy="-3" r="5.8" fill="#f3d28f" stroke-width="1.6"/>
+        <polygon points="-4,-8 -2,-12 0,-7" fill="#d49d4a" stroke-width="1.2"/>
+        <polygon points="4,-8 2,-12 0,-7" fill="#d49d4a" stroke-width="1.2"/>
+        <circle cx="-2" cy="-3.2" r="1.3" fill="#2b1710" stroke="none"/>
+        <circle cx="2" cy="-3.2" r="1.3" fill="#2b1710" stroke="none"/>
+      </g>
+      <!-- Symmetrical Left Eave Owls -->
+      <g transform="translate(208, 224)">
+        <ellipse cx="0" cy="8" rx="7" ry="10" fill="#e8be74" stroke-width="1.6"/>
+        <circle cx="0" cy="-3" r="6" fill="#f3d28f" stroke-width="1.6"/>
+        <circle cx="-2.2" cy="-3.5" r="1.4" fill="#2b1710" stroke="none"/>
+        <circle cx="2.2" cy="-3.5" r="1.4" fill="#2b1710" stroke="none"/>
+      </g>
+      <g transform="translate(182, 246)">
+        <ellipse cx="0" cy="8" rx="7.5" ry="10.5" fill="#e8be74" stroke-width="1.6"/>
+        <circle cx="0" cy="-3" r="6.5" fill="#f3d28f" stroke-width="1.6"/>
+        <circle cx="-2.3" cy="-3.5" r="1.5" fill="#2b1710" stroke="none"/>
+        <circle cx="2.3" cy="-3.5" r="1.5" fill="#2b1710" stroke="none"/>
+      </g>
+      <g transform="translate(156, 265)">
+        <ellipse cx="0" cy="7" rx="6.8" ry="9.5" fill="#e8be74" stroke-width="1.6"/>
+        <circle cx="0" cy="-3" r="5.8" fill="#f3d28f" stroke-width="1.6"/>
+        <circle cx="-2" cy="-3.2" r="1.3" fill="#2b1710" stroke="none"/>
+        <circle cx="2" cy="-3.2" r="1.3" fill="#2b1710" stroke="none"/>
+      </g>
+    </g>
+
+    <!-- Upper Eave Fascia Band & Bracket Sets (斗拱) -->
+    <path d="M 185 284 Q 500 302 815 284 L 795 316 Q 500 330 205 316 Z" fill="#631b15" stroke-width="2"/>
+    <path d="M 212 316 Q 500 328 788 316 L 788 344 Q 500 352 212 344 Z" fill="url(#vermilionWall)" stroke-width="2"/>
+
+    <!-- Decorative Painted Frieze & Center Dacheng Hall Plaque (大成殿御匾區) -->
+    <g id="feature-plaque">
+      <rect x="235" y="324" width="530" height="16" rx="2" fill="#26406b" stroke="#e5b95c" stroke-width="1.5"/>
+      <!-- Vertical Imperial Dacheng Hall Plaque -->
+      <rect x="472" y="294" width="56" height="62" rx="4" fill="#8b1419" stroke="url(#goldLeaf)" stroke-width="3.2"/>
+      <rect x="478" y="300" width="44" height="50" rx="2" fill="none" stroke="#f5d484" stroke-width="1.1"/>
+      <text x="500" y="317" text-anchor="middle" fill="#ffe9a6" font-size="14" font-family="serif" font-weight="700" stroke="none">大</text>
+      <text x="500" y="333" text-anchor="middle" fill="#ffe9a6" font-size="14" font-family="serif" font-weight="700" stroke="none">成</text>
+      <text x="500" y="349" text-anchor="middle" fill="#ffe9a6" font-size="14" font-family="serif" font-weight="700" stroke="none">殿</text>
+    </g>
+
+    <!-- ==================== 3. LOWER EAVE ROOF (下檐) ==================== -->
+    <path d="M 192 342 Q 500 354 808 342 L 882 396 Q 500 412 118 396 Z" fill="url(#roofTerracottaLower)" stroke-width="2.6"/>
+    <path d="M 192 342 Q 500 354 808 342 L 882 396 Q 500 412 118 396 Z" fill="url(#tileRibs)" stroke="none"/>
+    <!-- Lower Upturned Eave Tips -->
+    <path d="M 118 396 Q 100 388 94 374 Q 112 384 146 392 Z" fill="url(#ridgeCream)" stroke-width="2"/>
+    <path d="M 882 396 Q 900 388 906 374 Q 888 384 854 392 Z" fill="url(#ridgeCream)" stroke-width="2"/>
+    <!-- Lower Eave Beam Shadow -->
+    <path d="M 155 398 Q 500 412 845 398 L 832 418 Q 500 428 168 418 Z" fill="#511611" stroke-width="2"/>
+
+    <!-- ==================== 4. MAIN SANCTUARY COLONNADE & DOORS ==================== -->
+    <!-- Warm Recessed Hall Interior -->
+    <rect x="206" y="416" width="588" height="122" fill="url(#sanctuaryGlow)" stroke-width="2.2"/>
+    <!-- Subtle Interior Imperial Plaques Glow Inside Sanctuary -->
+    <rect x="444" y="426" width="112" height="22" rx="2" fill="#18120f" stroke="#e5b95c" stroke-width="1.6"/>
+    <text x="500" y="442" text-anchor="middle" fill="#f5d580" font-size="12" font-family="serif" letter-spacing="5" stroke="none">萬世師表</text>
+
+    <!-- Open Lattice Sanctuary Doors (格扇門) -->
+    <g stroke="#d8a956" stroke-width="1.2" opacity="0.72">
+      <rect x="275" y="432" width="66" height="98" fill="#3a1611"/>
+      <rect x="368" y="432" width="76" height="98" fill="#421a13"/>
+      <rect x="556" y="432" width="76" height="98" fill="#421a13"/>
+      <rect x="659" y="432" width="66" height="98" fill="#3a1611"/>
+      <!-- Warm Golden Altar Glow at Center -->
+      <rect x="456" y="456" width="88" height="74" fill="#5e2514"/>
+      <rect x="488" y="472" width="24" height="44" rx="2" fill="#c8102e" stroke="#ffe49c" stroke-width="1.6"/>
+    </g>
+
+    <!-- Vermilion Brick Side Walls -->
+    <rect x="194" y="416" width="46" height="122" fill="url(#vermilionWall)" stroke-width="2.2"/>
+    <rect x="760" y="416" width="46" height="122" fill="url(#vermilionWall)" stroke-width="2.2"/>
+
+    <!-- Six Majestic Vermilion Columns (大成殿紅柱) -->
+    <g fill="url(#pillarRed)" stroke-width="2">
+      <rect x="242" y="414" width="22" height="126"/>
+      <rect x="345" y="416" width="22" height="124"/>
+      <rect x="444" y="418" width="22" height="122"/>
+      <rect x="534" y="418" width="22" height="122"/>
+      <rect x="633" y="416" width="22" height="124"/>
+      <rect x="736" y="414" width="22" height="126"/>
+    </g>
+    <!-- Carved Stone Column Bases (柱礎) -->
+    <g fill="url(#sandstoneTop)" stroke-width="1.6">
+      <ellipse cx="253" cy="540" rx="15" ry="5"/>
+      <ellipse cx="356" cy="540" rx="15" ry="5"/>
+      <ellipse cx="455" cy="540" rx="15" ry="5"/>
+      <ellipse cx="545" cy="540" rx="15" ry="5"/>
+      <ellipse cx="644" cy="540" rx="15" ry="5"/>
+      <ellipse cx="747" cy="540" rx="15" ry="5"/>
+    </g>
+
+    <!-- ==================== 5. CEREMONIAL TERRACE (露臺丹墀 — 六佾舞舞台) ==================== -->
+    <g id="feature-terrace">
+      <!-- Wide Elevated Platform Deck -->
+      <polygon points="154,538 846,538 892,586 108,586" fill="url(#sandstoneTop)" stroke-width="2.4"/>
+      <!-- Platform Front Stone Apron -->
+      <rect x="108" y="586" width="784" height="36" rx="2" fill="url(#sandstoneFront)" stroke-width="2.4"/>
+      <!-- Subtle Paving Tile Grid on Terrace -->
+      <g stroke="#9b7b58" stroke-width="1.1" opacity="0.55">
+        <line x1="250" y1="538" x2="210" y2="586"/>
+        <line x1="370" y1="538" x2="345" y2="586"/>
+        <line x1="630" y1="538" x2="655" y2="586"/>
+        <line x1="750" y1="538" x2="790" y2="586"/>
+        <line x1="132" y1="562" x2="868" y2="562"/>
+      </g>
+      <!-- Left & Right Crimson Carved Balustrade Railings (露臺石欄) -->
+      <g fill="url(#railRed)" stroke-width="1.8">
+        <rect x="148" y="544" width="268" height="30" rx="2"/>
+        <rect x="584" y="544" width="268" height="30" rx="2"/>
+        <!-- Corner Guard Posts with Miniature Stone Lions -->
+        <rect x="138" y="534" width="18" height="46" rx="2"/>
+        <rect x="410" y="534" width="18" height="46" rx="2"/>
+        <rect x="572" y="534" width="18" height="46" rx="2"/>
+        <rect x="844" y="534" width="18" height="46" rx="2"/>
+      </g>
+      <!-- Ornamental Railing Cutouts -->
+      <g fill="#f2e4ca" opacity="0.65" stroke="none">
+        <rect x="166" y="551" width="52" height="15" rx="2"/>
+        <rect x="234" y="551" width="52" height="15" rx="2"/>
+        <rect x="302" y="551" width="52" height="15" rx="2"/>
+        <rect x="366" y="551" width="36" height="15" rx="2"/>
+        <rect x="598" y="551" width="36" height="15" rx="2"/>
+        <rect x="646" y="551" width="52" height="15" rx="2"/>
+        <rect x="714" y="551" width="52" height="15" rx="2"/>
+        <rect x="782" y="551" width="52" height="15" rx="2"/>
+      </g>
+      <!-- Central Ceremonial Stone Staircase (御路階梯) -->
+      <polygon points="426,554 574,554 590,632 410,632" fill="url(#sandstoneTop)" stroke-width="2.2"/>
+      <line x1="422" y1="570" x2="578" y2="570" stroke="#7d593c" stroke-width="1.8"/>
+      <line x1="419" y1="586" x2="581" y2="586" stroke="#7d593c" stroke-width="1.8"/>
+      <line x1="416" y1="602" x2="584" y2="602" stroke="#7d593c" stroke-width="1.8"/>
+      <line x1="413" y1="618" x2="587" y2="618" stroke="#7d593c" stroke-width="1.8"/>
+      <!-- Carved Center Relief Slab (螭陛) -->
+      <polygon points="472,554 528,554 534,632 466,632" fill="#e5d0ad" stroke="#8b5d3c" stroke-width="1.8"/>
+      <path d="M 482 572 Q 500 564 518 572 Q 500 584 482 596 Q 500 606 518 616" fill="none" stroke="#b68742" stroke-width="2.2"/>
+    </g>
+
+  </g>
+</svg>

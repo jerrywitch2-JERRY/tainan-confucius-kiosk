@@ -1,0 +1,89 @@
+/* ==========================================================================
+   全臺首學・臺南孔廟「看見古禮的透明視界」
+   Official CIS Design Tokens & Transparent OLED Optical Variables
+   ========================================================================== */
+
+@font-face {
+  font-family: 'ARShangHaiSong';
+  src: url('../assets/fonts/ARShangHaiSongB5HKLight.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Official CIS Colors (Guidebook p.12 + Transparent OLED High-Contrast Calibration) */
+  --oled-transparent: #000000;
+  --color-temple-red: #C8102E;         /* PANTONE 179C High-Contrast Digital */
+  --color-temple-red-bright: #E82D4A;
+  --color-temple-red-deep: #7B0B1E;
+  --color-indigo: #0047BA;             /* PANTONE 2728C High-Contrast Digital */
+  --color-indigo-bright: #2B6FE3;
+  --color-indigo-deep: #072259;
+  --color-rain-green: #3F8E47;         /* PANTONE 362C 雨豆綠 */
+  --color-neutral-gray: #96999B;       /* PANTONE Cool Gray 7C 中庸灰 */
+  --color-ritual-gold: #E5B95C;        /* 典藏流金光暈 */
+  --color-ritual-gold-soft: rgba(229, 185, 92, 0.55);
+  --color-ivory-text: #FAF6EE;
+  --color-sub-text: #D7D0C4;
+
+  /* Transparent OLED Translucent Glass Surfaces */
+  --glass-dark: rgba(10, 8, 9, 0.78);
+  --glass-dark-strong: rgba(8, 6, 7, 0.88);
+  --glass-red: linear-gradient(135deg, rgba(168, 16, 40, 0.88), rgba(104, 10, 24, 0.92));
+  --glass-indigo: linear-gradient(135deg, rgba(0, 71, 186, 0.88), rgba(10, 38, 98, 0.92));
+  --glass-gold: linear-gradient(135deg, rgba(229, 185, 92, 0.25), rgba(180, 126, 42, 0.2));
+
+  /* Luminous Borders & Glows */
+  --border-red-gold: 1.5px solid rgba(229, 185, 92, 0.65);
+  --glow-red-gold: 0 0 18px rgba(200, 16, 46, 0.42), inset 0 0 12px rgba(229, 185, 92, 0.16);
+  --glow-indigo-gold: 0 0 18px rgba(0, 71, 186, 0.45), inset 0 0 12px rgba(229, 185, 92, 0.16);
+  --glow-gold-strong: 0 0 24px rgba(229, 185, 92, 0.65);
+
+  /* Typography */
+  --font-display: 'ARShangHaiSong', 'Songti TC', 'Noto Serif TC', 'PMingLiU', serif;
+  --font-body: 'PingFang TC', 'Noto Sans TC', 'Hiragino Sans', -apple-system, sans-serif;
+  --font-en: 'Bodoni 72', 'Didot', Georgia, serif;
+
+  /* Global Scholarly Motion Easing */
+  --ease-scholar: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Radii */
+  --radius-card: 2.8cqw;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 20%, #1a181c 0%, #09090b 65%, #000000 100%);
+  color: var(--color-ivory-text);
+  font-family: var(--font-body);
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-ritual-gold);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}

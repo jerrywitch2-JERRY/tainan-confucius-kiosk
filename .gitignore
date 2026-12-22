@@ -1,0 +1,34 @@
+# macOS & External ExFAT Drive Metadata
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Windows System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Secrets & Local Env (Never commit API keys!)
+.env
+.env.*
+*.key
+*.pem
+
+# Python & Tooling Caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor / IDE Local State
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*.log

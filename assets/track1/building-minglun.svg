@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680">
+  <defs>
+    <!-- Soft Warm Golden OLED Ambient Glow -->
+    <radialGradient id="mlHalo" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#f5c96e" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#c85a32" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mlRoof" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e5874d"/>
+      <stop offset="50%" stop-color="#c85d2e"/>
+      <stop offset="100%" stop-color="#96391e"/>
+    </linearGradient>
+    <linearGradient id="mlRidge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#faf0dc"/>
+      <stop offset="55%" stop-color="#d9c6a5"/>
+      <stop offset="100%" stop-color="#9b8466"/>
+    </linearGradient>
+    <linearGradient id="mlWallPlaster" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2e6d0"/>
+      <stop offset="100%" stop-color="#ccb694"/>
+    </linearGradient>
+    <linearGradient id="mlBrickRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c63c30"/>
+      <stop offset="100%" stop-color="#7c1d18"/>
+    </linearGradient>
+    <linearGradient id="mlInterior" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3a1c11"/>
+      <stop offset="45%" stop-color="#5a2e1a"/>
+      <stop offset="100%" stop-color="#2a120a"/>
+    </linearGradient>
+    <linearGradient id="mlTimber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c88d52"/>
+      <stop offset="55%" stop-color="#91572b"/>
+      <stop offset="100%" stop-color="#5c3317"/>
+    </linearGradient>
+    <linearGradient id="mlPillar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6e1613"/>
+      <stop offset="35%" stop-color="#ce3a2e"/>
+      <stop offset="70%" stop-color="#9a201b"/>
+      <stop offset="100%" stop-color="#58100e"/>
+    </linearGradient>
+    <linearGradient id="mlGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff0b6"/>
+      <stop offset="50%" stop-color="#e5b95c"/>
+      <stop offset="100%" stop-color="#9c6d1e"/>
+    </linearGradient>
+    <linearGradient id="mlDaxueScreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c42228"/>
+      <stop offset="60%" stop-color="#98131a"/>
+      <stop offset="100%" stop-color="#690c11"/>
+    </linearGradient>
+    <linearGradient id="mlCourtyard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ecdcc0"/>
+      <stop offset="100%" stop-color="#bda37c"/>
+    </linearGradient>
+    <linearGradient id="mlTree" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#87b261"/>
+      <stop offset="100%" stop-color="#406332"/>
+    </linearGradient>
+    <filter id="mlGlow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#f5c96e" flood-opacity="0.32"/>
+    </filter>
+    <pattern id="mlTiles" width="16" height="40" patternUnits="userSpaceOnUse">
+      <line x1="2" y1="0" x2="2" y2="40" stroke="#5d2213" stroke-width="1.6" opacity="0.6"/>
+      <line x1="8" y1="0" x2="8" y2="40" stroke="#ffd8a4" stroke-width="1.1" opacity="0.26"/>
+    </pattern>
+  </defs>
+
+  <!-- Subtle Floating Halo (100% Pure Transparent OLED) -->
+  <ellipse cx="500" cy="365" rx="450" ry="255" fill="url(#mlHalo)"/>
+
+  <g filter="url(#mlGlow)" stroke="#2b1710" stroke-linejoin="round" stroke-linecap="round">
+
+    <!-- ==================== 1. CLASSICAL CURVED TILE ROOF (明倫堂屋頂) ==================== -->
+    <!-- Side Whitewashed Horse-Back Gables (馬背山牆) -->
+    <path d="M 118 228 Q 145 144 198 148 L 222 280 L 122 280 Z" fill="url(#mlWallPlaster)" stroke-width="2.4"/>
+    <path d="M 882 228 Q 855 144 802 148 L 778 280 L 878 280 Z" fill="url(#mlWallPlaster)" stroke-width="2.4"/>
+
+    <!-- Main Single-Eave Terracotta Roof -->
+    <path d="M 178 146 Q 500 162 822 146 L 886 270 Q 500 284 114 270 Z" fill="url(#mlRoof)" stroke-width="2.6"/>
+    <path d="M 178 146 Q 500 162 822 146 L 886 270 Q 500 284 114 270 Z" fill="url(#mlTiles)" stroke="none"/>
+
+    <!-- Dignified Straight Scholarly Ridge (平脊馬背) -->
+    <path d="M 164 134 Q 500 152 836 134 L 832 158 Q 500 174 168 158 Z" fill="url(#mlRidge)" stroke-width="2.4"/>
+    <path d="M 192 147 Q 500 164 808 147" fill="none" stroke="#c89443" stroke-width="2.4" stroke-dasharray="14 6"/>
+    <!-- Decorative Gable Ridges -->
+    <path d="M 172 152 L 106 270 L 126 272 L 188 160 Z" fill="url(#mlRidge)" stroke-width="2"/>
+    <path d="M 828 152 L 894 270 L 874 272 L 812 160 Z" fill="url(#mlRidge)" stroke-width="2"/>
+
+    <!-- Eave Fascia Band -->
+    <path d="M 132 270 Q 500 284 868 270 L 856 292 Q 500 304 144 292 Z" fill="#5b1c14" stroke-width="2"/>
+
+    <!-- ==================== 2. OPEN-BAY LECTURE HALL INTERIOR (講學空間透視) ==================== -->
+    <!-- Side Red-Brick & Plaster Wings -->
+    <rect x="148" y="290" width="66" height="220" fill="url(#mlBrickRed)" stroke-width="2.2"/>
+    <rect x="786" y="290" width="66" height="220" fill="url(#mlBrickRed)" stroke-width="2.2"/>
+    <!-- Octagonal Scholarly Side Windows (八卦窗) -->
+    <polygon points="168,364 194,364 202,380 202,410 194,426 168,426 160,410 160,380" fill="#2e160d" stroke="#f0d7a8" stroke-width="2.2"/>
+    <polygon points="806,364 832,364 840,380 840,410 832,426 806,426 798,410 798,380" fill="#2e160d" stroke="#f0d7a8" stroke-width="2.2"/>
+
+    <!-- Warm Sunlit Lecture Hall Interior Chamber -->
+    <rect x="214" y="292" width="572" height="218" fill="url(#mlInterior)" stroke-width="2.2"/>
+    <!-- Warm Ambient Interior Lantern Glow -->
+    <ellipse cx="500" cy="400" rx="220" ry="90" fill="#f5b856" opacity="0.14" stroke="none"/>
+
+    <!-- ==================== Feature 4: Traditional Timber Truss Beams (抬樑木構 — Right Bay ~72%, 51%) ==================== -->
+    <g id="feature-timber">
+      <!-- Exposed Horizontal Crossbeams (通樑) -->
+      <rect x="214" y="302" width="572" height="14" fill="url(#mlTimber)" stroke-width="1.8"/>
+      <rect x="214" y="330" width="572" height="11" fill="url(#mlTimber)" stroke-width="1.6"/>
+      <!-- Carved Short Pillars & Bracket Corbels (瓜筒與斗拱) on Right & Left Bays -->
+      <g fill="url(#mlTimber)" stroke-width="1.6">
+        <rect x="652" y="316" width="16" height="24" rx="4"/>
+        <rect x="712" y="316" width="16" height="24" rx="4"/>
+        <path d="M 642 338 L 764 338 L 752 356 L 654 356 Z" fill="#8b4d22"/>
+        <!-- Decorative Carved Corbel Scrollwork -->
+        <path d="M 664 344 Q 686 364 706 344 Q 726 364 746 344" fill="none" stroke="#f0ca78" stroke-width="2"/>
+        <!-- Wooden Open Veranda Railings on Right -->
+        <rect x="650" y="452" width="126" height="44" fill="#6d381b" stroke-width="1.6"/>
+        <line x1="670" y1="452" x2="670" y2="496" stroke="#d49e58" stroke-width="2"/>
+        <line x1="692" y1="452" x2="692" y2="496" stroke="#d49e58" stroke-width="2"/>
+        <line x1="714" y1="452" x2="714" y2="496" stroke="#d49e58" stroke-width="2"/>
+        <line x1="736" y1="452" x2="736" y2="496" stroke="#d49e58" stroke-width="2"/>
+        <line x1="758" y1="452" x2="758" y2="496" stroke="#d49e58" stroke-width="2"/>
+      </g>
+    </g>
+
+    <!-- ==================== Feature 3: 忠孝節義 Four-Character Plaques (Left Bay ~30%, 50%) ==================== -->
+    <g id="feature-virtues">
+      <!-- Left Bay Plaque Frame: 忠 孝 節 義 -->
+      <rect x="244" y="324" width="118" height="40" rx="3" fill="#1e1512" stroke="url(#mlGold)" stroke-width="2.6"/>
+      <rect x="249" y="329" width="108" height="30" rx="1.5" fill="none" stroke="#e5b95c" stroke-width="0.9"/>
+      <text x="303" y="350" text-anchor="middle" fill="#ffe699" font-size="18" font-family="serif" font-weight="700" letter-spacing="6" stroke="none">忠孝節義</text>
+      <!-- Scholar's Study Desk & Scrolls Below -->
+      <rect x="252" y="458" width="102" height="12" rx="2" fill="url(#mlTimber)" stroke-width="1.6"/>
+      <rect x="262" y="470" width="10" height="36" fill="#6b381a" stroke-width="1.4"/>
+      <rect x="334" y="470" width="10" height="36" fill="#6b381a" stroke-width="1.4"/>
+    </g>
+
+    <!-- ==================== Feature 2: Monumental Great Learning Wall (巨幅「大學」壁書 — Center ~50%, 61%) ==================== -->
+    <g id="feature-daxue">
+      <!-- Grand Vermilion Partition Screen Inside Center Bay -->
+      <rect x="396" y="348" width="208" height="156" rx="4" fill="url(#mlDaxueScreen)" stroke="url(#mlGold)" stroke-width="3.2"/>
+      <rect x="404" y="356" width="192" height="140" rx="2" fill="none" stroke="#f5d484" stroke-width="1.2"/>
+      <!-- Header Calligraphy 大學之道 -->
+      <text x="500" y="378" text-anchor="middle" fill="#ffe89c" font-size="16" font-family="serif" font-weight="700" letter-spacing="8" stroke="none">大學之道</text>
+      <!-- Vertical Classical Calligraphy Columns (仿趙孟頫書法) -->
+      <g fill="#f6d88c" font-size="10.5" font-family="serif" opacity="0.92" stroke="none" text-anchor="middle">
+        <text x="572" y="400">在</text><text x="572" y="415">明</text><text x="572" y="430">明</text><text x="572" y="445">德</text><text x="572" y="460">在</text><text x="572" y="475">親</text><text x="572" y="489">民</text>
+        <text x="548" y="400">在</text><text x="548" y="415">止</text><text x="548" y="430">於</text><text x="548" y="445">至</text><text x="548" y="460">善</text><text x="548" y="475">知</text><text x="548" y="489">止</text>
+        <text x="524" y="400">而</text><text x="524" y="415">后</text><text x="524" y="430">有</text><text x="524" y="445">定</text><text x="524" y="460">定</text><text x="524" y="475">而</text><text x="524" y="489">后</text>
+        <text x="500" y="400">能</text><text x="500" y="415">靜</text><text x="500" y="430">靜</text><text x="500" y="445">而</text><text x="500" y="460">后</text><text x="500" y="475">能</text><text x="500" y="489">安</text>
+        <text x="476" y="400">物</text><text x="476" y="415">格</text><text x="476" y="430">而</text><text x="476" y="445">后</text><text x="476" y="460">知</text><text x="476" y="475">至</text><text x="476" y="489">意</text>
+        <text x="452" y="400">誠</text><text x="452" y="415">而</text><text x="452" y="430">后</text><text x="452" y="445">心</text><text x="452" y="460">正</text><text x="452" y="475">身</text><text x="452" y="489">修</text>
+        <text x="428" y="400">而</text><text x="428" y="415">后</text><text x="428" y="430">家</text><text x="428" y="445">齊</text><text x="428" y="460">國</text><text x="428" y="475">治</text><text x="428" y="489">平</text>
+      </g>
+    </g>
+
+    <!-- Front Vermilion Columns Framing the Open Bays -->
+    <g fill="url(#mlPillar)" stroke-width="2">
+      <rect x="216" y="290" width="22" height="222"/>
+      <rect x="372" y="292" width="22" height="220"/>
+      <rect x="606" y="292" width="22" height="220"/>
+      <rect x="762" y="290" width="22" height="222"/>
+    </g>
+
+    <!-- ==================== Feature 1: Minglun Hall Front Plaque (明倫堂古匾 — ~50%, 38.8%) ==================== -->
+    <g id="feature-plaque">
+      <rect x="420" y="246" width="160" height="44" rx="4" fill="#181210" stroke="url(#mlGold)" stroke-width="3.2"/>
+      <rect x="426" y="252" width="148" height="32" rx="2" fill="none" stroke="#f5d484" stroke-width="1.1"/>
+      <text x="500" y="275" text-anchor="middle" fill="#ffe9a6" font-size="23" font-family="serif" font-weight="700" letter-spacing="12" stroke="none">明倫堂</text>
+    </g>
+
+    <!-- ==================== 3. COURTYARD & GATE OF ENTERING VIRTUE (入德之門與進學動線) ==================== -->
+    <!-- Elevated Hall Veranda Base & Front Courtyard Paving -->
+    <polygon points="132,510 868,510 910,592 90,592" fill="url(#mlCourtyard)" stroke-width="2.4"/>
+    <rect x="90" y="592" width="820" height="24" rx="2" fill="#9a7550" stroke-width="2.2"/>
+
+    <!-- Scholarly Central Stone Steps -->
+    <polygon points="424,510 576,510 594,562 406,562" fill="#f3e6ce" stroke-width="2"/>
+    <line x1="418" y1="526" x2="582" y2="526" stroke="#8b6949" stroke-width="1.8"/>
+    <line x1="412" y1="544" x2="588" y2="544" stroke="#8b6949" stroke-width="1.8"/>
+
+    <!-- Feature 5: Gate of Entering Virtue Side Archway & Scholarly Entry Path (入德之門 — Right ~78.5%, 82%) -->
+    <g id="feature-gate">
+      <!-- Stepping Stone Path Leading from 入德之門 into 明倫堂 -->
+      <polygon points="622,588 730,542 786,542 720,588" fill="#e5caa0" stroke="#8c6745" stroke-width="1.6"/>
+      <!-- Traditional Vermilion Gate Archway (入德之門) -->
+      <rect x="742" y="492" width="96" height="96" fill="url(#mlBrickRed)" stroke-width="2.2"/>
+      <!-- Open Arched Passageway -->
+      <path d="M 766 588 L 766 534 Q 790 516 814 534 L 814 588 Z" fill="#2c140e" stroke="#f0d39a" stroke-width="2"/>
+      <!-- Small Terracotta Gate Roof -->
+      <path d="M 728 492 L 752 464 L 828 464 L 852 492 Z" fill="url(#mlRoof)" stroke-width="2.2"/>
+      <rect x="748" y="458" width="84" height="9" rx="2" fill="url(#mlRidge)" stroke-width="1.8"/>
+      <!-- Gate Plaque 「入德之門」 -->
+      <rect x="758" y="498" width="64" height="20" rx="2" fill="#181210" stroke="url(#mlGold)" stroke-width="1.8"/>
+      <text x="790" y="512" text-anchor="middle" fill="#ffe89c" font-size="11.5" font-family="serif" font-weight="700" letter-spacing="2" stroke="none">入德之門</text>
+      <!-- Manicured Green Temple Tree Beside Gate -->
+      <rect x="862" y="538" width="11" height="44" fill="#6b4428" stroke-width="1.6"/>
+      <circle cx="868" cy="522" r="24" fill="url(#mlTree)" stroke-width="1.8"/>
+      <circle cx="852" cy="530" r="16" fill="url(#mlTree)" stroke-width="1.6"/>
+      <circle cx="884" cy="532" r="15" fill="url(#mlTree)" stroke-width="1.6"/>
+    </g>
+
+    <!-- Symmetrical Temple Banyan Tree on Left Courtyard -->
+    <g>
+      <rect x="132" y="534" width="12" height="48" fill="#6b4428" stroke-width="1.6"/>
+      <circle cx="138" cy="516" r="26" fill="url(#mlTree)" stroke-width="1.8"/>
+      <circle cx="120" cy="526" r="17" fill="url(#mlTree)" stroke-width="1.6"/>
+      <circle cx="156" cy="526" r="16" fill="url(#mlTree)" stroke-width="1.6"/>
+    </g>
+
+  </g>
+</svg>
