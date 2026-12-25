@@ -273,7 +273,7 @@ export function mountSimulatorBar(panelEl, openBtnEl, { showToast, triggerIdleWa
         const bId = btn.dataset.buildingJump;
         navigate(SCREENS.T1_BUILDING_DETAIL, {
           activeBuildingId: bId,
-          activeFeatureId: bId === 'dacheng' ? 'tongtian' : 'plaque',
+          activeFeatureId: null,
           selectedLandmarkId: bId === 'dacheng' ? 9 : 4,
           yayueBarOpen: false,
           t1ReturnScreen: SCREENS.T1_MAP,

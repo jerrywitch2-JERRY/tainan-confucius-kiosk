@@ -32,7 +32,7 @@ export const appState = {
   selectedLandmarkId: 9,
   selectedEggId: null,
   activeBuildingId: 'dacheng', // 'dacheng' | 'minglun'
-  activeFeatureId: 'tongtian',
+  activeFeatureId: null, // null = Act 1 (3D Building Overview); featureId = Act 2 (Full Real Photo + PiP)
   t1ReturnScreen: 'T1_MAP',
   yayueBarOpen: false,
   plaqueIndex: 0,

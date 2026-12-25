@@ -232,11 +232,11 @@ export function renderTrack1Map(container) {
     setTimeout(() => navigate(target, extra), 340);
   };
 
-  const enterBuildingPage = (buildingId, landmarkId, defaultFeatureId) => {
+  const enterBuildingPage = (buildingId, landmarkId) => {
     playBronzeBell(587.33, 1.0, 0.14);
     leaveTo(SCREENS.T1_BUILDING_DETAIL, {
       activeBuildingId: buildingId,
-      activeFeatureId: defaultFeatureId,
+      activeFeatureId: null, // Always enter on Act 1: 3D Building Overview with 5 pulsing rings!
       selectedLandmarkId: landmarkId,
       yayueBarOpen: false,
       t1ReturnScreen: SCREENS.T1_MAP,
@@ -248,11 +248,11 @@ export function renderTrack1Map(container) {
     pin.addEventListener('click', () => {
       const id = Number(pin.dataset.id);
       if (id === 9) {
-        enterBuildingPage('dacheng', 9, 'tongtian');
+        enterBuildingPage('dacheng', 9);
         return;
       }
       if (id === 4) {
-        enterBuildingPage('minglun', 4, 'plaque');
+        enterBuildingPage('minglun', 4);
         return;
       }
       lihoVoice.stop();
@@ -264,11 +264,11 @@ export function renderTrack1Map(container) {
   });
 
   container.querySelector('#btn-enter-dacheng').addEventListener('click', () => {
-    enterBuildingPage('dacheng', 9, 'tongtian');
+    enterBuildingPage('dacheng', 9);
   });
 
   container.querySelector('#btn-enter-minglun').addEventListener('click', () => {
-    enterBuildingPage('minglun', 4, 'plaque');
+    enterBuildingPage('minglun', 4);
   });
 
   // Cycle Architecture Easter Eggs (通天筒 <-> 屋脊鴟鴞)

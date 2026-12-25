@@ -1,10 +1,12 @@
 /* ==========================================================================
-   Act 2 (v5.0): Track 1 — Dedicated Building Feature Showcase Sub-Page
-   - Replaces 3D Map with dedicated building visual (#9 大成殿 / #4 明倫堂)
-   - Places matching 2s golden pulsing indicator rings directly on each feature
-   - Lower golden touch zone features dedicated selector buttons synced 2-way
-   - Clicking any ring or lower button highlights it & triggers Li-Ho's specific narration
-   - Dacheng Hall preserves quick extensions: 御匾巡禮 / 觀看六佾舞 / 聆聽雅樂十三音
+   Act 2 (v9.2): Track 1 — Dedicated Building Feature Showcase Sub-Page
+   - Clean, airy, museum-grade 3-tier vertical rhythm (zero cluttered card thumbnails!)
+   - Act 1 (Overview, activeFeatureId = null): Full-stage 3D building + 5 pulsing golden rings
+   - Act 2 (Feature Focus, 1..5 selected):
+       * Full-stage high-res 16:10 real photograph fades into the upper stage
+       * 3D building smoothly scales down into a bottom-left PiP locator mini-map
+         (highlighting the active pin; tap anywhere on mini-map to return to 3D Overview!)
+       * Middle detail card stays 100% pure, balanced, and spacious (text + Li-Ho)
    ========================================================================== */
 
 import { SCREENS, appState, navigate, setState } from '../core/state.js';
@@ -12,6 +14,48 @@ import { t } from '../core/i18n.js';
 import { BUILDING_SHOWCASES } from '../core/temple-data.js';
 import { yayuePlayer, playBronzeBell } from '../core/audio-engine.js';
 import { lihoVoice } from '../core/liho-voice.js';
+
+const OVERVIEW_COPY = {
+  dacheng: {
+    badge: { 'zh-TW': '全景導覽 · 5 大特色', en: 'Overview · 5 Secrets', ja: '全景ガイド · 5つの見どころ', ko: '전경 가이드 · 5대 특징' },
+    title: {
+      'zh-TW': '大成殿 — 點選建築光點探索實景彩蛋',
+      en: 'Dacheng Hall — Tap Any Ring for Real Close-Up',
+      ja: '大成殿 — 光るポイントを押して実景を見る',
+      ko: '대성전 — 빛나는 포인트를 눌러 실경 보기',
+    },
+    desc: {
+      'zh-TW': '臺南孔廟最神聖的核心祭祀殿堂，採重檐歇山屋頂與無柱外廊。請點選上方 1～5 號金色光點或下方特色鈕，切換至高清實景特寫並由禮虎為您解說！',
+      en: 'The sacred centerpiece of Tainan Confucius Temple. Tap any numbered ring above or button below to reveal authentic close-up photography with Li-Ho’s narration!',
+      ja: '台南孔子廟の中心祭祀殿。上の1〜5のリングや下のボタンを押すと、各見どころの実景写真と禮虎の解説に切り替わります！',
+      ko: '타이난 공묘의 핵심 제례 전당입니다. 위 1~5번 고리나 아래 버튼을 누르면 실제 근접 사진과 리호의 해설을 볼 수 있어요!',
+    },
+    lihoPose: './assets/liho/welcome-arms.png',
+  },
+  minglun: {
+    badge: { 'zh-TW': '全景導覽 · 5 大亮點', en: 'Overview · 5 Highlights', ja: '全景ガイド · 5つの見どころ', ko: '전경 가이드 · 5대 매력' },
+    title: {
+      'zh-TW': '明倫堂 — 點選書院光點探索實景亮點',
+      en: 'Minglun Hall — Tap Any Ring for Real Close-Up',
+      ja: '明倫堂 — 光るポイントを押して実景を見る',
+      ko: '명륜당 — 빛나는 포인트를 눌러 실경 보기',
+    },
+    desc: {
+      'zh-TW': '西元 1665 年創立的全臺首學古講堂，展現「左學右廟」儒學格局。請點選上方 1～5 號金色光點或下方特色鈕，欣賞真實《大學》壁書與古匾實景！',
+      en: 'Taiwan’s historic 1665 Confucian lecture hall. Tap any numbered ring above or button below to view real photography of the Great Learning wall and classical plaques!',
+      ja: '1665年創立の古講堂。上の1〜5のリングや下のボタンを押すと、本物の『大学』壁書や古扁額の実景写真をご覧いただけます！',
+      ko: '1665년 창건된 대만 최초 관학 강당입니다. 위 1~5번 고리나 아래 버튼을 눌러 실제 ‘대학’ 벽서와 고현판 사진을 감상해 보세요!',
+    },
+    lihoPose: './assets/liho/scholar-teach.png',
+  },
+};
+
+const PIP_RETURN_LABEL = {
+  'zh-TW': '↺ 返回 3D 全景',
+  en: '↺ 3D Overview',
+  ja: '↺ 3D 全景へ',
+  ko: '↺ 3D 전경',
+};
 
 function formatTime(sec) {
   const s = Math.floor(sec);
@@ -24,10 +68,28 @@ export function renderTrack1Building(container) {
   const lang = appState.lang;
   const building = BUILDING_SHOWCASES[appState.activeBuildingId] || BUILDING_SHOWCASES.dacheng;
   const otherBuilding = BUILDING_SHOWCASES[building.otherBuildingId] || null;
-  const activeFeature =
-    building.features.find((f) => f.id === appState.activeFeatureId) || building.features[0];
-  const activeIdx = building.features.findIndex((f) => f.id === activeFeature.id);
+  const overview = OVERVIEW_COPY[building.id] || OVERVIEW_COPY.dacheng;
+  const activeFeature = appState.activeFeatureId
+    ? building.features.find((f) => f.id === appState.activeFeatureId) || null
+    : null;
+  const activeIdx = activeFeature ? building.features.findIndex((f) => f.id === activeFeature.id) : -1;
+  const isFocused = Boolean(activeFeature);
   const yayueStatus = yayuePlayer.getStatus();
+
+  const initialBadge = isFocused
+    ? `特色 0${activeIdx + 1} / 0${building.features.length}`
+    : overview.badge[lang] || overview.badge['zh-TW'];
+  const initialTitle = isFocused
+    ? activeFeature.title[lang] || activeFeature.title['zh-TW']
+    : overview.title[lang] || overview.title['zh-TW'];
+  const initialDesc = isFocused
+    ? activeFeature.desc[lang] || activeFeature.desc['zh-TW']
+    : overview.desc[lang] || overview.desc['zh-TW'];
+  const initialPose = isFocused ? activeFeature.lihoPose : overview.lihoPose;
+  const initialPhoto = activeFeature ? activeFeature.photo : building.features[0].photo;
+  const initialCaption = activeFeature
+    ? `0${activeIdx + 1} ${activeFeature.shortLabel[lang] || activeFeature.shortLabel['zh-TW']}`
+    : '';
 
   container.innerHTML = `
     <div class="bldg-screen" id="t1-building-screen" data-building="${building.id}">
@@ -46,26 +108,46 @@ export function renderTrack1Building(container) {
         }
       </div>
 
-      <!-- Upper Visual Stage: Dedicated Transparent OLED Architectural Illustration + Pulsing Feature Rings -->
-      <div class="bldg-visual-stage" id="bldg-visual-stage">
-        <div class="bldg-art-wrap">
+      <!-- Upper Visual Stage: Act 1 = Full 3D Building + 5 Rings | Act 2 = Full Real Photo + Bottom-Left 3D PiP -->
+      <div class="bldg-visual-stage ${isFocused ? 'has-focus' : ''}" id="bldg-visual-stage">
+        <!-- Act 2 Hero Layer: Full-Stage High-Res 16:10 Real Photograph -->
+        <div class="bldg-photo-stage" id="bldg-photo-stage" aria-hidden="${!isFocused}">
+          <img
+            src="${initialPhoto}"
+            alt="${initialCaption || building.name[lang]}"
+            class="bldg-hero-photo"
+            id="bldg-hero-photo"
+          />
+          <div class="bldg-photo-caption-pill" id="bldg-photo-caption">${initialCaption}</div>
+        </div>
+
+        <!-- Act 1 Full 3D Building -> Smoothly Scales to Bottom-Left PiP Mini-Map in Act 2 -->
+        <div
+          class="bldg-art-wrap ${isFocused ? 'is-pip' : ''}"
+          id="bldg-art-wrap"
+          role="${isFocused ? 'button' : 'region'}"
+          tabindex="${isFocused ? '0' : '-1'}"
+          aria-label="${isFocused ? PIP_RETURN_LABEL[lang] || PIP_RETURN_LABEL['zh-TW'] : building.name[lang]}"
+        >
           <img
             src="${building.image}"
             alt="${building.name[lang] || building.name['zh-TW']}"
             class="bldg-art-img"
           />
 
+          <span class="bldg-pip-return-tag" aria-hidden="true">${PIP_RETURN_LABEL[lang] || PIP_RETURN_LABEL['zh-TW']}</span>
+
           <!-- Pulsing Golden Indicator Rings Placed Directly on Each Architectural Feature -->
           ${building.features
             .map((feat, idx) => {
-              const isActive = feat.id === activeFeature.id;
+              const isActive = Boolean(activeFeature && feat.id === activeFeature.id);
               return `
                 <button
                   type="button"
                   class="bldg-hotspot ${isActive ? 'active' : ''}"
                   data-feature="${feat.id}"
                   aria-label="${feat.shortLabel[lang] || feat.shortLabel['zh-TW']}"
-                  style="left: ${feat.x}%; top: ${feat.y}%; --pin-delay: ${180 + idx * 70}ms;"
+                  style="left: ${feat.x}%; top: ${feat.y}%; --pin-delay: ${160 + idx * 65}ms;"
                 >
                   <span class="bldg-hotspot-pulse"></span>
                   <span class="bldg-hotspot-core">${feat.num}</span>
@@ -77,60 +159,28 @@ export function renderTrack1Building(container) {
         </div>
       </div>
 
-      <!-- Middle Info Card: Real Photo Close-Up + Active Architectural Feature + Narration Control -->
+      <!-- Middle Info Card: Clean, Airy, Pure-Typography Card + Li-Ho Pose (Original Crisp Layout!) -->
       <div class="bldg-detail-card glass-card-gold" id="bldg-detail-card">
-        ${
-          activeFeature.photo
-            ? `
-          <button type="button" class="bldg-feature-photo-btn" id="btn-bldg-photo-zoom" aria-label="點擊放大檢視實景特寫">
-            <img
-              src="${activeFeature.photo}"
-              alt="${activeFeature.shortLabel[lang] || activeFeature.shortLabel['zh-TW']}"
-              class="bldg-feature-photo"
-              id="bldg-feature-photo"
-            />
-            <span class="bldg-photo-zoom-badge">🔍 實景特寫</span>
-          </button>
-        `
-            : ''
-        }
         <div class="bldg-detail-body">
           <div class="bldg-detail-meta">
-            <span class="bldg-step-badge">特色 0${activeIdx + 1} / 0${building.features.length}</span>
+            <span class="bldg-step-badge" id="bldg-step-badge">${initialBadge}</span>
             <button type="button" class="bldg-listen-btn" id="btn-bldg-listen">
               ${t(lang, 'btnListenFeature')}
             </button>
           </div>
           <h2 class="bldg-feature-title" id="bldg-feature-title">
-            ${activeFeature.title[lang] || activeFeature.title['zh-TW']}
+            ${initialTitle}
           </h2>
           <p class="bldg-feature-desc" id="bldg-feature-desc">
-            ${activeFeature.desc[lang] || activeFeature.desc['zh-TW']}
+            ${initialDesc}
           </p>
         </div>
         <img
-          src="${activeFeature.lihoPose}"
+          src="${initialPose}"
           alt="禮虎導覽"
-          class="bldg-liho-guide bldg-liho-guide-compact"
+          class="bldg-liho-guide"
           id="bldg-liho-guide"
         />
-      </div>
-
-      <!-- Tap-to-Zoom High-Res Feature Photo Lightbox on Pure #000000 Transparent OLED -->
-      <div class="bldg-lightbox hidden" id="bldg-photo-lightbox" role="dialog" aria-modal="true" aria-label="實景特寫放大檢視">
-        <div class="bldg-lightbox-card glass-card-gold">
-          <div class="bldg-lightbox-top">
-            <strong id="bldg-lb-title">${activeFeature.title[lang] || activeFeature.title['zh-TW']}</strong>
-            <button type="button" class="pill-btn pill-red" id="btn-bldg-lb-close" style="padding: 0.55cqh 2.2cqw; font-size: 2.3cqw;">✕ 關閉</button>
-          </div>
-          <img
-            src="${activeFeature.photo || ''}"
-            alt="${activeFeature.shortLabel[lang] || activeFeature.shortLabel['zh-TW']}"
-            class="bldg-lightbox-img"
-            id="bldg-lb-img"
-          />
-          <p class="bldg-lightbox-desc" id="bldg-lb-desc">${activeFeature.desc[lang] || activeFeature.desc['zh-TW']}</p>
-        </div>
       </div>
 
       <!-- Lower Golden Touch Zone: Dedicated Feature Selector Buttons -->
@@ -139,7 +189,7 @@ export function renderTrack1Building(container) {
         <div class="bldg-feature-grid" id="bldg-feature-grid">
           ${building.features
             .map((feat, idx) => {
-              const isActive = feat.id === activeFeature.id;
+              const isActive = Boolean(activeFeature && feat.id === activeFeature.id);
               return `
                 <button
                   type="button"
@@ -203,13 +253,30 @@ export function renderTrack1Building(container) {
     </div>
   `;
 
-  // Live sync of the Listen / Pause / Resume button with Li-Ho Voice Engine
+  const stageEl = container.querySelector('#bldg-visual-stage');
+  const artWrapEl = container.querySelector('#bldg-art-wrap');
+  const photoStageEl = container.querySelector('#bldg-photo-stage');
+  const heroPhotoEl = container.querySelector('#bldg-hero-photo');
+  const photoCapEl = container.querySelector('#bldg-photo-caption');
+  const cardEl = container.querySelector('#bldg-detail-card');
+  const badgeEl = container.querySelector('#bldg-step-badge');
+  const titleEl = container.querySelector('#bldg-feature-title');
+  const descEl = container.querySelector('#bldg-feature-desc');
+  const lihoEl = container.querySelector('#bldg-liho-guide');
   const listenBtn = container.querySelector('#btn-bldg-listen');
+
+  const getCurrentVoiceId = () => {
+    const curFeat = appState.activeFeatureId
+      ? building.features.find((f) => f.id === appState.activeFeatureId)
+      : null;
+    return curFeat ? curFeat.voiceId : building.introVoiceId;
+  };
+
+  // Live sync of the Listen / Pause / Resume button with Li-Ho Voice Engine
   const syncListenBtn = () => {
     const snap = lihoVoice.getStatus();
-    const curFeat =
-      building.features.find((f) => f.id === appState.activeFeatureId) || building.features[0];
-    const isThis = snap.speaking && snap.lineId === curFeat.voiceId;
+    const targetVoice = getCurrentVoiceId();
+    const isThis = snap.speaking && snap.lineId === targetVoice;
     if (isThis) {
       listenBtn.textContent = snap.paused ? t(lang, 'btnResumeFeature') : t(lang, 'btnPauseFeature');
       listenBtn.classList.add('speaking');
@@ -221,11 +288,39 @@ export function renderTrack1Building(container) {
   const unsubVoice = lihoVoice.subscribe(syncListenBtn);
   syncListenBtn();
 
-  // Select Feature in-place (smooth cross-fade WITHOUT re-animating the whole building!)
+  // Return to Act 1 (3D Building Overview with 5 Pulsing Rings)
+  const returnToOverview = () => {
+    if (!appState.activeFeatureId) return;
+    appState.activeFeatureId = null;
+    playBronzeBell(493.88, 0.8, 0.1);
+    lihoVoice.stop();
+
+    stageEl.classList.remove('has-focus');
+    artWrapEl.classList.remove('is-pip');
+    artWrapEl.setAttribute('role', 'region');
+    artWrapEl.setAttribute('tabindex', '-1');
+    photoStageEl.setAttribute('aria-hidden', 'true');
+
+    container.querySelectorAll('.bldg-hotspot').forEach((el) => el.classList.remove('active'));
+    container.querySelectorAll('.bldg-feature-btn').forEach((el) => el.classList.remove('active'));
+
+    cardEl.classList.add('fading');
+    setTimeout(() => {
+      badgeEl.textContent = overview.badge[lang] || overview.badge['zh-TW'];
+      titleEl.textContent = overview.title[lang] || overview.title['zh-TW'];
+      descEl.textContent = overview.desc[lang] || overview.desc['zh-TW'];
+      lihoEl.src = overview.lihoPose;
+      cardEl.classList.remove('fading');
+      syncListenBtn();
+    }, 150);
+  };
+
+  // Enter Act 2 (Full-Stage Real Feature Photo + Bottom-Left 3D PiP Mini-Map)
   const selectFeature = (featureId, speakNow = true) => {
     const feat = building.features.find((f) => f.id === featureId);
     if (!feat) return;
     const fIdx = building.features.findIndex((f) => f.id === featureId);
+    const wasAlreadyFocused = Boolean(appState.activeFeatureId);
     appState.activeFeatureId = featureId;
 
     // Gentle bronze pitch progression per feature
@@ -244,7 +339,15 @@ export function renderTrack1Building(container) {
       }
     }
 
-    // Update active state on both upper pulsing rings and lower selector buttons
+    // Activate Act 2: Full-Stage Photo + Shrink 3D Hall to Bottom-Left PiP
+    stageEl.classList.add('has-focus');
+    artWrapEl.classList.add('is-pip');
+    artWrapEl.setAttribute('role', 'button');
+    artWrapEl.setAttribute('tabindex', '0');
+    artWrapEl.setAttribute('aria-label', PIP_RETURN_LABEL[lang] || PIP_RETURN_LABEL['zh-TW']);
+    photoStageEl.setAttribute('aria-hidden', 'false');
+
+    // Update active state on both upper pulsing rings (inside PiP) and lower selector buttons
     container.querySelectorAll('.bldg-hotspot').forEach((el) => {
       el.classList.toggle('active', el.dataset.feature === featureId);
     });
@@ -252,25 +355,24 @@ export function renderTrack1Building(container) {
       el.classList.toggle('active', el.dataset.feature === featureId);
     });
 
-    // Smooth cross-fade explanation card + Li-Ho pose
-    const card = container.querySelector('#bldg-detail-card');
-    const titleEl = container.querySelector('#bldg-feature-title');
-    const descEl = container.querySelector('#bldg-feature-desc');
-    const badgeEl = container.querySelector('.bldg-step-badge');
-    const lihoEl = container.querySelector('#bldg-liho-guide');
-    const photoEl = container.querySelector('#bldg-feature-photo');
-
-    card.classList.add('fading');
+    // Smooth cross-fade hero photo (if switching between features) + explanation card
+    if (wasAlreadyFocused) {
+      heroPhotoEl.classList.add('swapping');
+    }
+    cardEl.classList.add('fading');
     setTimeout(() => {
+      if (feat.photo) {
+        heroPhotoEl.src = feat.photo;
+        heroPhotoEl.alt = feat.shortLabel[lang] || feat.shortLabel['zh-TW'];
+      }
+      photoCapEl.textContent = `0${fIdx + 1} ${feat.shortLabel[lang] || feat.shortLabel['zh-TW']}`;
+      heroPhotoEl.classList.remove('swapping');
+
       badgeEl.textContent = `特色 0${fIdx + 1} / 0${building.features.length}`;
       titleEl.textContent = feat.title[lang] || feat.title['zh-TW'];
       descEl.textContent = feat.desc[lang] || feat.desc['zh-TW'];
       lihoEl.src = feat.lihoPose;
-      if (photoEl && feat.photo) {
-        photoEl.src = feat.photo;
-        photoEl.alt = feat.shortLabel[lang] || feat.shortLabel['zh-TW'];
-      }
-      card.classList.remove('fading');
+      cardEl.classList.remove('fading');
       syncListenBtn();
     }, 150);
 
@@ -281,9 +383,22 @@ export function renderTrack1Building(container) {
     }
   };
 
-  // Bind Upper Pulsing Rings (on building)
+  // Clicking bottom-left PiP 3D mini-map smoothly restores Act 1 Overview!
+  artWrapEl.addEventListener('click', (e) => {
+    if (artWrapEl.classList.contains('is-pip')) {
+      e.stopPropagation();
+      returnToOverview();
+    }
+  });
+
+  // Bind Upper Pulsing Rings (on 3D building in Act 1)
   container.querySelectorAll('.bldg-hotspot').forEach((pin) => {
-    pin.addEventListener('click', () => {
+    pin.addEventListener('click', (e) => {
+      e.stopPropagation(); // Prevent bubble to #bldg-art-wrap.is-pip listener right after adding .is-pip!
+      if (artWrapEl.classList.contains('is-pip')) {
+        returnToOverview();
+        return;
+      }
       selectFeature(pin.dataset.feature, true);
     });
   });
@@ -295,48 +410,14 @@ export function renderTrack1Building(container) {
     });
   });
 
-  // Bind Tap-to-Zoom Feature Photo Lightbox
-  const photoZoomBtn = container.querySelector('#btn-bldg-photo-zoom');
-  const lightboxEl = container.querySelector('#bldg-photo-lightbox');
-  const lbImg = container.querySelector('#bldg-lb-img');
-  const lbTitle = container.querySelector('#bldg-lb-title');
-  const lbDesc = container.querySelector('#bldg-lb-desc');
-  const lbCloseBtn = container.querySelector('#btn-bldg-lb-close');
-
-  const closeLightbox = () => {
-    if (lightboxEl) lightboxEl.classList.add('hidden');
-  };
-
-  if (photoZoomBtn && lightboxEl) {
-    photoZoomBtn.addEventListener('click', () => {
-      const curFeat =
-        building.features.find((f) => f.id === appState.activeFeatureId) || building.features[0];
-      if (!curFeat || !curFeat.photo) return;
-      playBronzeBell(659.25, 0.8, 0.11);
-      if (lbImg) {
-        lbImg.src = curFeat.photo;
-        lbImg.alt = curFeat.shortLabel[lang] || curFeat.shortLabel['zh-TW'];
-      }
-      if (lbTitle) lbTitle.textContent = curFeat.title[lang] || curFeat.title['zh-TW'];
-      if (lbDesc) lbDesc.textContent = curFeat.desc[lang] || curFeat.desc['zh-TW'];
-      lightboxEl.classList.remove('hidden');
-    });
-    if (lbCloseBtn) lbCloseBtn.addEventListener('click', closeLightbox);
-    lightboxEl.addEventListener('click', (e) => {
-      if (e.target === lightboxEl) closeLightbox();
-    });
-  }
-
   // Bind Explicit Listen / Pause Button on Explanation Card
   listenBtn.addEventListener('click', () => {
-    const curFeat =
-      building.features.find((f) => f.id === appState.activeFeatureId) || building.features[0];
     yayuePlayer.pause();
     lihoVoice.unlockAudio();
-    lihoVoice.toggleLine(curFeat.voiceId, null, { lang });
+    lihoVoice.toggleLine(getCurrentVoiceId(), null, { lang });
   });
 
-  // Switch Between Dacheng Hall <-> Minglun Hall Smoothly
+  // Switch Between Dacheng Hall <-> Minglun Hall Smoothly (always starts on Act 1 Overview!)
   const switchBtn = container.querySelector('#btn-switch-building');
   if (switchBtn && otherBuilding) {
     switchBtn.addEventListener('click', () => {
@@ -353,7 +434,7 @@ export function renderTrack1Building(container) {
       setTimeout(() => {
         navigate(SCREENS.T1_BUILDING_DETAIL, {
           activeBuildingId: otherBuilding.id,
-          activeFeatureId: otherBuilding.features[0].id,
+          activeFeatureId: null,
           selectedLandmarkId: otherBuilding.landmarkId,
           yayueBarOpen: false,
         });
@@ -363,7 +444,7 @@ export function renderTrack1Building(container) {
 
   // Optional auto-intro voice if global autoNarrate is enabled
   if (lihoVoice.autoNarrate && !appState.yayueBarOpen) {
-    lihoVoice.speakLine(building.introVoiceId, null, { lang });
+    lihoVoice.speakLine(getCurrentVoiceId(), null, { lang });
   }
 
   // Dacheng Hall Extension Controls (御匾巡禮 / 觀看六佾舞 / 雅樂十三音)
