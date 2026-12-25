@@ -10,17 +10,17 @@
 import { lihoVoice } from '../core/liho-voice.js';
 
 export const LIHO_CLIPS = {
-  welcome:       { src: './assets/liho/motion/welcome.mp4',       poster: './assets/liho/motion/welcome.png',       alt: '禮虎歡迎參觀動態' },
-  wave:          { src: './assets/liho/motion/wave.mp4',          poster: './assets/liho/motion/wave.png',          alt: '禮虎揮手動態' },
-  greet:         { src: './assets/liho/motion/greet.mp4',         poster: './assets/liho/motion/greet.png',         alt: '禮虎親切導引動態' },
-  hug:           { src: './assets/liho/motion/hug.mp4',           poster: './assets/liho/motion/hug.png',           alt: '禮虎溫暖擁抱動態' },
-  eureka:        { src: './assets/liho/motion/eureka.mp4',        poster: './assets/liho/motion/eureka.png',        alt: '禮虎靈光一現動態' },
-  read_analects: { src: './assets/liho/motion/read_analects.mp4', poster: './assets/liho/motion/read_analects.png', alt: '禮虎研讀論語動態' },
-  correct:       { src: './assets/liho/motion/correct.mp4',       poster: './assets/liho/motion/correct.png',       alt: '禮虎舉圈答對動態' },
-  wrong:         { src: './assets/liho/motion/wrong.mp4',         poster: './assets/liho/motion/wrong.png',         alt: '禮虎舉叉鼓勵動態' },
-  seal_zhili:    { src: './assets/liho/motion/seal_zhili.mp4',    poster: './assets/liho/motion/seal_zhili.png',    alt: '禮虎頒發知禮印章動態' },
-  seal_shiyue:   { src: './assets/liho/motion/seal_shiyue.mp4',   poster: './assets/liho/motion/seal_shiyue.png',   alt: '禮虎頒發識樂印章動態' },
-  seal_mingsi:   { src: './assets/liho/motion/seal_mingsi.mp4',   poster: './assets/liho/motion/seal_mingsi.png',   alt: '禮虎頒發明思印章動態' },
+  welcome:       { src: './assets/liho/motion/welcome.mp4?v=95',       poster: './assets/liho/motion/welcome.png?v=95',       alt: '禮虎歡迎參觀動態' },
+  wave:          { src: './assets/liho/motion/wave.mp4?v=95',          poster: './assets/liho/motion/wave.png?v=95',          alt: '禮虎揮手動態' },
+  greet:         { src: './assets/liho/motion/greet.mp4?v=95',         poster: './assets/liho/motion/greet.png?v=95',         alt: '禮虎親切導引動態' },
+  hug:           { src: './assets/liho/motion/hug.mp4?v=95',           poster: './assets/liho/motion/hug.png?v=95',           alt: '禮虎溫暖擁抱動態' },
+  eureka:        { src: './assets/liho/motion/eureka.mp4?v=95',        poster: './assets/liho/motion/eureka.png?v=95',        alt: '禮虎靈光一現動態' },
+  read_analects: { src: './assets/liho/motion/read_analects.mp4?v=95', poster: './assets/liho/motion/read_analects.png?v=95', alt: '禮虎研讀論語動態' },
+  correct:       { src: './assets/liho/motion/correct.mp4?v=95',       poster: './assets/liho/motion/correct.png?v=95',       alt: '禮虎舉圈答對動態' },
+  wrong:         { src: './assets/liho/motion/wrong.mp4?v=95',         poster: './assets/liho/motion/wrong.png?v=95',         alt: '禮虎舉叉鼓勵動態' },
+  seal_zhili:    { src: './assets/liho/motion/seal_zhili.mp4?v=95',    poster: './assets/liho/motion/seal_zhili.png?v=95',    alt: '禮虎頒發知禮印章動態' },
+  seal_shiyue:   { src: './assets/liho/motion/seal_shiyue.mp4?v=95',   poster: './assets/liho/motion/seal_shiyue.png?v=95',   alt: '禮虎頒發識樂印章動態' },
+  seal_mingsi:   { src: './assets/liho/motion/seal_mingsi.mp4?v=95',   poster: './assets/liho/motion/seal_mingsi.png?v=95',   alt: '禮虎頒發明思印章動態' },
 };
 
 let duckingWired = false;

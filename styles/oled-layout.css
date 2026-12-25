@@ -3601,13 +3601,13 @@ body.bg-mode-pure .liho-motion-video {
   place-items: center;
   padding: 16cqh 4cqw 20cqh;
   pointer-events: none;
+  mix-blend-mode: lighten;
   animation: scaleFadeIn 500ms var(--ease-scholar) forwards;
 }
 
 .s2-welcome-video {
-  width: 88cqw;
-  max-height: 46cqh;
-  filter: drop-shadow(0 0 28px rgba(229, 185, 92, 0.18));
+  width: 92cqw;
+  max-height: 52cqh;
 }
 
 /* State 3 & State 4 Top Mascot Waving Video (Dead-Center via left/right/margin, immune to transform animations!) */
@@ -3616,20 +3616,21 @@ body.bg-mode-pure .liho-motion-video {
   left: 0;
   right: 0;
   margin: 0 auto;
-  top: 16%;
-  width: 62cqw;
-  height: 40cqh;
+  top: 17%;
+  width: 68cqw;
+  height: 39cqh;
   display: grid;
   place-items: center;
   pointer-events: none;
   z-index: 6;
+  mix-blend-mode: lighten;
   animation: fadeUpSoft 500ms var(--ease-scholar) forwards;
 }
 
 .art-liho-motion-dock.state4-dock {
-  top: 13.5%;
-  width: 58cqw;
-  height: 39cqh;
+  top: 14%;
+  width: 64cqw;
+  height: 38cqh;
 }
 
 .art-liho-wave-video {
@@ -3794,10 +3795,10 @@ body.bg-mode-pure .liho-motion-video {
 
 .map-v9-liho-trigger {
   position: absolute;
-  right: 1.2cqw;
-  bottom: 0.5cqh;
-  width: 23cqw;
-  height: 16cqh;
+  right: 0.4cqw;
+  bottom: 0.2cqh;
+  width: 26.5cqw;
+  height: 17cqh;
   display: grid;
   place-items: end center;
   z-index: 22;
@@ -3834,22 +3835,22 @@ body.bg-mode-pure .liho-motion-video {
   object-fit: contain;
 }
 
-/* Track 2 Quiz Mascot & Dedicated Seal Stamp Award Stage */
+/* Track 2 Quiz Mascot & Dedicated Seal Stamp Award Stage (1:1 Native Black HD) */
 .t2-liho-quiz-video {
-  width: 26cqw;
-  height: 16cqh;
-  margin: 0 auto 0.8cqh;
+  width: 34cqw;
+  height: 19cqh;
+  margin: 0 auto 0.6cqh;
 }
 
 .t2-seal-award-video {
-  width: 44cqw;
-  height: 28cqh;
+  width: 56cqw;
+  height: 31cqh;
   margin: 0 auto;
 }
 
 .t2-hug-video {
-  width: 30cqw;
-  height: 16cqh;
+  width: 36cqw;
+  height: 18cqh;
   margin: 0 auto;
 }
 

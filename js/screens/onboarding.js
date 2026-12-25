@@ -175,10 +175,14 @@ export function renderState2Welcome(container) {
   activeTimers.push(
     setTimeout(() => {
       if (leaving) return;
-      lihoVoice.speakLine('s2_intro', null, { lang: appState.lang }).then((res) => {
-        // Respect manual stop/close; auto-advance only on natural completion
+      const minShowPromise = new Promise((res) => {
+        activeTimers.push(setTimeout(res, 7400));
+      });
+      const voiceDonePromise = lihoVoice.speakLine('s2_intro', null, { lang: appState.lang });
+      Promise.all([minShowPromise, voiceDonePromise]).then(([, res]) => {
+        // Respect manual stop/close; auto-advance only on natural completion after full 8s welcome reveal
         if (!leaving && !(res && res.interrupted)) {
-          activeTimers.push(setTimeout(proceed, 800));
+          activeTimers.push(setTimeout(proceed, 650));
         }
       });
     }, 240)
