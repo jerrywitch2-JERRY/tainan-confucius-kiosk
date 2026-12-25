@@ -77,8 +77,23 @@ export function renderTrack1Building(container) {
         </div>
       </div>
 
-      <!-- Middle Info Card: Active Architectural Feature + Li-Ho Character & Narration Control -->
+      <!-- Middle Info Card: Real Photo Close-Up + Active Architectural Feature + Narration Control -->
       <div class="bldg-detail-card glass-card-gold" id="bldg-detail-card">
+        ${
+          activeFeature.photo
+            ? `
+          <button type="button" class="bldg-feature-photo-btn" id="btn-bldg-photo-zoom" aria-label="點擊放大檢視實景特寫">
+            <img
+              src="${activeFeature.photo}"
+              alt="${activeFeature.shortLabel[lang] || activeFeature.shortLabel['zh-TW']}"
+              class="bldg-feature-photo"
+              id="bldg-feature-photo"
+            />
+            <span class="bldg-photo-zoom-badge">🔍 實景特寫</span>
+          </button>
+        `
+            : ''
+        }
         <div class="bldg-detail-body">
           <div class="bldg-detail-meta">
             <span class="bldg-step-badge">特色 0${activeIdx + 1} / 0${building.features.length}</span>
@@ -96,9 +111,26 @@ export function renderTrack1Building(container) {
         <img
           src="${activeFeature.lihoPose}"
           alt="禮虎導覽"
-          class="bldg-liho-guide"
+          class="bldg-liho-guide bldg-liho-guide-compact"
           id="bldg-liho-guide"
         />
+      </div>
+
+      <!-- Tap-to-Zoom High-Res Feature Photo Lightbox on Pure #000000 Transparent OLED -->
+      <div class="bldg-lightbox hidden" id="bldg-photo-lightbox" role="dialog" aria-modal="true" aria-label="實景特寫放大檢視">
+        <div class="bldg-lightbox-card glass-card-gold">
+          <div class="bldg-lightbox-top">
+            <strong id="bldg-lb-title">${activeFeature.title[lang] || activeFeature.title['zh-TW']}</strong>
+            <button type="button" class="pill-btn pill-red" id="btn-bldg-lb-close" style="padding: 0.55cqh 2.2cqw; font-size: 2.3cqw;">✕ 關閉</button>
+          </div>
+          <img
+            src="${activeFeature.photo || ''}"
+            alt="${activeFeature.shortLabel[lang] || activeFeature.shortLabel['zh-TW']}"
+            class="bldg-lightbox-img"
+            id="bldg-lb-img"
+          />
+          <p class="bldg-lightbox-desc" id="bldg-lb-desc">${activeFeature.desc[lang] || activeFeature.desc['zh-TW']}</p>
+        </div>
       </div>
 
       <!-- Lower Golden Touch Zone: Dedicated Feature Selector Buttons -->
@@ -226,6 +258,7 @@ export function renderTrack1Building(container) {
     const descEl = container.querySelector('#bldg-feature-desc');
     const badgeEl = container.querySelector('.bldg-step-badge');
     const lihoEl = container.querySelector('#bldg-liho-guide');
+    const photoEl = container.querySelector('#bldg-feature-photo');
 
     card.classList.add('fading');
     setTimeout(() => {
@@ -233,6 +266,10 @@ export function renderTrack1Building(container) {
       titleEl.textContent = feat.title[lang] || feat.title['zh-TW'];
       descEl.textContent = feat.desc[lang] || feat.desc['zh-TW'];
       lihoEl.src = feat.lihoPose;
+      if (photoEl && feat.photo) {
+        photoEl.src = feat.photo;
+        photoEl.alt = feat.shortLabel[lang] || feat.shortLabel['zh-TW'];
+      }
       card.classList.remove('fading');
       syncListenBtn();
     }, 150);
@@ -257,6 +294,38 @@ export function renderTrack1Building(container) {
       selectFeature(btn.dataset.feature, true);
     });
   });
+
+  // Bind Tap-to-Zoom Feature Photo Lightbox
+  const photoZoomBtn = container.querySelector('#btn-bldg-photo-zoom');
+  const lightboxEl = container.querySelector('#bldg-photo-lightbox');
+  const lbImg = container.querySelector('#bldg-lb-img');
+  const lbTitle = container.querySelector('#bldg-lb-title');
+  const lbDesc = container.querySelector('#bldg-lb-desc');
+  const lbCloseBtn = container.querySelector('#btn-bldg-lb-close');
+
+  const closeLightbox = () => {
+    if (lightboxEl) lightboxEl.classList.add('hidden');
+  };
+
+  if (photoZoomBtn && lightboxEl) {
+    photoZoomBtn.addEventListener('click', () => {
+      const curFeat =
+        building.features.find((f) => f.id === appState.activeFeatureId) || building.features[0];
+      if (!curFeat || !curFeat.photo) return;
+      playBronzeBell(659.25, 0.8, 0.11);
+      if (lbImg) {
+        lbImg.src = curFeat.photo;
+        lbImg.alt = curFeat.shortLabel[lang] || curFeat.shortLabel['zh-TW'];
+      }
+      if (lbTitle) lbTitle.textContent = curFeat.title[lang] || curFeat.title['zh-TW'];
+      if (lbDesc) lbDesc.textContent = curFeat.desc[lang] || curFeat.desc['zh-TW'];
+      lightboxEl.classList.remove('hidden');
+    });
+    if (lbCloseBtn) lbCloseBtn.addEventListener('click', closeLightbox);
+    lightboxEl.addEventListener('click', (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+  }
 
   // Bind Explicit Listen / Pause Button on Explanation Card
   listenBtn.addEventListener('click', () => {

@@ -3609,14 +3609,15 @@ body.bg-mode-pure .liho-motion-video {
   filter: drop-shadow(0 0 28px rgba(229, 185, 92, 0.18));
 }
 
-/* State 3 & State 4 Top Mascot Waving Video */
+/* State 3 & State 4 Top Mascot Waving Video (Dead-Center via left/right/margin, immune to transform animations!) */
 .art-liho-motion-dock {
   position: absolute;
-  left: 50%;
-  top: 13.5%;
-  transform: translateX(-50%);
-  width: 44cqw;
-  height: 31cqh;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  top: 16%;
+  width: 62cqw;
+  height: 40cqh;
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -3625,9 +3626,9 @@ body.bg-mode-pure .liho-motion-video {
 }
 
 .art-liho-motion-dock.state4-dock {
-  top: 12.2%;
-  width: 42cqw;
-  height: 29.5cqh;
+  top: 13.5%;
+  width: 58cqw;
+  height: 39cqh;
 }
 
 .art-liho-wave-video {
@@ -3849,4 +3850,100 @@ body.bg-mode-pure .liho-motion-video {
   width: 30cqw;
   height: 16cqh;
   margin: 0 auto;
+}
+
+/* v9.1 Building Feature Real Photo Thumbnail Card & Floating OLED Lightbox */
+.bldg-feature-photo-btn {
+  position: relative;
+  width: 26cqw;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  border-radius: 2cqw;
+  overflow: hidden;
+  border: 1.5px solid rgba(229, 185, 92, 0.78);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 12px rgba(229, 185, 92, 0.25);
+  transition: transform 200ms var(--ease-scholar), box-shadow 200ms var(--ease-scholar);
+  background: #0a0808;
+}
+
+.bldg-feature-photo-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.78), 0 0 18px rgba(229, 185, 92, 0.55);
+}
+
+.bldg-feature-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bldg-photo-zoom-badge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.35cqh 0.8cqw;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(10, 7, 8, 0.86) 100%);
+  color: #ffe8a3;
+  font-size: 1.75cqw;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.bldg-liho-guide-compact {
+  width: 14cqw !important;
+  flex-shrink: 0;
+}
+
+.bldg-lightbox {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 5cqw;
+  animation: fadeUpSoft 240ms var(--ease-scholar);
+}
+
+.bldg-lightbox.hidden {
+  display: none;
+}
+
+.bldg-lightbox-card {
+  width: 100%;
+  max-width: 90cqw;
+  padding: 2.2cqh 3.6cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqh;
+  background: rgba(12, 8, 9, 0.96);
+}
+
+.bldg-lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  color: #ffe8a3;
+  font-family: var(--font-display);
+  font-size: 3.2cqw;
+}
+
+.bldg-lightbox-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2.2cqw;
+  border: 1.5px solid rgba(229, 185, 92, 0.72);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.bldg-lightbox-desc {
+  font-size: 2.65cqw;
+  line-height: 1.55;
+  color: #f6ead4;
 }

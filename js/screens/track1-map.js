@@ -46,10 +46,10 @@ const ART_MAP_HOTSPOTS = [
 ];
 
 const VIEW_LABELS = {
-  'zh-TW': { m3d: '🗺 3D 鳥瞰實景', m2d: '📐 2D 建築平面圖', cardTitle: '全臺首學・建築彩蛋解構', tapHint: '點擊禮虎問問題' },
-  en:      { m3d: '🗺 3D Aerial View', m2d: '📐 2D Floor Plan', cardTitle: 'First Academy · Architecture Secrets', tapHint: 'Tap Li-Ho to Ask' },
-  ja:      { m3d: '🗺 3D 鳥瞰マップ', m2d: '📐 2D 建築平面図', cardTitle: '全臺首学・建築の秘密解読', tapHint: '禮虎をタップして質問' },
-  ko:      { m3d: '🗺 3D 조감도', m2d: '📐 2D 건축 평면도', cardTitle: '전대수학 · 건축 비밀 해부', tapHint: '리호를 눌러 질문하기' },
+  'zh-TW': { cardTitle: '全臺首學・建築彩蛋解構', tapHint: '點擊禮虎問問題' },
+  en:      { cardTitle: 'First Academy · Architecture Secrets', tapHint: 'Tap Li-Ho to Ask' },
+  ja:      { cardTitle: '全臺首学・建築の秘密解読', tapHint: '禮虎をタップして質問' },
+  ko:      { cardTitle: '전대수학 · 건축 비밀 해부', tapHint: '리호를 눌러 질문하기' },
 };
 
 function formatTime(sec) {
@@ -61,7 +61,6 @@ function formatTime(sec) {
 
 export function renderTrack1Map(container) {
   const lang = appState.lang;
-  const viewMode = appState.mapViewMode || '3d';
   const vLabels = VIEW_LABELS[lang] || VIEW_LABELS['zh-TW'];
   const activeLm = LANDMARKS.find((l) => l.id === appState.selectedLandmarkId) || LANDMARKS[0];
   const activeEgg = activeLm.easterEggs.find((e) => e.id === appState.selectedEggId) || activeLm.easterEggs[0] || null;
@@ -69,50 +68,29 @@ export function renderTrack1Map(container) {
 
   container.innerHTML = `
     <div class="art-screen" id="t1-map-screen">
-      <!-- Top Segmented View Mode Switcher (3D Aerial Art <-> 2D Architectural Floor Plan) -->
-      <div class="map-view-switcher" role="tablist" aria-label="地圖檢視模式切換">
-        <button type="button" class="map-mode-pill ${viewMode === '3d' ? 'active' : ''}" id="btn-map-3d" role="tab" aria-selected="${viewMode === '3d'}">
-          ${vLabels.m3d}
-        </button>
-        <button type="button" class="map-mode-pill ${viewMode === '2d' ? 'active' : ''}" id="btn-map-2d" role="tab" aria-selected="${viewMode === '2d'}">
-          ${vLabels.m2d}
-        </button>
+      <!-- Top Slice: Updated 20-Landmark 3D Isometric Map (05-temple-map-v2.jpg) -->
+      <div class="art-map-top-slice">
+        <img src="./assets/track1/05-temple-map-v2.jpg" alt="臺南孔廟 20 景手繪 3D 鳥瞰互動地圖" class="art-full-img art-blend" />
       </div>
 
-      ${
-        viewMode === '3d'
-          ? `
-        <!-- Top Slice: Updated 20-Landmark 3D Isometric Map (05-temple-map-v2.jpg) -->
-        <div class="art-map-top-slice">
-          <img src="./assets/track1/05-temple-map-v2.jpg" alt="臺南孔廟 20 景手繪 3D 鳥瞰互動地圖" class="art-full-img art-blend" />
-        </div>
-
-        <!-- 9 Interactive Hotspots Precisely Aligned to Updated 3D Map Landmarks -->
-        ${ART_MAP_HOTSPOTS.map((spot, idx) => {
-          const lm = LANDMARKS.find((l) => l.id === spot.id) || activeLm;
-          const isActive = spot.id === activeLm.id;
-          return `
-            <button
-              type="button"
-              class="map-hotspot ${isActive ? 'active' : ''} ${spot.pulse ? 'map-hotspot-featured' : ''}"
-              data-id="${spot.id}"
-              aria-label="#${spot.id} ${lm.name[lang] || lm.name['zh-TW']}"
-              title="#${spot.id} ${lm.name[lang] || lm.name['zh-TW']}"
-              style="left: ${spot.x}%; top: ${spot.y}%; --pin-delay: ${200 + idx * 45}ms;"
-            >
-              ${spot.pulse ? '<span class="map-hotspot-pulse"></span>' : ''}
-              <span class="hotspot-ring-active"></span>
-            </button>
-          `;
-        }).join('')}
-      `
-          : `
-        <!-- Pure-Black 2D Architectural Floor Plan (1-20 Legend + Restrooms + Streets) -->
-        <div class="map-floorplan-stage">
-          <img src="./assets/track1/05-floorplan-2d.jpg" alt="臺南孔廟 2D 建築動線平面圖與全區 20 景圖例" class="map-floorplan-img" />
-        </div>
-      `
-      }
+      <!-- 9 Interactive Hotspots Precisely Aligned to Updated 3D Map Landmarks -->
+      ${ART_MAP_HOTSPOTS.map((spot, idx) => {
+        const lm = LANDMARKS.find((l) => l.id === spot.id) || activeLm;
+        const isActive = spot.id === activeLm.id;
+        return `
+          <button
+            type="button"
+            class="map-hotspot ${isActive ? 'active' : ''} ${spot.pulse ? 'map-hotspot-featured' : ''}"
+            data-id="${spot.id}"
+            aria-label="#${spot.id} ${lm.name[lang] || lm.name['zh-TW']}"
+            title="#${spot.id} ${lm.name[lang] || lm.name['zh-TW']}"
+            style="left: ${spot.x}%; top: ${spot.y}%; --pin-delay: ${200 + idx * 45}ms;"
+          >
+            ${spot.pulse ? '<span class="map-hotspot-pulse"></span>' : ''}
+            <span class="hotspot-ring-active"></span>
+          </button>
+        `;
+      }).join('')}
 
       <!-- Middle Pure-Black Transparent Dock: Selected Landmark Info & In-Place Yayue 13 Bar -->
       <div class="map-mid-dock">
@@ -205,24 +183,6 @@ export function renderTrack1Map(container) {
   `;
 
   activateLihoMotion(container);
-
-  // Switch between 3D Aerial View & 2D Floor Plan
-  const btn3d = container.querySelector('#btn-map-3d');
-  const btn2d = container.querySelector('#btn-map-2d');
-  if (btn3d) {
-    btn3d.addEventListener('click', () => {
-      if (appState.mapViewMode === '3d') return;
-      playBronzeBell(659.25, 0.7, 0.1);
-      setState({ mapViewMode: '3d' });
-    });
-  }
-  if (btn2d) {
-    btn2d.addEventListener('click', () => {
-      if (appState.mapViewMode === '2d') return;
-      playBronzeBell(587.33, 0.7, 0.1);
-      setState({ mapViewMode: '2d' });
-    });
-  }
 
   // Tapping animated Li-Ho opens Ask Li-Ho AI Concierge directly!
   const lihoBtn = container.querySelector('#btn-map-liho-ai');

@@ -29,7 +29,6 @@ export const appState = {
   simHighNoise: false,
 
   // Track 1
-  mapViewMode: '3d', // '3d' (20-landmark aerial art) | '2d' (architectural floor plan)
   selectedLandmarkId: 9,
   selectedEggId: null,
   activeBuildingId: 'dacheng', // 'dacheng' | 'minglun'

@@ -512,6 +512,7 @@ export const BUILDING_SHOWCASES = {
         y: 22.4,
         voiceId: 'bldg_dacheng_tongtian',
         lihoPose: './assets/liho/point-left.png',
+        photo: './assets/track1/features/dacheng_tongtian.jpg',
         shortLabel: {
           'zh-TW': '通天筒（藏經筒）',
           en: 'Tongtian Columns',
@@ -538,6 +539,7 @@ export const BUILDING_SHOWCASES = {
         y: 19.5,
         voiceId: 'bldg_dacheng_pagoda',
         lihoPose: './assets/liho/scholar-teach.png',
+        photo: './assets/track1/features/dacheng_pagoda.jpg',
         shortLabel: {
           'zh-TW': '雙龍護塔（九層寶塔）',
           en: 'Twin Dragons & Pagoda',
@@ -564,6 +566,7 @@ export const BUILDING_SHOWCASES = {
         y: 37.5,
         voiceId: 'bldg_dacheng_chixiao',
         lihoPose: './assets/liho/scholar-idea.png',
+        photo: './assets/track1/features/dacheng_chixiao.jpg',
         shortLabel: {
           'zh-TW': '屋脊鴟鴞（有教無類）',
           en: 'Roof Owls (Chixiao)',
@@ -590,6 +593,7 @@ export const BUILDING_SHOWCASES = {
         y: 48.0,
         voiceId: 'bldg_dacheng_plaque',
         lihoPose: './assets/liho/plaque-1.png',
+        photo: './assets/track1/features/dacheng_plaque.jpg',
         shortLabel: {
           'zh-TW': '重檐歇山與御賜匾額',
           en: 'Double Eaves & Plaques',
@@ -616,6 +620,7 @@ export const BUILDING_SHOWCASES = {
         y: 82.5,
         voiceId: 'bldg_dacheng_terrace',
         lihoPose: './assets/liho/dance-1.png',
+        photo: './assets/track1/features/dacheng_terrace.jpg',
         shortLabel: {
           'zh-TW': '露臺丹墀（六佾舞台）',
           en: 'Ceremonial Terrace',
@@ -665,6 +670,7 @@ export const BUILDING_SHOWCASES = {
         y: 38.8,
         voiceId: 'bldg_minglun_plaque',
         lihoPose: './assets/liho/plaque-2.png',
+        photo: './assets/track1/features/minglun_plaque.jpg',
         shortLabel: {
           'zh-TW': '明倫堂古匾與左學右廟',
           en: 'Hall Plaque & Layout',
@@ -691,6 +697,7 @@ export const BUILDING_SHOWCASES = {
         y: 61.0,
         voiceId: 'bldg_minglun_daxue',
         lihoPose: './assets/liho/scholar-book.png',
+        photo: './assets/track1/features/minglun_daxue.jpg',
         shortLabel: {
           'zh-TW': '巨幅「大學」壁書',
           en: 'Great Learning Wall',
@@ -717,6 +724,7 @@ export const BUILDING_SHOWCASES = {
         y: 50.2,
         voiceId: 'bldg_minglun_virtues',
         lihoPose: './assets/liho/scholar-teach.png',
+        photo: './assets/track1/features/minglun_virtues.jpg',
         shortLabel: {
           'zh-TW': '忠孝節義四字古匾',
           en: 'Four Virtues Plaques',
@@ -743,6 +751,7 @@ export const BUILDING_SHOWCASES = {
         y: 50.8,
         voiceId: 'bldg_minglun_timber',
         lihoPose: './assets/liho/point-right.png',
+        photo: './assets/track1/features/minglun_timber.jpg',
         shortLabel: {
           'zh-TW': '傳統木構與採光講堂',
           en: 'Timber Truss Lecture Hall',
@@ -769,6 +778,7 @@ export const BUILDING_SHOWCASES = {
         y: 82.0,
         voiceId: 'bldg_minglun_gate',
         lihoPose: './assets/liho/welcome-arms.png',
+        photo: './assets/track1/features/minglun_gate.jpg',
         shortLabel: {
           'zh-TW': '入德之門與進學動線',
           en: 'Gate of Entering Virtue',
