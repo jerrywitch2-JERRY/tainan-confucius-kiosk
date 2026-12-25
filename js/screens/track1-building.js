@@ -64,6 +64,34 @@ const FEATURE_PREFIX = {
   ko: '특징',
 };
 
+/* v9.6 Exact Head-to-Foot Body-Height Normalization (Reference = point-left.png @ 17.82 cqw tiger stature)
+   Every pose's CSS height = 17.82 cqw * (image_height / tiger_head_to_foot_px), so hats/lightbulbs/feathers
+   extend naturally upward while Li-Ho's actual head-to-foot height stays 100% identical across all 12 screens! */
+const LIHO_POSE_METRICS = {
+  './assets/liho/point-left.png':    { h: '18.05cqw', shiftX: '0cqw' },
+  './assets/liho/point-right.png':   { h: '18.09cqw', shiftX: '0cqw' },
+  './assets/liho/welcome-arms.png':  { h: '18.60cqw', shiftX: '0cqw' },
+  './assets/liho/scholar-teach.png': { h: '22.05cqw', shiftX: '0.2cqw' },
+  './assets/liho/scholar-idea.png':  { h: '22.45cqw', shiftX: '0cqw' },
+  './assets/liho/scholar-book.png':  { h: '19.37cqw', shiftX: '0cqw' },
+  './assets/liho/dance-1.png':       { h: '22.90cqw', shiftX: '0.9cqw' },
+  './assets/liho/raise-hand.png':    { h: '18.60cqw', shiftX: '0cqw' },
+  './assets/liho/wave.png':          { h: '18.60cqw', shiftX: '0.2cqw' },
+};
+
+function getLihoPoseStyle(poseSrc) {
+  const m = LIHO_POSE_METRICS[poseSrc] || { h: '18.05cqw', shiftX: '0cqw' };
+  return `--liho-h: ${m.h}; --liho-shift-x: ${m.shiftX};`;
+}
+
+function applyLihoPose(imgEl, poseSrc) {
+  if (!imgEl) return;
+  const m = LIHO_POSE_METRICS[poseSrc] || { h: '18.05cqw', shiftX: '0cqw' };
+  imgEl.src = poseSrc;
+  imgEl.style.setProperty('--liho-h', m.h);
+  imgEl.style.setProperty('--liho-shift-x', m.shiftX);
+}
+
 function formatTime(sec) {
   const s = Math.floor(sec);
   const mm = String(Math.floor(s / 60)).padStart(2, '0');
@@ -183,12 +211,15 @@ export function renderTrack1Building(container) {
             ${initialDesc}
           </p>
         </div>
-        <img
-          src="${initialPose}"
-          alt="禮虎導覽"
-          class="bldg-liho-guide"
-          id="bldg-liho-guide"
-        />
+        <div class="bldg-liho-anchor" aria-hidden="true">
+          <img
+            src="${initialPose}"
+            alt="禮虎導覽"
+            class="bldg-liho-guide"
+            id="bldg-liho-guide"
+            style="${getLihoPoseStyle(initialPose)}"
+          />
+        </div>
       </div>
 
       <!-- Lower Golden Touch Zone: Dedicated Feature Selector Buttons -->
@@ -317,7 +348,7 @@ export function renderTrack1Building(container) {
       badgeEl.textContent = overview.badge[lang] || overview.badge['zh-TW'];
       titleEl.textContent = overview.title[lang] || overview.title['zh-TW'];
       descEl.textContent = overview.desc[lang] || overview.desc['zh-TW'];
-      lihoEl.src = overview.lihoPose;
+      applyLihoPose(lihoEl, overview.lihoPose);
       cardEl.classList.remove('fading');
       syncListenBtn();
     }, 150);
@@ -379,7 +410,7 @@ export function renderTrack1Building(container) {
       badgeEl.textContent = `${featPrefix} 0${fIdx + 1} / 0${building.features.length}`;
       titleEl.textContent = feat.title[lang] || feat.title['zh-TW'];
       descEl.textContent = feat.desc[lang] || feat.desc['zh-TW'];
-      lihoEl.src = feat.lihoPose;
+      applyLihoPose(lihoEl, feat.lihoPose);
       cardEl.classList.remove('fading');
       syncListenBtn();
     }, 150);

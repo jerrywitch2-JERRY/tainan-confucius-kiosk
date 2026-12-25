@@ -592,7 +592,7 @@ export const BUILDING_SHOWCASES = {
         x: 50.0,
         y: 48.0,
         voiceId: 'bldg_dacheng_plaque',
-        lihoPose: './assets/liho/plaque-1.png',
+        lihoPose: './assets/liho/raise-hand.png',
         photo: './assets/track1/features/dacheng_plaque.jpg',
         shortLabel: {
           'zh-TW': '重檐歇山與御賜匾額',
@@ -669,7 +669,7 @@ export const BUILDING_SHOWCASES = {
         x: 50.0,
         y: 38.8,
         voiceId: 'bldg_minglun_plaque',
-        lihoPose: './assets/liho/plaque-2.png',
+        lihoPose: './assets/liho/wave.png',
         photo: './assets/track1/features/minglun_plaque.jpg',
         shortLabel: {
           'zh-TW': '明倫堂古匾與左學右廟',

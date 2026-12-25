@@ -3347,6 +3347,7 @@ body.bg-mode-pure .liuyi-card-slice {
   min-height: 11.8cqh;
   display: flex;
   align-items: center;
+  overflow: visible;
   opacity: 0;
   transform: translateY(26px);
   animation: cardSlideUp 440ms var(--ease-scholar) 140ms forwards;
@@ -3359,7 +3360,7 @@ body.bg-mode-pure .liuyi-card-slice {
 
 .bldg-detail-body {
   flex: 1;
-  padding-right: 16cqw;
+  padding-right: 17.6cqw;
   min-width: 0;
 }
 
@@ -3414,12 +3415,25 @@ body.bg-mode-pure .liuyi-card-slice {
   color: var(--color-ivory-text);
 }
 
-.bldg-liho-guide {
+.bldg-liho-anchor {
   position: absolute;
-  right: 0.9cqw;
+  right: 0.7cqw;
   bottom: 0.4cqh;
-  width: 15.2cqw;
-  height: auto;
+  width: 17.2cqw;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.bldg-liho-guide {
+  display: block;
+  height: var(--liho-h, 18.05cqw);
+  width: auto;
+  max-width: none;
+  flex-shrink: 0;
+  transform: translateX(var(--liho-shift-x, 0cqw));
   pointer-events: none;
   filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.88));
   animation: lihoPeek 400ms var(--ease-scholar) 220ms backwards;
