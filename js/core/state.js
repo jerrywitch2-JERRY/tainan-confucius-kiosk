@@ -98,9 +98,25 @@ export function navigate(nextScreen, extraPatch = {}) {
   notify('navigate', { from: appState.prevScreen, to: nextScreen });
 }
 
+const HTML_LANG_MAP = {
+  'zh-TW': 'zh-Hant',
+  en: 'en',
+  ja: 'ja',
+  ko: 'ko',
+};
+
+function syncDocumentLang(lang) {
+  if (typeof document === 'undefined' || !document.documentElement) return;
+  document.documentElement.lang = HTML_LANG_MAP[lang] || 'zh-Hant';
+  document.documentElement.dataset.lang = lang;
+}
+
+syncDocumentLang(appState.lang);
+
 export function setLanguage(lang) {
   if (appState.lang === lang) return;
   appState.lang = lang;
+  syncDocumentLang(lang);
   touchActivity();
   notify('lang-change', { lang });
 }

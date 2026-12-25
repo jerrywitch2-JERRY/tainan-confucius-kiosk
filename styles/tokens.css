@@ -40,10 +40,15 @@
   --glow-indigo-gold: 0 0 18px rgba(0, 71, 186, 0.45), inset 0 0 12px rgba(229, 185, 92, 0.16);
   --glow-gold-strong: 0 0 24px rgba(229, 185, 92, 0.65);
 
-  /* Typography */
-  --font-display: 'ARShangHaiSong', 'Songti TC', 'Noto Serif TC', 'PMingLiU', serif;
-  --font-body: 'PingFang TC', 'Noto Sans TC', 'Hiragino Sans', -apple-system, sans-serif;
-  --font-en: 'Bodoni 72', 'Didot', Georgia, serif;
+  /* Typography — v9.3 Strict 2+1 Functional Hierarchy (zh-TW default) */
+  /* Level 1: Cultural Display & Classics — True Bold Mingti / Serif (600-700, zero faux-bold) */
+  --font-display: 'Noto Serif TC', 'Songti TC', 'ARShangHaiSong', 'PMingLiU', serif;
+  /* Level 2: ALL Interactive Buttons & Readable Body Copy — Crisp High-Contrast Sans */
+  --font-ui: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: var(--font-ui);
+  /* Level 3: Telemetry & Tabular Timers */
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, monospace;
+  --font-en: 'Bodoni 72', 'Noto Serif', Georgia, serif;
 
   /* Global Scholarly Motion Easing */
   --ease-scholar: cubic-bezier(0.22, 1, 0.36, 1);
@@ -51,6 +56,25 @@
   /* Radii */
   --radius-card: 2.8cqw;
   --radius-pill: 999px;
+}
+
+/* Language-Specific Harmonized 4-Language Typography (Same Museum Tone Across zh-TW / en / ja / ko!) */
+:root[data-lang='en'] {
+  --font-display: 'Bodoni 72', 'Noto Serif', Georgia, 'Times New Roman', serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Noto Sans TC', sans-serif;
+  --font-body: var(--font-ui);
+}
+
+:root[data-lang='ja'] {
+  --font-display: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'MS PMincho', serif;
+  --font-ui: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', -apple-system, sans-serif;
+  --font-body: var(--font-ui);
+}
+
+:root[data-lang='ko'] {
+  --font-display: 'Noto Serif KR', 'AppleMyungjo', 'Batang', 'Noto Serif TC', serif;
+  --font-ui: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif;
+  --font-body: var(--font-ui);
 }
 
 * {

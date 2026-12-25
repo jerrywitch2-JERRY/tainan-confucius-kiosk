@@ -555,7 +555,7 @@ body.bg-mode-dacheng .backdrop-dacheng {
 }
 
 .lang-big-btn .lang-main {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 4.8cqw;
   font-weight: 700;
   color: #ffffff;
@@ -628,7 +628,7 @@ body.bg-mode-dacheng .backdrop-dacheng {
 }
 
 .track-card-btn .track-title {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 6.2cqw;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1469,8 +1469,9 @@ body.bg-mode-dacheng .backdrop-dacheng {
 }
 
 .quiz-opt-title {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 4cqw;
+  font-weight: 600;
   color: #ffffff;
   display: block;
 }
@@ -2361,7 +2362,7 @@ body.bg-mode-dacheng .backdrop-dacheng {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 5cqw;
   font-weight: 700;
   color: #ffffff;
@@ -2543,7 +2544,7 @@ body.bg-mode-pure .liuyi-card-slice {
   background: linear-gradient(180deg, #1b4274 0%, #15345e 100%);
   border: 1.6px solid #c9a861;
   color: #faf6ee;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 3.15cqw;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -2758,9 +2759,9 @@ body.bg-mode-pure .liuyi-card-slice {
   position: relative;
   z-index: 2;
   border-radius: 1.6cqw;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 3.1cqw;
-  font-weight: 700;
+  font-weight: 600;
   color: rgba(246, 232, 208, 0.78);
   border: 1.2px solid rgba(201, 166, 98, 0.45);
   transition: color 200ms var(--ease-scholar);
@@ -3501,7 +3502,7 @@ body.bg-mode-pure .liuyi-card-slice {
 }
 
 .bldg-btn-label {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 2.45cqw;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -3519,9 +3520,9 @@ body.bg-mode-pure .liuyi-card-slice {
 .bldg-ext-btn {
   padding: 0.72cqh 1cqw;
   border-radius: 1.6cqw;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 2.25cqw;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-align: center;
   transition: transform 150ms var(--ease-scholar), box-shadow 150ms;
@@ -3656,7 +3657,7 @@ body.bg-mode-pure .liho-motion-video {
 .map-mode-pill {
   padding: 0.55cqh 2.6cqw;
   border-radius: 999px;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 2.35cqw;
   font-weight: 600;
   color: rgba(246, 234, 212, 0.78);
@@ -3761,7 +3762,7 @@ body.bg-mode-pure .liho-motion-video {
   flex: 1;
   padding: 1.25cqh 1.8cqw;
   border-radius: 2cqw;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 2.95cqw;
   font-weight: 600;
   color: #faf6ee;
@@ -3900,7 +3901,7 @@ body.bg-mode-pure .liho-motion-video {
   background: rgba(10, 7, 8, 0.82);
   border: 1px solid rgba(229, 185, 92, 0.65);
   color: #ffe8a3;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 2.25cqw;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -3944,7 +3945,7 @@ body.bg-mode-pure .liho-motion-video {
   background: rgba(200, 16, 46, 0.92);
   border: 1.5px solid rgba(255, 232, 163, 0.85);
   color: #fff8ea;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 6.2cqw;
   font-weight: 700;
   letter-spacing: 0.05em;

@@ -47,7 +47,7 @@ function renderBronzeBellSvg(bell) {
   const charsSvg = chars
     .map(
       (ch, i) =>
-        `<text x="42" y="${startY + i * lineStep}" text-anchor="middle" fill="#f9e5b4" font-size="${fontSize}" font-family="'ARShangHaiSongB5HKLight', 'Noto Serif TC', serif" font-weight="700">${ch}</text>`
+        `<text x="42" y="${startY + i * lineStep}" text-anchor="middle" fill="#f9e5b4" font-size="${fontSize}" font-family="'Noto Serif TC', 'Songti TC', 'ARShangHaiSong', serif" font-weight="700">${ch}</text>`
     )
     .join('');
 

@@ -57,6 +57,13 @@ const PIP_RETURN_LABEL = {
   ko: '↺ 3D 전경',
 };
 
+const FEATURE_PREFIX = {
+  'zh-TW': '特色',
+  en: 'Feature',
+  ja: '見どころ',
+  ko: '특징',
+};
+
 function formatTime(sec) {
   const s = Math.floor(sec);
   const mm = String(Math.floor(s / 60)).padStart(2, '0');
@@ -76,8 +83,9 @@ export function renderTrack1Building(container) {
   const isFocused = Boolean(activeFeature);
   const yayueStatus = yayuePlayer.getStatus();
 
+  const featPrefix = FEATURE_PREFIX[lang] || FEATURE_PREFIX['zh-TW'];
   const initialBadge = isFocused
-    ? `特色 0${activeIdx + 1} / 0${building.features.length}`
+    ? `${featPrefix} 0${activeIdx + 1} / 0${building.features.length}`
     : overview.badge[lang] || overview.badge['zh-TW'];
   const initialTitle = isFocused
     ? activeFeature.title[lang] || activeFeature.title['zh-TW']
@@ -368,7 +376,7 @@ export function renderTrack1Building(container) {
       photoCapEl.textContent = `0${fIdx + 1} ${feat.shortLabel[lang] || feat.shortLabel['zh-TW']}`;
       heroPhotoEl.classList.remove('swapping');
 
-      badgeEl.textContent = `特色 0${fIdx + 1} / 0${building.features.length}`;
+      badgeEl.textContent = `${featPrefix} 0${fIdx + 1} / 0${building.features.length}`;
       titleEl.textContent = feat.title[lang] || feat.title['zh-TW'];
       descEl.textContent = feat.desc[lang] || feat.desc['zh-TW'];
       lihoEl.src = feat.lihoPose;
