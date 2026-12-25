@@ -12,6 +12,7 @@ import { playBronzeBell, playWoodenYuStrike } from '../core/audio-engine.js';
 import { lihoVoice } from '../core/liho-voice.js';
 import { startCamera, stopCamera, captureFrameToRam, renderMockVisitorScene } from '../core/media-privacy.js';
 import { renderTrack2FooterHtml } from './track2-footer.js';
+import { renderLihoMotionHtml, activateLihoMotion, switchLihoMotion } from '../components/liho-motion.js';
 
 function buildTianyiSilhouetteSvg() {
   return `
@@ -54,8 +55,14 @@ export function renderTrack2Stage1(container, { showToast }) {
           <p class="t2-stage-sub">${t(lang, 'stage1Sub')}</p>
         </div>
 
-        <div class="glass-card" style="padding: 2.4cqh 4cqw; text-align: center;">
-          <img src="./assets/liho/scholar-think.png" alt="禮虎提問" style="width: 24cqw; margin-bottom: 1cqh;" />
+        <div class="glass-card" style="padding: 2cqh 4cqw; text-align: center;">
+          ${renderLihoMotionHtml({
+            id: 's1-quiz-liho',
+            clip: 'read_analects',
+            loop: true,
+            sfx: false,
+            className: 't2-liho-quiz-video',
+          })}
           <p style="font-family: var(--font-display); font-size: 4.1cqw; line-height: 1.5; color: #ffe8a3;">
             ${t(lang, 'stage1Question')}
           </p>
@@ -80,6 +87,10 @@ export function renderTrack2Stage1(container, { showToast }) {
       </div>
     `;
 
+    activateLihoMotion(container);
+    const quizLiho = container.querySelector('#s1-quiz-liho');
+    let resetQuizTimer = null;
+
     container.querySelector('#btn-s1-listen').addEventListener('click', () => {
       lihoVoice.toggleLine('t2_s1_intro', null, { lang });
     });
@@ -87,17 +98,23 @@ export function renderTrack2Stage1(container, { showToast }) {
     container.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const isCorrect = btn.dataset.correct === 'true';
+        clearTimeout(resetQuizTimer);
         if (isCorrect) {
           btn.classList.add('correct');
           playBronzeBell(523.25, 1.4, 0.2);
+          switchLihoMotion(quizLiho, 'correct', { loop: false, sfx: true, sfxVol: 0.45, restartIfSame: true });
           setTimeout(() => {
             setState({ stage1Step: 'pose' });
-          }, 520);
+          }, 920);
         } else {
           btn.classList.add('wrong');
           playWoodenYuStrike();
+          switchLihoMotion(quizLiho, 'wrong', { loop: false, sfx: true, sfxVol: 0.45, restartIfSame: true });
           showToast(t(lang, 'toastWrongOpt'));
           setTimeout(() => btn.classList.remove('wrong'), 700);
+          resetQuizTimer = setTimeout(() => {
+            switchLihoMotion(quizLiho, 'read_analects', { loop: true, sfx: false });
+          }, 1600);
         }
       });
     });
@@ -201,22 +218,27 @@ export function renderTrack2Stage1(container, { showToast }) {
       </div>
 
       <div class="glass-card seal-award-card">
-        <div style="display: flex; align-items: center; justify-content: center; gap: 5cqw; width: 100%;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 4cqw; width: 100%;">
           ${
             captured
               ? `<img src="${captured}" alt="作揖留影" style="width: 30cqw; aspect-ratio: 4/5; object-fit: cover; border-radius: 2cqw; border: 2px solid var(--color-ritual-gold);" />`
               : ''
           }
-          <div class="seal-stamp-big">
-            <span>${t(lang, 'sealEtiquette')}</span>
-            <span style="font-size: 2.3cqw; color: #ffe8a3;">+100</span>
-          </div>
+          ${renderLihoMotionHtml({
+            id: 's1-seal-video',
+            clip: 'seal_zhili',
+            loop: false,
+            sfx: true,
+            sfxVol: 0.45,
+            className: 't2-seal-award-video',
+            style: 'width: 42cqw; height: 24cqh;',
+          })}
         </div>
         <p style="font-size: 2.8cqw; line-height: 1.55; color: var(--color-ivory-text);">
           ${t(lang, 'stage1AwardDesc')}
         </p>
         <div style="display: flex; align-items: center; gap: 3cqw; width: 100%;">
-          <img src="./assets/liho/yes.png" alt="禮虎祝賀" style="width: 18cqw;" />
+          <span class="pill-btn pill-gold-mini" style="font-size: 2.5cqw; padding: 0.8cqh 2.6cqw; pointer-events: none;">${t(lang, 'sealEtiquette')} +100</span>
           <button type="button" class="cta-btn cta-red" id="btn-to-stage2" style="flex: 1;">
             ${t(lang, 'btnGoStage2')}
           </button>
@@ -226,6 +248,7 @@ export function renderTrack2Stage1(container, { showToast }) {
       ${renderTrack2FooterHtml()}
     </div>
   `;
+  activateLihoMotion(container);
 
   // Play authentic official Neo_子墨_穩健 MP3 ("哇，這記作揖姿勢真標準...")
   lihoVoice.speakLine('t2_s1_award', null, { lang });

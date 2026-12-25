@@ -10,6 +10,7 @@ import { SCREENS, appState, navigate, setLanguage, resetTrack2Progress } from '.
 import { t } from '../core/i18n.js';
 import { playBronzeBell } from '../core/audio-engine.js';
 import { lihoVoice } from '../core/liho-voice.js';
+import { renderLihoMotionHtml, activateLihoMotion } from '../components/liho-motion.js';
 
 let activeTimers = [];
 
@@ -142,13 +143,19 @@ export function renderState2Welcome(container) {
   container.innerHTML = `
     <div class="welcome-art-wrap" id="welcome-stage" role="button" tabindex="0" aria-label="禮虎自我介紹與歡迎參觀">
       <button type="button" class="skip-pill-btn" id="btn-s2-skip">略過 ⏭</button>
-      <img
-        src="./assets/track1/02-liho-welcome.jpg"
-        alt="禮虎現身 歡迎參觀"
-        class="art-full-img art-blend welcome-art-img"
-      />
+      <div class="s2-welcome-motion-stage">
+        ${renderLihoMotionHtml({
+          id: 's2-welcome-video',
+          clip: 'welcome',
+          loop: false,
+          sfx: true,
+          sfxVol: 0.36,
+          className: 's2-welcome-video',
+        })}
+      </div>
     </div>
   `;
+  activateLihoMotion(container);
 
   let leaving = false;
   const proceed = () => {
@@ -202,8 +209,14 @@ export function renderState3LangSelect(container) {
 
   container.innerHTML = `
     <div class="art-screen" id="lang-screen">
-      <div class="art-liho-slice s3-enter" style="clip-path: inset(0 0 43% 0);">
-        <img src="./assets/track1/03-lang-select.jpg" alt="禮虎揮手" class="art-full-img art-blend" />
+      <div class="art-liho-motion-dock s3-enter">
+        ${renderLihoMotionHtml({
+          id: 's3-wave-video',
+          clip: 'wave',
+          loop: true,
+          sfx: false,
+          className: 'art-liho-wave-video',
+        })}
       </div>
 
       ${langSlices
@@ -229,6 +242,7 @@ export function renderState3LangSelect(container) {
         .join('')}
     </div>
   `;
+  activateLihoMotion(container);
 
   let locked = false;
   container.querySelectorAll('.art-btn-slice').forEach((btn) => {
@@ -259,8 +273,14 @@ export function renderState4TrackHub(container) {
 
   container.innerHTML = `
     <div class="art-screen" id="hub-screen">
-      <div class="art-liho-slice s4-enter" style="clip-path: inset(11% 0 45% 0);">
-        <img src="./assets/track1/04-track-hub.jpg" alt="禮虎導覽入口" class="art-full-img art-blend" />
+      <div class="art-liho-motion-dock state4-dock s4-enter">
+        ${renderLihoMotionHtml({
+          id: 's4-wave-video',
+          clip: 'wave',
+          loop: true,
+          sfx: false,
+          className: 'art-liho-wave-video',
+        })}
       </div>
 
       <button
@@ -300,6 +320,7 @@ export function renderState4TrackHub(container) {
       </button>
     </div>
   `;
+  activateLihoMotion(container);
 
   let leaving = false;
   const enterTrack = (targetScreen, isTrack2 = false) => {

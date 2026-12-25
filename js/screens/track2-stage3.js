@@ -12,6 +12,7 @@ import { playBronzeBell, playWoodenYuStrike } from '../core/audio-engine.js';
 import { lihoVoice } from '../core/liho-voice.js';
 import { startVoiceRecognition } from '../core/media-privacy.js';
 import { renderTrack2FooterHtml } from './track2-footer.js';
+import { renderLihoMotionHtml, activateLihoMotion, switchLihoMotion } from '../components/liho-motion.js';
 
 export function renderTrack2Stage3(container, { showToast }) {
   const lang = appState.lang;
@@ -42,19 +43,28 @@ export function renderTrack2Stage3(container, { showToast }) {
           solved
             ? `<div class="analects-answer-reveal">${item.answer[lang] || item.answer['zh-TW']}</div>`
             : `
-          <div class="voice-meter-box">
-            <div class="eq-bars playing" id="s3-eq" style="height: 36px;">
-              <span class="eq-bar"></span><span class="eq-bar"></span>
-              <span class="eq-bar"></span><span class="eq-bar"></span>
-              <span class="eq-bar"></span><span class="eq-bar"></span>
-            </div>
-            <span id="s3-voice-status" class="fallback-notice">
-              ${fallbackTriggered ? t(lang, 'voiceFallback') : `${t(lang, 'voiceListening')} (${fallbackCountdown}s)`}
-            </span>
-            <div style="display: flex; gap: 2cqw; margin-top: 0.6cqh;">
-              <button type="button" class="pill-btn pill-red" id="btn-s3-sim-speak" style="font-size: 2.35cqw; padding: 0.7cqh 2.8cqw;">
-                🎙 ${t(lang, 'btnSimSpeak')}
-              </button>
+          <div class="voice-meter-box" style="flex-direction: row; justify-content: center; gap: 3cqw;">
+            ${renderLihoMotionHtml({
+              id: 's3-quiz-liho',
+              clip: 'read_analects',
+              loop: true,
+              sfx: false,
+              style: 'width: 20cqw; height: 12cqh; flex-shrink: 0;',
+            })}
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.7cqh;">
+              <div class="eq-bars playing" id="s3-eq" style="height: 36px;">
+                <span class="eq-bar"></span><span class="eq-bar"></span>
+                <span class="eq-bar"></span><span class="eq-bar"></span>
+                <span class="eq-bar"></span><span class="eq-bar"></span>
+              </div>
+              <span id="s3-voice-status" class="fallback-notice">
+                ${fallbackTriggered ? t(lang, 'voiceFallback') : `${t(lang, 'voiceListening')} (${fallbackCountdown}s)`}
+              </span>
+              <div style="display: flex; gap: 2cqw; margin-top: 0.4cqh;">
+                <button type="button" class="pill-btn pill-red" id="btn-s3-sim-speak" style="font-size: 2.35cqw; padding: 0.7cqh 2.8cqw;">
+                  🎙 ${t(lang, 'btnSimSpeak')}
+                </button>
+              </div>
             </div>
           </div>
         `
@@ -65,21 +75,24 @@ export function renderTrack2Stage3(container, { showToast }) {
       ${
         solved
           ? `
-        <div class="glass-card-indigo seal-award-card" style="padding: 2.2cqh 3.8cqw;">
+        <div class="glass-card-indigo seal-award-card" style="padding: 2cqh 3.4cqw;">
           <div style="display: flex; align-items: center; gap: 3cqw; text-align: left; width: 100%;">
-            <img src="./assets/liho/scholar-book.png" alt="禮虎讀論語" style="width: 22cqw; flex-shrink: 0;" />
+            ${renderLihoMotionHtml({
+              id: 's3-seal-video',
+              clip: 'seal_mingsi',
+              loop: false,
+              sfx: true,
+              sfxVol: 0.45,
+              style: 'width: 34cqw; height: 21cqh; flex-shrink: 0;',
+            })}
             <div>
-              <span style="font-size: 2.5cqw; color: var(--color-ritual-gold); font-weight: 700;">${t(lang, 'wisdomLabel')}</span>
+              <span style="font-size: 2.5cqw; color: var(--color-ritual-gold); font-weight: 700;">${t(lang, 'wisdomLabel')} · ${t(lang, 'sealWisdom')} +100</span>
               <p style="font-size: 2.75cqw; line-height: 1.55; color: var(--color-ivory-text); margin-top: 0.5cqh;">
                 ${item.wisdom[lang] || item.wisdom['zh-TW']}
               </p>
             </div>
           </div>
           <div style="display: flex; align-items: center; gap: 3cqw; width: 100%;">
-            <div class="seal-stamp-big" style="width: 15cqw; height: 15cqw; background: var(--glass-indigo); font-size: 4.4cqw; flex-shrink: 0;">
-              <span>${t(lang, 'sealWisdom')}</span>
-              <span style="font-size: 1.8cqw; color: #ffe8a3;">+100</span>
-            </div>
             <button type="button" class="cta-btn cta-gold" id="btn-to-stage4" style="flex: 1;">
               ${t(lang, 'btnGoStage4')}
             </button>
@@ -110,6 +123,10 @@ export function renderTrack2Stage3(container, { showToast }) {
       ${renderTrack2FooterHtml()}
     </div>
   `;
+
+  activateLihoMotion(container);
+  const s3QuizLiho = container.querySelector('#s3-quiz-liho');
+  let s3ResetTimer = null;
 
   const completeStage3 = () => {
     if (solved) return;
@@ -155,14 +172,20 @@ export function renderTrack2Stage3(container, { showToast }) {
 
     container.querySelectorAll('#s3-choices .quiz-opt-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
+        clearTimeout(s3ResetTimer);
         if (btn.dataset.correct === 'true') {
           btn.classList.add('correct');
-          setTimeout(completeStage3, 280);
+          switchLihoMotion(s3QuizLiho, 'correct', { loop: false, sfx: true, sfxVol: 0.45, restartIfSame: true });
+          setTimeout(completeStage3, 820);
         } else {
           btn.classList.add('wrong');
           playWoodenYuStrike();
+          switchLihoMotion(s3QuizLiho, 'wrong', { loop: false, sfx: true, sfxVol: 0.45, restartIfSame: true });
           showToast(t(lang, 'stage3Sub'));
           setTimeout(() => btn.classList.remove('wrong'), 650);
+          s3ResetTimer = setTimeout(() => {
+            switchLihoMotion(s3QuizLiho, 'read_analects', { loop: true, sfx: false });
+          }, 1500);
         }
       });
     });

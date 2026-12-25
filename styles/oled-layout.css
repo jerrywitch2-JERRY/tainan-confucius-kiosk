@@ -2478,11 +2478,11 @@ body.bg-mode-pure .liuyi-card-slice {
   position: absolute;
   left: 4.5cqw;
   right: 4.5cqw;
-  top: 60.2%;
+  top: 61.6%;
   z-index: 18;
   display: flex;
   flex-direction: column;
-  gap: 0.6cqh;
+  gap: 0.55cqh;
 }
 
 .map-mid-dock .yayue-player-bar {
@@ -3575,3 +3575,278 @@ body.bg-mode-pure .liuyi-card-slice {
 
 
 
+
+
+/* ==========================================================================
+   v9.0 Transparent OLED Li-Ho Action Video & 3D/2D Dual Map Styles
+   ========================================================================== */
+.liho-motion-video {
+  display: block;
+  background: #000000;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+body.bg-mode-pure .liho-motion-video {
+  mix-blend-mode: lighten;
+}
+
+/* Onboarding State 2 Welcome Video (Full-stage centered transparent floating) */
+.s2-welcome-motion-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16cqh 4cqw 20cqh;
+  pointer-events: none;
+  animation: scaleFadeIn 500ms var(--ease-scholar) forwards;
+}
+
+.s2-welcome-video {
+  width: 88cqw;
+  max-height: 46cqh;
+  filter: drop-shadow(0 0 28px rgba(229, 185, 92, 0.18));
+}
+
+/* State 3 & State 4 Top Mascot Waving Video */
+.art-liho-motion-dock {
+  position: absolute;
+  left: 50%;
+  top: 13.5%;
+  transform: translateX(-50%);
+  width: 44cqw;
+  height: 31cqh;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 6;
+  animation: fadeUpSoft 500ms var(--ease-scholar) forwards;
+}
+
+.art-liho-motion-dock.state4-dock {
+  top: 12.2%;
+  width: 42cqw;
+  height: 29.5cqh;
+}
+
+.art-liho-wave-video {
+  width: 100%;
+  height: 100%;
+}
+
+/* Track 1: 3D Aerial <-> 2D Floor Plan Segmented Pill Switcher */
+.map-view-switcher {
+  position: absolute;
+  top: 8.6%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: inline-flex;
+  gap: 0.8cqw;
+  padding: 0.45cqh 1cqw;
+  border-radius: 999px;
+  background: rgba(12, 8, 9, 0.86);
+  border: 1px solid rgba(229, 185, 92, 0.55);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.map-mode-pill {
+  padding: 0.55cqh 2.6cqw;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 2.35cqw;
+  font-weight: 600;
+  color: rgba(246, 234, 212, 0.78);
+  transition: all 220ms var(--ease-scholar);
+  white-space: nowrap;
+}
+
+.map-mode-pill:hover {
+  color: #fff6df;
+}
+
+.map-mode-pill.active {
+  background: linear-gradient(135deg, rgba(200, 16, 46, 0.94), rgba(145, 12, 34, 0.96));
+  color: #fff9ec;
+  border: 1px solid rgba(229, 185, 92, 0.75);
+  box-shadow: 0 0 14px rgba(200, 16, 46, 0.55);
+}
+
+/* 2D Architectural Floor Plan Pure-Black Stage */
+.map-floorplan-stage {
+  position: absolute;
+  top: 12.6%;
+  left: 3cqw;
+  right: 3cqw;
+  height: 46.8%;
+  display: grid;
+  place-items: center;
+  z-index: 8;
+  animation: mapEnter 450ms var(--ease-scholar) forwards;
+}
+
+.map-floorplan-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 2cqw;
+  border: 1px solid rgba(229, 185, 92, 0.25);
+  mix-blend-mode: lighten;
+}
+
+/* Track 1 v9.0 Bottom Native Transparent OLED Card + Animated Li-Ho */
+.map-v9-bottom-card {
+  position: absolute;
+  left: 5cqw;
+  right: 5cqw;
+  bottom: 3.4cqh;
+  height: 17.2cqh;
+  z-index: 16;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5cqh 2.8cqw 1.5cqh 3.6cqw;
+  border-radius: 2.8cqw;
+  background: rgba(10, 7, 8, 0.88);
+  border: 2px solid #a81c2c;
+  box-shadow: inset 0 0 0 3px rgba(229, 185, 92, 0.52), 0 10px 30px rgba(0, 0, 0, 0.75);
+  animation: cardSlideUp 450ms var(--ease-scholar) 160ms both;
+}
+
+.map-v9-card-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9cqh;
+  padding-right: 23.5cqw;
+}
+
+.map-v9-card-title {
+  font-family: var(--font-display);
+  font-size: 4.35cqw;
+  font-weight: 700;
+  color: #f6e7cb;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-v9-card-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  color: rgba(229, 185, 92, 0.75);
+  font-size: 2cqw;
+}
+
+.map-v9-card-divider::before,
+.map-v9-card-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(229, 185, 92, 0.15), rgba(229, 185, 92, 0.7), rgba(229, 185, 92, 0.15));
+}
+
+.map-v9-card-actions {
+  display: flex;
+  gap: 2.2cqw;
+}
+
+.map-v9-btn {
+  flex: 1;
+  padding: 1.25cqh 1.8cqw;
+  border-radius: 2cqw;
+  font-family: var(--font-display);
+  font-size: 2.95cqw;
+  font-weight: 600;
+  color: #faf6ee;
+  border: 1.5px solid #c9a861;
+  letter-spacing: 0.05em;
+  transition: transform 150ms var(--ease-scholar), box-shadow 150ms var(--ease-scholar);
+  white-space: nowrap;
+}
+
+.map-v9-btn:hover {
+  transform: scale(1.03);
+}
+
+.map-v9-btn-red {
+  background: linear-gradient(180deg, #9d1e2b 0%, #74121d 100%);
+}
+
+.map-v9-btn-red:hover {
+  box-shadow: 0 0 18px rgba(200, 16, 46, 0.75);
+}
+
+.map-v9-btn-blue {
+  background: linear-gradient(180deg, #1b4274 0%, #15345e 100%);
+}
+
+.map-v9-btn-blue:hover {
+  box-shadow: 0 0 18px rgba(0, 71, 186, 0.75);
+}
+
+.map-v9-liho-trigger {
+  position: absolute;
+  right: 1.2cqw;
+  bottom: 0.5cqh;
+  width: 23cqw;
+  height: 16cqh;
+  display: grid;
+  place-items: end center;
+  z-index: 22;
+  mix-blend-mode: lighten;
+  transition: transform 200ms var(--ease-scholar);
+}
+
+.map-v9-liho-trigger:hover {
+  transform: scale(1.04) translateY(-4px);
+}
+
+.map-v9-liho-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+/* Ask Li-Ho AI Header Dynamic Avatar (wave -> read_analects -> eureka) */
+.ai-liho-video-wrap {
+  width: 13.5cqw;
+  height: 13.5cqw;
+  flex-shrink: 0;
+  border-radius: 2.2cqw;
+  overflow: hidden;
+  background: #000;
+  display: grid;
+  place-items: center;
+}
+
+.ai-liho-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Track 2 Quiz Mascot & Dedicated Seal Stamp Award Stage */
+.t2-liho-quiz-video {
+  width: 26cqw;
+  height: 16cqh;
+  margin: 0 auto 0.8cqh;
+}
+
+.t2-seal-award-video {
+  width: 44cqw;
+  height: 28cqh;
+  margin: 0 auto;
+}
+
+.t2-hug-video {
+  width: 30cqw;
+  height: 16cqh;
+  margin: 0 auto;
+}

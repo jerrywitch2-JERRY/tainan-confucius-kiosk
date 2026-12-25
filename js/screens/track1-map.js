@@ -1,9 +1,10 @@
 /* ==========================================================================
-   Act 2: Track 1 — Official Hand-Drawn Isometric Temple Map (05-temple-map.jpg)
-   - Uses 100% official artwork for isometric map (top) + Dacheng Hall card & Li-Ho (bottom)
-   - Seamless historical patch on blue button: 八佾舞 -> 觀看六佾舞
-   - #9 Dacheng Hall 2s Golden Pulse Ring + 5 interactive landmark hotspots
-   - In-place 0 -> 72px Yayue 13-Tone audio player bar with 6 bouncing equalizer bars
+   Act 2: Track 1 — v9.0 Updated 20-Landmark 3D Aerial Map + 2D Floor Plan
+   - New 05-temple-map-v2.jpg (all 20 landmarks + corrected 雨豆樹/禮門/名宦祠)
+   - One-tap switcher between 3D Hand-Drawn Aerial Art & 2D Architectural Floor Plan
+   - 9 interactive landmark pins (#9 大成殿 & #4 明倫堂 open dedicated building pages)
+   - Live #000000 Transparent OLED animated Li-Ho mascot (greet.mp4 / eureka.mp4)
+   - In-place expandable Yayue 13-Tone audio player bar with bouncing equalizer
    ========================================================================== */
 
 import { SCREENS, appState, navigate, setState } from '../core/state.js';
@@ -11,6 +12,8 @@ import { t } from '../core/i18n.js';
 import { LANDMARKS } from '../core/temple-data.js';
 import { yayuePlayer, playBronzeBell } from '../core/audio-engine.js';
 import { lihoVoice } from '../core/liho-voice.js';
+import { renderLihoMotionHtml, activateLihoMotion, switchLihoMotion } from '../components/liho-motion.js';
+import { openAiConcierge } from '../components/ai-concierge.js';
 
 const LANDMARK_VOICE_LINE = {
   9: 'map_dacheng',
@@ -18,6 +21,10 @@ const LANDMARK_VOICE_LINE = {
   13: 'map_chongsheng',
   7: 'map_gate',
   19: 'map_panchi',
+  14: 'ai_kb_yayue',
+  20: 'ai_kb_exam',
+  1: 'ai_kb_origin',
+  3: 'map_minglun',
 };
 
 const EGG_VOICE_LINE = {
@@ -25,15 +32,25 @@ const EGG_VOICE_LINE = {
   chixiao: 'map_egg_chixiao',
 };
 
-// Exact pin positions measured on 05-temple-map.jpg (1512 x 2688)
-// #9 大成殿 & #4 明倫堂 feature dedicated building sub-pages with pulsing golden rings
+// Exact pin positions measured on 05-temple-map-v2.jpg (1512 x 2688)
 const ART_MAP_HOTSPOTS = [
-  { id: 13, x: 50.0, y: 18.2 },
-  { id: 9,  x: 50.0, y: 30.8, pulse: true, buildingId: 'dacheng' },
-  { id: 4,  x: 79.4, y: 30.2, pulse: true, buildingId: 'minglun' },
-  { id: 7,  x: 50.0, y: 45.2 },
-  { id: 19, x: 50.0, y: 53.5 },
+  { id: 13, x: 50.0, y: 17.5 },
+  { id: 14, x: 76.2, y: 16.5 },
+  { id: 20, x: 91.0, y: 23.0 },
+  { id: 9,  x: 50.0, y: 30.0, pulse: true, buildingId: 'dacheng' },
+  { id: 4,  x: 79.4, y: 29.8, pulse: true, buildingId: 'minglun' },
+  { id: 3,  x: 83.2, y: 35.8 },
+  { id: 7,  x: 50.0, y: 44.5 },
+  { id: 19, x: 50.0, y: 52.8 },
+  { id: 1,  x: 78.6, y: 57.5 },
 ];
+
+const VIEW_LABELS = {
+  'zh-TW': { m3d: '🗺 3D 鳥瞰實景', m2d: '📐 2D 建築平面圖', cardTitle: '全臺首學・建築彩蛋解構', tapHint: '點擊禮虎問問題' },
+  en:      { m3d: '🗺 3D Aerial View', m2d: '📐 2D Floor Plan', cardTitle: 'First Academy · Architecture Secrets', tapHint: 'Tap Li-Ho to Ask' },
+  ja:      { m3d: '🗺 3D 鳥瞰マップ', m2d: '📐 2D 建築平面図', cardTitle: '全臺首学・建築の秘密解読', tapHint: '禮虎をタップして質問' },
+  ko:      { m3d: '🗺 3D 조감도', m2d: '📐 2D 건축 평면도', cardTitle: '전대수학 · 건축 비밀 해부', tapHint: '리호를 눌러 질문하기' },
+};
 
 function formatTime(sec) {
   const s = Math.floor(sec);
@@ -44,38 +61,60 @@ function formatTime(sec) {
 
 export function renderTrack1Map(container) {
   const lang = appState.lang;
-  const isZh = lang === 'zh-TW';
+  const viewMode = appState.mapViewMode || '3d';
+  const vLabels = VIEW_LABELS[lang] || VIEW_LABELS['zh-TW'];
   const activeLm = LANDMARKS.find((l) => l.id === appState.selectedLandmarkId) || LANDMARKS[0];
   const activeEgg = activeLm.easterEggs.find((e) => e.id === appState.selectedEggId) || activeLm.easterEggs[0] || null;
   const yayueStatus = yayuePlayer.getStatus();
 
   container.innerHTML = `
     <div class="art-screen" id="t1-map-screen">
-      <!-- Top Slice: Official Hand-Drawn Isometric Map (05-temple-map.jpg) -->
-      <div class="art-map-top-slice">
-        <img src="./assets/track1/05-temple-map.jpg" alt="臺南孔廟手繪鳥瞰互動地圖" class="art-full-img art-blend" />
+      <!-- Top Segmented View Mode Switcher (3D Aerial Art <-> 2D Architectural Floor Plan) -->
+      <div class="map-view-switcher" role="tablist" aria-label="地圖檢視模式切換">
+        <button type="button" class="map-mode-pill ${viewMode === '3d' ? 'active' : ''}" id="btn-map-3d" role="tab" aria-selected="${viewMode === '3d'}">
+          ${vLabels.m3d}
+        </button>
+        <button type="button" class="map-mode-pill ${viewMode === '2d' ? 'active' : ''}" id="btn-map-2d" role="tab" aria-selected="${viewMode === '2d'}">
+          ${vLabels.m2d}
+        </button>
       </div>
 
-      <!-- Interactive Hotspots Precisely Aligned to Official Map Landmarks -->
-      ${ART_MAP_HOTSPOTS.map((spot, idx) => {
-        const lm = LANDMARKS.find((l) => l.id === spot.id) || activeLm;
-        const isActive = spot.id === activeLm.id;
-        return `
-          <button
-            type="button"
-            class="map-hotspot ${isActive ? 'active' : ''}"
-            data-id="${spot.id}"
-            aria-label="${lm.name[lang] || lm.name['zh-TW']}"
-            title="${lm.name[lang] || lm.name['zh-TW']}"
-            style="left: ${spot.x}%; top: ${spot.y}%; --pin-delay: ${260 + idx * 60}ms;"
-          >
-            ${spot.pulse ? '<span class="map-hotspot-pulse"></span>' : ''}
-            <span class="hotspot-ring-active"></span>
-          </button>
-        `;
-      }).join('')}
+      ${
+        viewMode === '3d'
+          ? `
+        <!-- Top Slice: Updated 20-Landmark 3D Isometric Map (05-temple-map-v2.jpg) -->
+        <div class="art-map-top-slice">
+          <img src="./assets/track1/05-temple-map-v2.jpg" alt="臺南孔廟 20 景手繪 3D 鳥瞰互動地圖" class="art-full-img art-blend" />
+        </div>
 
-      <!-- Middle Pure-Black Transparent Dock: Easter Egg Detail & In-Place Yayue 13 Bar -->
+        <!-- 9 Interactive Hotspots Precisely Aligned to Updated 3D Map Landmarks -->
+        ${ART_MAP_HOTSPOTS.map((spot, idx) => {
+          const lm = LANDMARKS.find((l) => l.id === spot.id) || activeLm;
+          const isActive = spot.id === activeLm.id;
+          return `
+            <button
+              type="button"
+              class="map-hotspot ${isActive ? 'active' : ''} ${spot.pulse ? 'map-hotspot-featured' : ''}"
+              data-id="${spot.id}"
+              aria-label="#${spot.id} ${lm.name[lang] || lm.name['zh-TW']}"
+              title="#${spot.id} ${lm.name[lang] || lm.name['zh-TW']}"
+              style="left: ${spot.x}%; top: ${spot.y}%; --pin-delay: ${200 + idx * 45}ms;"
+            >
+              ${spot.pulse ? '<span class="map-hotspot-pulse"></span>' : ''}
+              <span class="hotspot-ring-active"></span>
+            </button>
+          `;
+        }).join('')}
+      `
+          : `
+        <!-- Pure-Black 2D Architectural Floor Plan (1-20 Legend + Restrooms + Streets) -->
+        <div class="map-floorplan-stage">
+          <img src="./assets/track1/05-floorplan-2d.jpg" alt="臺南孔廟 2D 建築動線平面圖與全區 20 景圖例" class="map-floorplan-img" />
+        </div>
+      `
+      }
+
+      <!-- Middle Pure-Black Transparent Dock: Selected Landmark Info & In-Place Yayue 13 Bar -->
       <div class="map-mid-dock">
         <div class="map-egg-ribbon">
           <div class="map-egg-text">
@@ -138,29 +177,61 @@ export function renderTrack1Map(container) {
         </div>
       </div>
 
-      <!-- Bottom Slice: Official Dacheng Hall Card + Li-Ho (05-temple-map.jpg) -->
-      <div class="art-map-card-slice">
-        <img src="./assets/track1/05-temple-map.jpg" alt="大成殿建築彩蛋解構與禮虎" class="art-full-img art-blend" />
+      <!-- Bottom Native Transparent OLED Card + Live Animated Li-Ho Mascot (greet.mp4 / eureka.mp4) -->
+      <div class="map-v9-bottom-card">
+        <div class="map-v9-card-left">
+          <div class="map-v9-card-title">${vLabels.cardTitle}</div>
+          <div class="map-v9-card-divider" aria-hidden="true"><span>❖</span></div>
+          <div class="map-v9-card-actions">
+            <button type="button" class="map-v9-btn map-v9-btn-red" id="btn-toggle-yayue">
+              ${t(lang, 'btnYayue')}
+            </button>
+            <button type="button" class="map-v9-btn map-v9-btn-blue" id="btn-go-liuyi">
+              ${t(lang, 'btnLiuyi')}
+            </button>
+          </div>
+        </div>
+        <button type="button" class="map-v9-liho-trigger" id="btn-map-liho-ai" title="${vLabels.tapHint}" aria-label="${vLabels.tapHint}">
+          ${renderLihoMotionHtml({
+            id: 'map-liho-video',
+            clip: appState.selectedEggId ? 'eureka' : 'greet',
+            loop: true,
+            sfx: false,
+            className: 'map-v9-liho-video',
+          })}
+        </button>
       </div>
-
-      <!-- Non-zh-TW Title Overlay (Keeps 100% original art untouched in Traditional Chinese) -->
-      ${
-        !isZh
-          ? `<div class="map-card-i18n-title">${activeLm.name[lang]} · ${activeLm.subtitle[lang]}</div>`
-          : ''
-      }
-
-      <!-- Interactive Hotspot over Official Red Button (聆聽雅樂十三音) -->
-      <button type="button" class="map-card-hotspot-yayue" id="btn-toggle-yayue" aria-label="${t(lang, 'btnYayue')}">
-        ${!isZh ? `<span class="map-card-i18n-yayue">${t(lang, 'btnYayue')}</span>` : ''}
-      </button>
-
-      <!-- Seamless Historical Correction Patch over Blue Button (觀看六佾舞) -->
-      <button type="button" class="map-card-patch-liuyi" id="btn-go-liuyi" aria-label="${t(lang, 'btnLiuyi')}">
-        ${t(lang, 'btnLiuyi')}
-      </button>
     </div>
   `;
+
+  activateLihoMotion(container);
+
+  // Switch between 3D Aerial View & 2D Floor Plan
+  const btn3d = container.querySelector('#btn-map-3d');
+  const btn2d = container.querySelector('#btn-map-2d');
+  if (btn3d) {
+    btn3d.addEventListener('click', () => {
+      if (appState.mapViewMode === '3d') return;
+      playBronzeBell(659.25, 0.7, 0.1);
+      setState({ mapViewMode: '3d' });
+    });
+  }
+  if (btn2d) {
+    btn2d.addEventListener('click', () => {
+      if (appState.mapViewMode === '2d') return;
+      playBronzeBell(587.33, 0.7, 0.1);
+      setState({ mapViewMode: '2d' });
+    });
+  }
+
+  // Tapping animated Li-Ho opens Ask Li-Ho AI Concierge directly!
+  const lihoBtn = container.querySelector('#btn-map-liho-ai');
+  if (lihoBtn) {
+    lihoBtn.addEventListener('click', () => {
+      playBronzeBell(698.46, 0.8, 0.12);
+      openAiConcierge();
+    });
+  }
 
   // On-demand visitor narration button (quiet by default until tapped!)
   const activeVoiceId =
@@ -169,6 +240,7 @@ export function renderTrack1Map(container) {
     'map_dacheng';
 
   const listenBtn = container.querySelector('#btn-map-listen');
+  const mapLihoVideo = container.querySelector('#map-liho-video');
   const syncListenBtn = () => {
     const snap = lihoVoice.getStatus();
     const isThis = snap.speaking && snap.lineId === activeVoiceId;
@@ -183,6 +255,7 @@ export function renderTrack1Map(container) {
 
   listenBtn.addEventListener('click', () => {
     yayuePlayer.pause();
+    if (mapLihoVideo) switchLihoMotion(mapLihoVideo, 'eureka', { loop: true, sfx: false });
     lihoVoice.toggleLine(activeVoiceId, null, { lang });
   });
 

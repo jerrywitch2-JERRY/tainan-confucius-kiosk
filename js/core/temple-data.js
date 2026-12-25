@@ -194,6 +194,48 @@ export const LANDMARKS = [
     },
     easterEggs: [],
   },
+  {
+    id: 1,
+    x: 78.6,
+    y: 57.5,
+    featured: false,
+    primaryPin: false,
+    name: { 'zh-TW': '東大成坊', en: 'East Dacheng Archway', ja: '東大成坊', ko: '동대성방' },
+    subtitle: {
+      'zh-TW': '全臺首學正門・下馬碑古禮',
+      en: 'Main Entrance · First Academy of Taiwan',
+      ja: '全臺首学の正門・下馬碑の古礼',
+      ko: '전대수학 정문 · 하마비 고례',
+    },
+    desc: {
+      'zh-TW': '臺南孔廟主要入口，牌坊高懸「全臺首學」金匾，旁立清代滿漢雙文「下馬碑」，象徵尊師重道的歷史起點。',
+      en: 'The iconic main gateway crowned with the "First Academy of Taiwan" plaque beside the Qing-era Dismount Stele.',
+      ja: '「全臺首学」の扁額を掲げる正門。傍らには満漢二言語の下馬碑が立ち、尊師重道の精神を伝えています。',
+      ko: '‘전대수학’ 현판이 걸린 정문으로, 곁에 청대 하마비가 서 있어 스승을 공경하는 전통을 보여줍니다.',
+    },
+    easterEggs: [],
+  },
+  {
+    id: 3,
+    x: 83.2,
+    y: 35.8,
+    featured: false,
+    primaryPin: false,
+    name: { 'zh-TW': '入德之門', en: 'Gate of Entering Virtue', ja: '入徳之門', ko: '입덕지문' },
+    subtitle: {
+      'zh-TW': '明倫堂前門・修德進學之始',
+      en: 'Gateway to Minglun Academy',
+      ja: '明倫堂の正門・修徳の入口',
+      ko: '명륜당 정문 · 수덕의 관문',
+    },
+    desc: {
+      'zh-TW': '通往明倫堂古講堂的門戶，取「入德進學」之意，勉勵學子跨過門檻先修品德、再求學問。',
+      en: 'The scholarly portal leading into Minglun Hall, reminding students that moral cultivation precedes all learning.',
+      ja: '明倫堂へ通じる門。「徳に入り学に進む」の意を込め、学問の前に品格を養う教えを示しています。',
+      ko: '명륜당으로 향하는 문으로, 학문을 닦기 전에 먼저 덕을 기르라는 유가의 가르침을 담고 있습니다.',
+    },
+    easterEggs: [],
+  },
 ];
 
 export const IMPERIAL_PLAQUES = [

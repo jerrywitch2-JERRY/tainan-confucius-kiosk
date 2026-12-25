@@ -13,6 +13,15 @@
 import { SCREENS, appState, navigate, resetTrack2Progress } from '../core/state.js';
 import { lihoVoice } from '../core/liho-voice.js';
 import { playBronzeBell } from '../core/audio-engine.js';
+import { renderLihoMotionHtml, activateLihoMotion, switchLihoMotion } from './liho-motion.js';
+
+let activeConciergeSingleton = null;
+
+export function openAiConcierge() {
+  if (activeConciergeSingleton && typeof activeConciergeSingleton.open === 'function') {
+    activeConciergeSingleton.open();
+  }
+}
 
 const AI_UI = {
   'zh-TW': {
@@ -478,6 +487,22 @@ export function mountAiConcierge(overlayEl, { onClose } = {}) {
   let activeRec = null;
   let lastSubmitAt = 0;
   let lastVoiceUiKey = '';
+  let avatarRelaxTimer = null;
+
+  const setAiAvatarClip = (clip, { loop = true, relaxAfterMs = 0 } = {}) => {
+    clearTimeout(avatarRelaxTimer);
+    const v = overlayEl.querySelector('#ai-liho-video');
+    if (!v) return;
+    switchLihoMotion(v, clip, { loop, sfx: false, restartIfSame: !loop });
+    if (relaxAfterMs > 0) {
+      avatarRelaxTimer = setTimeout(() => {
+        if (!isThinking && isOpen) {
+          const cur = overlayEl.querySelector('#ai-liho-video');
+          if (cur) switchLihoMotion(cur, 'wave', { loop: true, sfx: false });
+        }
+      }, relaxAfterMs);
+    }
+  };
 
   // Block click propagation inside modal so clicks never wake/skip underlying screens
   overlayEl.addEventListener('click', (e) => e.stopPropagation());
@@ -630,7 +655,15 @@ export function mountAiConcierge(overlayEl, { onClose } = {}) {
       <div class="glass-card ai-panel">
         <div class="ai-header">
           <div class="ai-header-left">
-            <img src="./assets/liho/scholar-idea.png" alt="Li-Ho AI" />
+            <div class="ai-liho-video-wrap">
+              ${renderLihoMotionHtml({
+                id: 'ai-liho-video',
+                clip: 'wave',
+                loop: true,
+                sfx: false,
+                className: 'ai-liho-video',
+              })}
+            </div>
             <div>
               <div class="ai-header-title">${ui.title}</div>
               <span class="ai-mode-badge" id="ai-mode-badge">
@@ -674,6 +707,7 @@ export function mountAiConcierge(overlayEl, { onClose } = {}) {
       logEl.appendChild(createMessageNode(m, idx, idx === messages.length - 1));
     });
     scrollLogToBottom();
+    activateLihoMotion(overlayEl);
 
     overlayEl.querySelector('#btn-ai-close').addEventListener('click', close);
 
@@ -774,6 +808,7 @@ export function mountAiConcierge(overlayEl, { onClose } = {}) {
     playBronzeBell(587.33, 0.8, 0.1);
     appendMessage({ role: 'user', text: q });
     setThinkingBubble(true);
+    setAiAvatarClip('read_analects', { loop: true });
 
     let answer;
     const isExactQuickChip = getUi().quickQuestions.includes(q);
@@ -820,6 +855,7 @@ export function mountAiConcierge(overlayEl, { onClose } = {}) {
     // If user closed modal while thinking, do not speak
     if (!isOpen) return;
 
+    setAiAvatarClip('eureka', { loop: false, relaxAfterMs: 4600 });
     appendMessage({ role: 'liho', voiceId: answer.voiceId || null, text: answer.reply, action: answer.action });
     lihoVoice.unlockAudio();
     lihoVoice.speakLine(answer.voiceId || null, answer.reply, { lang, showSubtitle: false });
@@ -859,6 +895,7 @@ export function mountAiConcierge(overlayEl, { onClose } = {}) {
   };
 
   const close = () => {
+    clearTimeout(avatarRelaxTimer);
     stopMic();
     isOpen = false;
     isThinking = false;
@@ -867,5 +904,7 @@ export function mountAiConcierge(overlayEl, { onClose } = {}) {
     if (onClose) onClose();
   };
 
-  return { open, close };
+  const api = { open, close };
+  activeConciergeSingleton = api;
+  return api;
 }

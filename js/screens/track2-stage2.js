@@ -13,6 +13,7 @@ import { BIANZHONG_BELLS, BIANZHONG_MELODY } from '../core/temple-data.js';
 import { playBronzeBell, playBellSequence } from '../core/audio-engine.js';
 import { lihoVoice } from '../core/liho-voice.js';
 import { renderTrack2FooterHtml } from './track2-footer.js';
+import { renderLihoMotionHtml, activateLihoMotion } from '../components/liho-motion.js';
 
 function renderBronzeBellSvg(bell) {
   // 3 rows x 3 protruding nipple bosses (乳釘/枚) on left & right panels, matching real Tainan Confucius Temple bells
@@ -209,15 +210,19 @@ export function renderTrack2Stage2(container) {
         ${
           completed
             ? `
-          <div class="glass-card-indigo seal-award-card" style="padding: 1.8cqh 3.2cqw;">
-            <div style="display: flex; align-items: center; gap: 3.2cqw; width: 100%; text-align: left;">
-              <div class="seal-stamp-big" style="width: 16cqw; height: 16cqw; background: var(--glass-indigo); font-size: 4.6cqw; flex-shrink: 0;">
-                <span>${t(lang, 'sealMusic')}</span>
-                <span style="font-size: 2cqw; color: #ffe8a3;">+100</span>
-              </div>
+          <div class="glass-card-indigo seal-award-card" style="padding: 1.4cqh 3cqw;">
+            <div style="display: flex; align-items: center; gap: 2.8cqw; width: 100%; text-align: left;">
+              ${renderLihoMotionHtml({
+                id: 's2-seal-video',
+                clip: 'seal_shiyue',
+                loop: false,
+                sfx: true,
+                sfxVol: 0.45,
+                style: 'width: 24cqw; height: 15.5cqh; flex-shrink: 0;',
+              })}
               <div>
-                <h3 style="font-family: var(--font-display); font-size: 3.6cqw; color: var(--color-ritual-gold);">${t(lang, 'stage2AwardTitle')}</h3>
-                <p style="font-size: 2.35cqw; line-height: 1.42; color: var(--color-ivory-text); margin-top: 0.35cqh;">${t(lang, 'stage2AwardDesc')}</p>
+                <h3 style="font-family: var(--font-display); font-size: 3.5cqw; color: var(--color-ritual-gold);">${t(lang, 'stage2AwardTitle')} · ${t(lang, 'sealMusic')} +100</h3>
+                <p style="font-size: 2.3cqw; line-height: 1.42; color: var(--color-ivory-text); margin-top: 0.35cqh;">${t(lang, 'stage2AwardDesc')}</p>
               </div>
             </div>
             <div style="display: flex; gap: 2.2cqw; width: 100%;">
@@ -334,6 +339,7 @@ export function renderTrack2Stage2(container) {
   if (!completed) {
     highlightTarget();
   } else {
+    activateLihoMotion(container);
     lihoVoice.speakLine('t2_s2_award', null, { lang });
   }
 

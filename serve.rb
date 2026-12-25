@@ -27,6 +27,8 @@ MIME_TYPES = {
   '.mp3'  => 'audio/mpeg',
   '.m4a'  => 'audio/mp4',
   '.wav'  => 'audio/wav',
+  '.mp4'  => 'video/mp4',
+  '.gif'  => 'image/gif',
   '.ico'  => 'image/x-icon',
 }.freeze
 

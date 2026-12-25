@@ -23,6 +23,7 @@ import { lihoVoice } from '../core/liho-voice.js';
 import { startCamera, stopCamera, captureFrameToRam, renderMockVisitorScene } from '../core/media-privacy.js';
 import { drawQrToCanvas } from '../core/qrcode.js';
 import { renderTrack2FooterHtml } from './track2-footer.js';
+import { renderLihoMotionHtml, activateLihoMotion } from '../components/liho-motion.js';
 
 function loadImage(src) {
   return new Promise((resolve) => {
@@ -325,9 +326,17 @@ export function renderTrack2Stage4(container, { showToast }) {
           <canvas id="omamori-canvas" class="omamori-preview-canvas" width="540" height="960"></canvas>
         </div>
 
-        <!-- Right: Offline Scannable QR + 5-Min Zero-Storage TTL + Share -->
+        <!-- Right: Animated Li-Ho Hug + Offline Scannable QR + 5-Min Zero-Storage TTL -->
         <div class="glass-card qr-panel">
-          <h3 style="font-family: var(--font-display); font-size: 3.3cqw; color: var(--color-ritual-gold);">
+          ${renderLihoMotionHtml({
+            id: 's4-hug-video',
+            clip: 'hug',
+            loop: true,
+            sfx: false,
+            className: 't2-hug-video',
+            style: 'width: 24cqw; height: 11.5cqh; margin: -0.4cqh auto 0;',
+          })}
+          <h3 style="font-family: var(--font-display); font-size: 3.1cqw; color: var(--color-ritual-gold);">
             ${t(lang, 'qrHeading')}
           </h3>
 
@@ -378,6 +387,7 @@ export function renderTrack2Stage4(container, { showToast }) {
     storeRamPhoto('omamori', pngUrl);
   });
 
+  activateLihoMotion(container);
   lihoVoice.speakLine('t2_s4_award', null, { lang });
 
   // Live 5-minute TTL Countdown
