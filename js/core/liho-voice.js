@@ -284,6 +284,7 @@ class LihoVoiceEngine {
     this.geminiTtsCache = new Map(); // text+voice -> blobUrl
     this.edgeAiBase = this._resolveEdgeAiBase();
     this.edgeAiReady = false;
+    this.edgeSttReady = false;
     this.edgeTtsCache = new Map(); // lang|text -> blobUrl
     this._audioCtx = null;
     this.manifestFiles = { t2_s1_award: 't2_s1_award.mp3' };
@@ -362,8 +363,10 @@ class LihoVoiceEngine {
       if (res.ok) {
         const data = await res.json();
         const nextReady = Boolean(data && data.ready);
-        if (nextReady !== this.edgeAiReady) {
+        const nextStt = Boolean(data && data.sttReady);
+        if (nextReady !== this.edgeAiReady || nextStt !== this.edgeSttReady) {
           this.edgeAiReady = nextReady;
+          this.edgeSttReady = nextStt;
           this._emit('state');
         }
         return nextReady;
@@ -371,8 +374,9 @@ class LihoVoiceEngine {
     } catch {
       // Edge server offline; graceful fallback
     }
-    if (this.edgeAiReady) {
+    if (this.edgeAiReady || this.edgeSttReady) {
       this.edgeAiReady = false;
+      this.edgeSttReady = false;
       this._emit('state');
     }
     return false;

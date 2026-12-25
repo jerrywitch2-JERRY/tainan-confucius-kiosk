@@ -31,9 +31,14 @@ const AI_UI = {
     modeOffline: '● 邊緣端離線孔廟知識圖譜（<20ms）',
     close: '✕ 關閉',
     thinking: '禮虎正在思考並準備以原音回答您…',
-    micListening: '🔴 請開口提問…（點此結束）',
+    micListening: '⏹ 停止',
     micIdle: '🎙 語音',
-    micDenied: '未取得麥克風權限或未聽到聲音，請允許麥克風或直接打字發問。',
+    micBarPrompt: '🔴 請從容開口提問（說完停頓 2 秒自動送出）',
+    micTranscribing: '✨ 正在精準辨識您的語音…',
+    micDoneSend: '✓ 完成送出',
+    micCancel: '✕ 取消',
+    micNoSpeech: '未收到清楚語音，請靠近麥克風再試一次或直接打字發問。',
+    micDenied: '未取得麥克風權限，請允許瀏覽器麥克風或直接打字發問。',
     micUnsupported: '目前瀏覽器不支援麥克風收音，請直接輸入文字或點選下方快捷問題。',
     placeholder: '輸入或開口問禮虎任何孔廟問題…',
     send: '發問',
@@ -59,9 +64,14 @@ const AI_UI = {
     modeOffline: '● Edge Offline Heritage Knowledge Graph (<20ms)',
     close: '✕ Close',
     thinking: 'Li-Ho is thinking and preparing a voice reply…',
-    micListening: '🔴 Speak now…',
+    micListening: '⏹ Stop',
     micIdle: '🎙 Voice',
-    micDenied: 'Microphone permission denied or no speech detected. Please allow mic or type below.',
+    micBarPrompt: '🔴 Speak freely in English (auto-sends after 2s pause)',
+    micTranscribing: '✨ Transcribing your voice…',
+    micDoneSend: '✓ Send',
+    micCancel: '✕ Cancel',
+    micNoSpeech: 'No clear speech heard. Tap Voice again or type your question below.',
+    micDenied: 'Microphone permission denied. Please allow mic access or type below.',
     micUnsupported: 'Microphone recognition is unavailable in this browser. Type your question or tap a quick prompt below.',
     placeholder: 'Ask Li-Ho anything about Tainan Confucius Temple…',
     send: 'Ask',
@@ -87,9 +97,14 @@ const AI_UI = {
     modeOffline: '● オフライン孔子廟ナレッジグラフ（<20ms）',
     close: '✕ 閉じる',
     thinking: '禮虎が考えて音声を準備しています…',
-    micListening: '🔴 お話しください…',
+    micListening: '⏹ 停止',
     micIdle: '🎙 音声',
-    micDenied: 'マイク権限がないか音声が検出できませんでした。文字入力もお試しください。',
+    micBarPrompt: '🔴 日本語でゆっくりお話しください（2秒後に自動送信）',
+    micTranscribing: '✨ 音声を認識しています…',
+    micDoneSend: '✓ 送信',
+    micCancel: '✕ 取消',
+    micNoSpeech: '音声が聞き取れませんでした。もう一度お試しいただくか文字で入力してください。',
+    micDenied: 'マイク権限が許可されていません。許可するか文字入力をお試しください。',
     micUnsupported: 'このブラウザは音声入力に対応していません。下の質問ボタンまたは文字入力をご利用ください。',
     placeholder: '台南孔子廟について何でも質問してください…',
     send: '送信',
@@ -115,9 +130,14 @@ const AI_UI = {
     modeOffline: '● 오프라인 공묘 지식 그래프 (<20ms)',
     close: '✕ 닫기',
     thinking: '리호가 생각하며 음성을 준비 중이에요…',
-    micListening: '🔴 말씀해 주세요…',
+    micListening: '⏹ 중지',
     micIdle: '🎙 음성',
-    micDenied: '마이크 권한이 없거나 음성이 인식되지 않았어요. 텍스트로 입력해 보세요.',
+    micBarPrompt: '🔴 한국어로 편하게 말씀해 주세요 (2초 멈추면 자동 전송)',
+    micTranscribing: '✨ 음성을 인식하고 있어요…',
+    micDoneSend: '✓ 전송',
+    micCancel: '✕ 취소',
+    micNoSpeech: '음성이 잘 들리지 않았어요. 다시 눌러 말씀하시거나 텍스트로 입력해 주세요.',
+    micDenied: '마이크 권한이 필요합니다. 브라우저 권한을 허용하거나 텍스트로 입력해 주세요.',
     micUnsupported: '이 브라우저는 음성 인식을 지원하지 않습니다. 텍스트를 입력하거나 아래 버튼을 눌러 주세요.',
     placeholder: '타이난 공묘에 대해 무엇이든 물어보세요…',
     send: '질문',
@@ -470,6 +490,65 @@ async function askGeminiLive(question, apiKey, lang) {
   throw new Error('Empty Gemini output');
 }
 
+/**
+ * Pure-JS 16kHz Mono 16-bit PCM WAV Encoder (zero ffmpeg needed on backend; works across Chrome/Safari/iOS!)
+ */
+function encodeFloatChunksToWav16k(chunks, srcSampleRate) {
+  let totalLen = 0;
+  for (const c of chunks) totalLen += c.length;
+  const merged = new Float32Array(totalLen);
+  let off = 0;
+  for (const c of chunks) {
+    merged.set(c, off);
+    off += c.length;
+  }
+
+  const targetRate = 16000;
+  let samples;
+  if (srcSampleRate === targetRate) {
+    samples = merged;
+  } else {
+    const ratio = srcSampleRate / targetRate;
+    const outLen = Math.max(1, Math.floor(merged.length / ratio));
+    samples = new Float32Array(outLen);
+    for (let i = 0; i < outLen; i += 1) {
+      const idx = i * ratio;
+      const i0 = Math.floor(idx);
+      const i1 = Math.min(i0 + 1, merged.length - 1);
+      const frac = idx - i0;
+      samples[i] = merged[i0] * (1 - frac) + merged[i1] * frac;
+    }
+  }
+
+  const dataBytes = samples.length * 2;
+  const buf = new ArrayBuffer(44 + dataBytes);
+  const view = new DataView(buf);
+  const writeStr = (pos, s) => {
+    for (let i = 0; i < s.length; i += 1) view.setUint8(pos + i, s.charCodeAt(i));
+  };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + dataBytes, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, 1, true); // mono
+  view.setUint32(24, targetRate, true);
+  view.setUint32(28, targetRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, dataBytes, true);
+
+  let p = 44;
+  for (let i = 0; i < samples.length; i += 1) {
+    const clamped = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(p, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
+    p += 2;
+  }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
 export function mountAiConcierge(overlayEl, { onClose } = {}) {
   let activeLang = appState.lang;
   let shellMounted = false;
@@ -483,8 +562,10 @@ export function mountAiConcierge(overlayEl, { onClose } = {}) {
     },
   ];
   let isListening = false;
+  let isTranscribing = false;
   let isThinking = false;
   let activeRec = null;
+  let activeMicSession = null; // Holds teardown/finish hooks for either Whisper PCM recorder or continuous Web Speech
   let lastSubmitAt = 0;
   let lastVoiceUiKey = '';
   let avatarRelaxTimer = null;
@@ -507,7 +588,37 @@ export function mountAiConcierge(overlayEl, { onClose } = {}) {
   // Block click propagation inside modal so clicks never wake/skip underlying screens
   overlayEl.addEventListener('click', (e) => e.stopPropagation());
 
+  const setListenBar = (visible, { statusText = '', elapsedSec = 0, maxSec = 15, level = 0, transcribing = false } = {}) => {
+    const bar = overlayEl.querySelector('#ai-listen-bar');
+    if (!bar) return;
+    bar.classList.toggle('hidden', !visible);
+    if (!visible) return;
+    const statusEl = bar.querySelector('#ai-listen-status');
+    const timerEl = bar.querySelector('#ai-listen-timer');
+    const sendBtn = bar.querySelector('#btn-ai-listen-send');
+    if (statusEl && statusText) statusEl.textContent = statusText;
+    if (timerEl) {
+      const mm = String(Math.floor(elapsedSec)).padStart(2, '0');
+      const mx = String(Math.floor(maxSec)).padStart(2, '0');
+      timerEl.textContent = transcribing ? '…' : `00:${mm} / 00:${mx}`;
+    }
+    if (sendBtn) sendBtn.disabled = Boolean(transcribing);
+    bar.querySelectorAll('.ai-mic-bar').forEach((b, idx) => {
+      const base = transcribing ? 0.35 : Math.min(1, Math.max(0.14, level * (1.25 - Math.abs(idx - 2) * 0.22)));
+      b.style.transform = `scaleY(${base.toFixed(2)})`;
+    });
+  };
+
   const stopMic = () => {
+    if (activeMicSession) {
+      const sess = activeMicSession;
+      activeMicSession = null;
+      try {
+        sess.cancel();
+      } catch {
+        // ignore
+      }
+    }
     if (activeRec) {
       const rec = activeRec;
       activeRec = null;
@@ -521,7 +632,17 @@ export function mountAiConcierge(overlayEl, { onClose } = {}) {
       }
     }
     isListening = false;
+    isTranscribing = false;
+    setListenBar(false);
     syncMicBtn();
+  };
+
+  const finishMicAndSend = () => {
+    if (activeMicSession && typeof activeMicSession.finishAndSend === 'function') {
+      activeMicSession.finishAndSend();
+    } else {
+      stopMic();
+    }
   };
 
   const getUi = () => AI_UI[appState.lang] || AI_UI['zh-TW'];
@@ -684,6 +805,27 @@ export function mountAiConcierge(overlayEl, { onClose } = {}) {
             .join('')}
         </div>
 
+        <!-- v9.4 Patient 15s Multilingual Listening Status Bar (Live Mic Waveform + Manual Send/Cancel) -->
+        <div class="ai-listen-bar hidden" id="ai-listen-bar" role="status" aria-live="polite">
+          <div class="ai-listen-left">
+            <div class="ai-mic-wave" aria-hidden="true">
+              <span class="ai-mic-bar"></span>
+              <span class="ai-mic-bar"></span>
+              <span class="ai-mic-bar"></span>
+              <span class="ai-mic-bar"></span>
+              <span class="ai-mic-bar"></span>
+            </div>
+            <div class="ai-listen-meta">
+              <span class="ai-listen-status" id="ai-listen-status">${ui.micBarPrompt}</span>
+              <span class="ai-listen-timer" id="ai-listen-timer">00:00 / 00:15</span>
+            </div>
+          </div>
+          <div class="ai-listen-actions">
+            <button type="button" class="ai-listen-btn send" id="btn-ai-listen-send">${ui.micDoneSend}</button>
+            <button type="button" class="ai-listen-btn cancel" id="btn-ai-listen-cancel">${ui.micCancel}</button>
+          </div>
+        </div>
+
         <form class="ai-input-row" id="ai-form">
           <button type="button" class="pill-btn pill-red" id="btn-ai-mic" style="padding: 1.1cqh 2.6cqw;">
             ${ui.micIdle}
@@ -724,64 +866,344 @@ export function mountAiConcierge(overlayEl, { onClose } = {}) {
       handleQuestion(q);
     });
 
-    overlayEl.querySelector('#btn-ai-mic').addEventListener('click', () => {
+    overlayEl.querySelector('#btn-ai-listen-send').addEventListener('click', () => {
+      finishMicAndSend();
+    });
+    overlayEl.querySelector('#btn-ai-listen-cancel').addEventListener('click', () => {
+      stopMic();
+    });
+
+    /**
+     * Engine A (Priority when M4 Pro Edge STT is ready):
+     * 15-second patient real microphone recorder (Web Audio 16kHz PCM WAV) -> Local 4-language Whisper (/api/stt).
+     * Works identically across zh-TW / en / ja / ko with ZERO browser dictation-pack failures!
+     */
+    const startEdgeWhisperMic = async (curUi, lang) => {
+      const MAX_SEC = 15;
+      const SILENCE_SEND_MS = 2200;
+      const VOICE_RMS_THRESH = 0.018;
+
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        });
+      } catch {
+        stopMic();
+        const input = overlayEl.querySelector('#ai-input');
+        if (input) input.placeholder = curUi.micDenied;
+        return false;
+      }
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const audioCtx = new AudioCtx();
+      const source = audioCtx.createMediaStreamSource(stream);
+      const processor = audioCtx.createScriptProcessor(4096, 1, 1);
+      const silentGain = audioCtx.createGain();
+      silentGain.gain.value = 0;
+
+      const pcmChunks = [];
+      const startedAt = Date.now();
+      let hasSpoken = false;
+      let speechFrames = 0;
+      let lastVoiceAt = startedAt;
+      let latestRms = 0;
+      let closed = false;
+      let tickTimer = null;
+
+      const teardownAudio = () => {
+        clearInterval(tickTimer);
+        try {
+          processor.onaudioprocess = null;
+          source.disconnect();
+          processor.disconnect();
+          silentGain.disconnect();
+        } catch {
+          // ignore
+        }
+        try {
+          stream.getTracks().forEach((tr) => tr.stop());
+        } catch {
+          // ignore
+        }
+        try {
+          audioCtx.close();
+        } catch {
+          // ignore
+        }
+      };
+
+      const finishAndSend = async () => {
+        if (closed) return;
+        closed = true;
+        const sampleRate = audioCtx.sampleRate || 48000;
+        teardownAudio();
+        activeMicSession = null;
+        isListening = false;
+        isTranscribing = true;
+        syncMicBtn();
+        setListenBar(true, { statusText: curUi.micTranscribing, transcribing: true });
+
+        try {
+          if (pcmChunks.length === 0) throw new Error('empty');
+          const wavBlob = encodeFloatChunksToWav16k(pcmChunks, sampleRate);
+          const res = await fetch(`${lihoVoice.edgeAiBase}/api/stt?lang=${encodeURIComponent(lang)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'audio/wav' },
+            body: wavBlob,
+          });
+          if (!res.ok) throw new Error(`STT HTTP ${res.status}`);
+          const data = await res.json();
+          const transcript = (data && data.text ? data.text : '').trim();
+          isTranscribing = false;
+          setListenBar(false);
+          if (transcript) {
+            handleQuestion(transcript);
+          } else {
+            const input = overlayEl.querySelector('#ai-input');
+            if (input) input.placeholder = curUi.micNoSpeech;
+          }
+        } catch {
+          isTranscribing = false;
+          setListenBar(false);
+          const input = overlayEl.querySelector('#ai-input');
+          if (input) input.placeholder = curUi.micNoSpeech;
+        }
+      };
+
+      const cancel = () => {
+        if (closed) return;
+        closed = true;
+        teardownAudio();
+      };
+
+      activeMicSession = { cancel, finishAndSend };
+
+      processor.onaudioprocess = (ev) => {
+        if (closed) return;
+        const ch = ev.inputBuffer.getChannelData(0);
+        pcmChunks.push(new Float32Array(ch));
+        let sumSq = 0;
+        for (let i = 0; i < ch.length; i += 1) sumSq += ch[i] * ch[i];
+        const rms = Math.sqrt(sumSq / ch.length);
+        latestRms = Math.min(1, rms * 10);
+        if (rms >= VOICE_RMS_THRESH) {
+          speechFrames += 1;
+          if (speechFrames >= 3) hasSpoken = true;
+          lastVoiceAt = Date.now();
+        }
+      };
+
+      source.connect(processor);
+      processor.connect(silentGain);
+      silentGain.connect(audioCtx.destination);
+
+      isListening = true;
+      syncMicBtn();
+      setListenBar(true, { statusText: curUi.micBarPrompt, elapsedSec: 0, maxSec: MAX_SEC, level: 0.18 });
+
+      tickTimer = setInterval(() => {
+        if (closed) return;
+        const now = Date.now();
+        const elapsed = (now - startedAt) / 1000;
+        setListenBar(true, { statusText: curUi.micBarPrompt, elapsedSec: elapsed, maxSec: MAX_SEC, level: latestRms });
+        if (elapsed >= MAX_SEC) {
+          finishAndSend();
+        } else if (hasSpoken && now - lastVoiceAt >= SILENCE_SEND_MS) {
+          finishAndSend();
+        }
+      }, 120);
+
+      return true;
+    };
+
+    /**
+     * Engine B (Upgraded Patient Continuous Web Speech API for static GitHub Pages):
+     * - continuous=true + interimResults=true -> live words appear as you speak!
+     * - Auto-restarts patiently for up to 12s if browser fires premature no-speech/onend before user starts talking!
+     * - Waits 2.2s after last spoken phrase before auto-sending, OR user taps "Send" anytime!
+     */
+    const startPatientWebSpeechMic = (curUi) => {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        // Never auto-loop question 0 when mic is unavailable; guide user cleanly instead!
         const input = overlayEl.querySelector('#ai-input');
         if (input) {
-          input.placeholder = ui.micUnsupported;
+          input.placeholder = curUi.micUnsupported;
           input.focus();
         }
         return;
       }
+
+      const MAX_SEC = 15;
+      const START_PATIENCE_MS = 12000;
+      const SILENCE_SEND_MS = 2200;
+      const startedAt = Date.now();
+      let finalTranscript = '';
+      let latestTranscript = '';
+      let silenceTimer = null;
+      let restartTimer = null;
+      let tickTimer = null;
+      let closed = false;
+
+      const inputEl = overlayEl.querySelector('#ai-input');
+
+      const cleanupTimersAndRec = () => {
+        clearTimeout(silenceTimer);
+        clearTimeout(restartTimer);
+        clearInterval(tickTimer);
+        if (activeRec) {
+          const r = activeRec;
+          activeRec = null;
+          r.onresult = null;
+          r.onerror = null;
+          r.onend = null;
+          try {
+            r.abort();
+          } catch {
+            // ignore
+          }
+        }
+      };
+
+      const finishAndSend = () => {
+        if (closed) return;
+        closed = true;
+        cleanupTimersAndRec();
+        activeMicSession = null;
+        isListening = false;
+        setListenBar(false);
+        syncMicBtn();
+        const text = (latestTranscript || finalTranscript || (inputEl ? inputEl.value : '')).trim();
+        if (inputEl) inputEl.value = '';
+        if (text) {
+          handleQuestion(text);
+        } else if (inputEl) {
+          inputEl.placeholder = curUi.micNoSpeech;
+        }
+      };
+
+      const cancel = () => {
+        if (closed) return;
+        closed = true;
+        cleanupTimersAndRec();
+      };
+
+      activeMicSession = { cancel, finishAndSend };
+      isListening = true;
+      syncMicBtn();
+      setListenBar(true, { statusText: curUi.micBarPrompt, elapsedSec: 0, maxSec: MAX_SEC, level: 0.25 });
+
+      const spawnRec = () => {
+        if (closed) return;
+        const rec = new SR();
+        activeRec = rec;
+        rec.lang = curUi.recLang;
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+
+        rec.onresult = (evt) => {
+          if (closed) return;
+          let interim = '';
+          let fin = finalTranscript;
+          for (let i = evt.resultIndex; i < evt.results.length; i += 1) {
+            const seg = evt.results[i][0] ? evt.results[i][0].transcript : '';
+            if (evt.results[i].isFinal) fin += seg;
+            else interim += seg;
+          }
+          finalTranscript = fin;
+          latestTranscript = (finalTranscript + interim).trim();
+          if (inputEl && latestTranscript) inputEl.value = latestTranscript;
+
+          if (latestTranscript) {
+            clearTimeout(silenceTimer);
+            silenceTimer = setTimeout(() => {
+              if (!closed) finishAndSend();
+            }, SILENCE_SEND_MS);
+          }
+        };
+
+        rec.onerror = (evt) => {
+          if (closed) return;
+          const err = evt && evt.error ? evt.error : '';
+          // Recover patiently from premature 'no-speech' before user starts speaking
+          if (err === 'no-speech' && !latestTranscript && Date.now() - startedAt < START_PATIENCE_MS) {
+            return;
+          }
+          if (err === 'not-allowed' || err === 'service-not-allowed') {
+            stopMic();
+            if (inputEl) inputEl.placeholder = curUi.micDenied;
+            return;
+          }
+          if (latestTranscript) {
+            finishAndSend();
+          } else {
+            stopMic();
+            if (inputEl) inputEl.placeholder = curUi.micNoSpeech;
+          }
+        };
+
+        rec.onend = () => {
+          if (closed) return;
+          activeRec = null;
+          if (latestTranscript) {
+            // Wait briefly in case silence timer handles it, or submit collected speech
+            clearTimeout(silenceTimer);
+            silenceTimer = setTimeout(() => {
+              if (!closed) finishAndSend();
+            }, 600);
+          } else if (Date.now() - startedAt < START_PATIENCE_MS) {
+            // Patiently re-arm mic so visitor has plenty of time to think & start speaking!
+            restartTimer = setTimeout(() => {
+              if (!closed) spawnRec();
+            }, 180);
+          } else {
+            finishAndSend();
+          }
+        };
+
+        try {
+          rec.start();
+        } catch {
+          stopMic();
+        }
+      };
+
+      tickTimer = setInterval(() => {
+        if (closed) return;
+        const elapsed = (Date.now() - startedAt) / 1000;
+        const pulse = latestTranscript ? 0.55 + Math.random() * 0.4 : 0.2 + Math.random() * 0.2;
+        setListenBar(true, { statusText: curUi.micBarPrompt, elapsedSec: elapsed, maxSec: MAX_SEC, level: pulse });
+        if (elapsed >= MAX_SEC) finishAndSend();
+      }, 180);
+
+      spawnRec();
+    };
+
+    overlayEl.querySelector('#btn-ai-mic').addEventListener('click', async () => {
+      if (isTranscribing) return;
       if (isListening) {
-        stopMic();
+        // Second tap on mic button submits whatever the visitor has spoken so far!
+        finishMicAndSend();
         return;
       }
 
       // Stop Li-Ho speaking FIRST so the mic never hears speaker echo!
       lihoVoice.stop();
       stopMic();
-      isListening = true;
-      syncMicBtn();
+      const curUi = getUi();
+      const curLang = appState.lang;
 
-      const rec = new SR();
-      activeRec = rec;
-      rec.lang = ui.recLang;
-      rec.continuous = false;
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-
-      rec.onresult = (evt) => {
-        const transcript =
-          evt.results && evt.results[0] && evt.results[0][0] ? evt.results[0][0].transcript.trim() : '';
-        // Immediately destroy mic BEFORE Li-Ho replies -> ZERO acoustic echo loop!
-        stopMic();
-        if (transcript) {
-          handleQuestion(transcript);
-        }
-      };
-      rec.onerror = () => {
-        stopMic();
-        const input = overlayEl.querySelector('#ai-input');
-        if (input) {
-          input.placeholder = ui.micDenied;
-        }
-      };
-      rec.onend = () => {
-        if (activeRec === rec) {
-          activeRec = null;
-          isListening = false;
-          syncMicBtn();
-        }
-      };
-
-      try {
-        rec.start();
-      } catch {
-        stopMic();
+      // Option A (Recommended): When local M4 Pro Edge Whisper STT is available,
+      // ALWAYS use 15s real mic recording -> local 4-language Whisper (100% immune to browser EN/JA/KO quirks!)
+      const hasMediaMic = Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+      if (lihoVoice.edgeSttReady && hasMediaMic) {
+        const started = await startEdgeWhisperMic(curUi, curLang);
+        if (started) return;
       }
+
+      // Static GitHub Pages or non-STT fallback -> Upgraded Patient Continuous Web Speech API
+      startPatientWebSpeechMic(curUi);
     });
   };
 

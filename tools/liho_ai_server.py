@@ -12,6 +12,7 @@
 """
 
 import argparse
+import base64
 import io
 import json
 import pathlib
@@ -20,6 +21,7 @@ import subprocess
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 import soundfile as sf
@@ -31,6 +33,21 @@ REF_TEXT = "哇，這記作揖姿勢真標準，非常有禮貌喔！我們接�
 
 LLM_MODEL_ID = "mlx-community/Qwen2.5-7B-Instruct-4bit"
 TTS_MODEL_ID = "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16"
+STT_MODEL_ID = "mlx-community/whisper-large-v3-turbo"
+
+STT_LANG_MAP = {
+    "zh-TW": "zh",
+    "en": "en",
+    "ja": "ja",
+    "ko": "ko",
+}
+
+STT_PROMPT_MAP = {
+    "zh-TW": "以下是繁體中文口語提問，關於臺南孔廟、全臺首學、大成殿、明倫堂、禮虎、六佾舞、雅樂十三音、青銅編鐘、御賜匾額、通天筒與鴟鴞。",
+    "en": "Spoken question about Tainan Confucius Temple, Dacheng Hall, Minglun Hall, Li-Ho, Six-Row Dance, Imperial Plaques, and Bianzhong bronze bells.",
+    "ja": "台南孔子廟、全臺首学、大成殿、明倫堂、禮虎、六佾の舞、雅楽十三音、御賜扁額についての質問です。",
+    "ko": "타이난 공묘, 대성전, 명륜당, 리호, 육일무, 아악 13음, 어사 현판, 편종에 대한 질문입니다.",
+}
 
 LANG_CODE_MAP = {
     "zh-TW": "chinese",
@@ -98,8 +115,10 @@ class LihoEdgeRuntime:
         self.llm_model = None
         self.llm_tokenizer = None
         self.tts_model = None
+        self.stt_model = None
         self.tts_cache = {}  # (lang, text) -> wav_bytes
         self.ready = False
+        self.stt_ready = False
         self.status_msg = "initializing"
 
     def prepare_ref_wav(self):
@@ -130,7 +149,55 @@ class LihoEdgeRuntime:
 
         self.ready = True
         self.status_msg = "ready"
-        print("[EdgeAI] ALL MODELS READY ON APPLE SILICON GPU!", flush=True)
+        print("[EdgeAI] LLM + TTS READY ON APPLE SILICON GPU!", flush=True)
+
+        # Load local 4-language Whisper STT model in same background thread (non-blocking for chat!)
+        try:
+            from mlx_audio.stt.utils import load_model as load_stt
+            print(f"[EdgeAI] Loading 4-Language Whisper STT: {STT_MODEL_ID} ...", flush=True)
+            t2 = time.time()
+            self.stt_model = load_stt(STT_MODEL_ID)
+            self.stt_ready = True
+            print(f"[EdgeAI] Whisper STT ready in {time.time() - t2:.1f}s (zh/en/ja/ko offline!)", flush=True)
+        except Exception as e:
+            print(f"[EdgeAI] Whisper STT load skipped ({e}); browser Web Speech remains active.", flush=True)
+
+    def transcribe_wav(self, wav_bytes: bytes, lang: str) -> str:
+        if not self.stt_ready or self.stt_model is None:
+            raise RuntimeError("Whisper STT model is still loading")
+        audio_np, sr = sf.read(io.BytesIO(wav_bytes), dtype="float32")
+        if audio_np.ndim > 1:
+            audio_np = audio_np.mean(axis=1)
+        if audio_np.size == 0:
+            return ""
+        # Resample to 16 kHz if caller sent another sample rate (e.g. 24kHz or 48kHz)
+        if sr != 16000:
+            from scipy.signal import resample_poly
+            from math import gcd
+            g = gcd(int(sr), 16000)
+            audio_np = resample_poly(audio_np, 16000 // g, int(sr) // g).astype(np.float32)
+
+        lang_key = lang if lang in STT_LANG_MAP else "zh-TW"
+        stt_lang = STT_LANG_MAP[lang_key]
+        init_prompt = STT_PROMPT_MAP[lang_key]
+
+        with self.gpu_lock:
+            t0 = time.time()
+            res = self.stt_model.generate(
+                audio_np,
+                language=stt_lang,
+                initial_prompt=init_prompt,
+                verbose=False,
+            )
+            dt = time.time() - t0
+
+        text = (getattr(res, "text", None) or str(res or "")).strip()
+        # Filter common Whisper silence hallucinations on empty mic clips
+        if text in {"。", ".", "Thank you.", "Thanks for watching.", "ご視聴ありがとうございました。", "시청해 주셔서 감사합니다."}:
+            text = ""
+        dur = len(audio_np) / 16000.0
+        print(f"[STT {lang_key} {dt:.2f}s] {dur:.1f}s audio -> {text!r}", flush=True)
+        return text
 
     def chat(self, question: str, history: list, lang: str):
         from mlx_lm import generate as llm_generate
@@ -265,19 +332,48 @@ class LihoAiHandler(BaseHTTPRequestHandler):
                 {
                     "status": "ready" if RUNTIME.ready else RUNTIME.status_msg,
                     "ready": RUNTIME.ready,
+                    "sttReady": RUNTIME.stt_ready,
                     "llm": LLM_MODEL_ID,
                     "tts": TTS_MODEL_ID,
+                    "stt": STT_MODEL_ID,
                 },
             )
             return
         self._send_json(404, {"error": "Not Found"})
 
     def do_POST(self):
-        path = self.path.split("?")[0]
+        parsed = urlparse(self.path)
+        path = parsed.path
+        qs = parse_qs(parsed.query)
         length = int(self.headers.get("Content-Length", "0") or "0")
-        raw = self.rfile.read(length) if length > 0 else b"{}"
+        raw = self.rfile.read(length) if length > 0 else b""
+        ctype = (self.headers.get("Content-Type") or "").lower()
+
+        # Binary or JSON /api/stt (Whisper 4-language local transcription)
+        if path == "/api/stt":
+            if not RUNTIME.stt_ready:
+                self._send_json(503, {"error": "Whisper STT loading"})
+                return
+            try:
+                if "application/json" in ctype:
+                    body = json.loads((raw or b"{}").decode("utf-8"))
+                    lang = body.get("lang") or "zh-TW"
+                    wav_bytes = base64.b64decode(body.get("audioBase64") or "")
+                else:
+                    lang = (qs.get("lang") or ["zh-TW"])[0]
+                    wav_bytes = raw
+                if not wav_bytes:
+                    self._send_json(400, {"error": "Empty audio payload"})
+                    return
+                transcript = RUNTIME.transcribe_wav(wav_bytes, lang)
+                self._send_json(200, {"text": transcript, "lang": lang})
+            except Exception as e:
+                print(f"[EdgeAI Error] /api/stt: {e}", flush=True)
+                self._send_json(500, {"error": str(e)})
+            return
+
         try:
-            body = json.loads(raw.decode("utf-8"))
+            body = json.loads((raw or b"{}").decode("utf-8"))
         except Exception:
             self._send_json(400, {"error": "Invalid JSON"})
             return

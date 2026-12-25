@@ -3972,3 +3972,111 @@ body.bg-mode-pure .liho-motion-video {
 .bldg-art-wrap.is-pip .bldg-hotspot.active {
   transform: translate(-50%, -50%) scale(1.65);
 }
+
+
+/* ==========================================================================
+   v9.4 Patient 15s Multilingual Voice Listening Bar (Ask Li-Ho AI)
+   ========================================================================== */
+.ai-listen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 0.95cqh 2.4cqw;
+  margin-bottom: 0.8cqh;
+  border-radius: 2cqw;
+  background: linear-gradient(135deg, rgba(168, 16, 40, 0.28), rgba(14, 9, 10, 0.92));
+  border: 1.4px solid rgba(232, 45, 74, 0.78);
+  box-shadow: 0 0 20px rgba(200, 16, 46, 0.32);
+  animation: fadeUpSoft 220ms var(--ease-scholar);
+}
+
+.ai-listen-bar.hidden {
+  display: none;
+}
+
+.ai-listen-left {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  min-width: 0;
+  flex: 1;
+}
+
+.ai-mic-wave {
+  display: flex;
+  align-items: center;
+  gap: 0.55cqw;
+  height: 2.6cqh;
+  flex-shrink: 0;
+}
+
+.ai-mic-bar {
+  width: 0.65cqw;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe8a3 0%, #e82d4a 100%);
+  transform: scaleY(0.25);
+  transition: transform 90ms linear;
+}
+
+.ai-listen-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2cqh;
+  min-width: 0;
+}
+
+.ai-listen-status {
+  font-family: var(--font-ui);
+  font-size: 2.25cqw;
+  font-weight: 600;
+  color: #fff6e4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-listen-timer {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 2cqw;
+  color: #ffe8a3;
+}
+
+.ai-listen-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  flex-shrink: 0;
+}
+
+.ai-listen-btn {
+  padding: 0.65cqh 2cqw;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 2.15cqw;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 150ms var(--ease-scholar), opacity 150ms var(--ease-scholar);
+}
+
+.ai-listen-btn:hover {
+  transform: scale(1.04);
+}
+
+.ai-listen-btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ai-listen-btn.send {
+  background: linear-gradient(135deg, #e5b95c, #b98229);
+  color: #160e04;
+}
+
+.ai-listen-btn.cancel {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f6ead4;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
