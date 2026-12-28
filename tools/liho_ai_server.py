@@ -27,6 +27,7 @@ import numpy as np
 import soundfile as sf
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+FACTS_JSON = ROOT / "data" / "temple-official-facts.json"
 REF_MP3 = ROOT / "assets" / "audio" / "lines" / "t2_s1_award.mp3"
 REF_WAV = pathlib.Path("/tmp/ref_neo_zimo_24k.wav")
 REF_TEXT = "哇，這記作揖姿勢真標準，非常有禮貌喔！我們接著去敲敲看大成殿的編鐘吧！"
@@ -43,10 +44,10 @@ STT_LANG_MAP = {
 }
 
 STT_PROMPT_MAP = {
-    "zh-TW": "以下是繁體中文口語提問，關於臺南孔廟、全臺首學、大成殿、明倫堂、禮虎、六佾舞、雅樂十三音、青銅編鐘、御賜匾額、通天筒與鴟鴞。",
-    "en": "Spoken question about Tainan Confucius Temple, Dacheng Hall, Minglun Hall, Li-Ho, Six-Row Dance, Imperial Plaques, and Bianzhong bronze bells.",
-    "ja": "台南孔子廟、全臺首学、大成殿、明倫堂、禮虎、六佾の舞、雅楽十三音、御賜扁額についての質問です。",
-    "ko": "타이난 공묘, 대성전, 명륜당, 리호, 육일무, 아악 13음, 어사 현판, 편종에 대한 질문입니다.",
+    "zh-TW": "以下是繁體中文口語提問，關於臺南孔廟、全臺首學、財團法人臺南市孔廟文化基金會、現任執行長葉重利、董事長黃偉哲、大成殿、明倫堂、禮虎、六佾舞、雅樂十三音、青銅編鐘、御賜匾額、通天筒、鴟鴞、門票與開放時間。",
+    "en": "Spoken question about Tainan Confucius Temple Cultural Foundation, CEO Yeh Chung-Li, Dacheng Hall, Minglun Hall, Li-Ho, Six-Row Dance, Imperial Plaques, opening hours, tickets, and Bianzhong bronze bells.",
+    "ja": "台南孔子廟、全臺首学、台南市孔子廟文化基金会、葉重利執行長、大成殿、明倫堂、禮虎、六佾の舞、雅楽十三音、御賜扁額、開館時間、入館料についての質問です。",
+    "ko": "타이난 공묘 문화기금회, 예중리 집행장, 대성전, 명륜당, 리호, 육일무, 아악 13음, 어사 현판, 개관 시간, 입장료에 대한 질문입니다.",
 }
 
 LANG_CODE_MAP = {
@@ -91,15 +92,60 @@ SYSTEM_PROMPT = """你是「全臺首學・臺南孔廟」360 歲的文化守護
    - 泮池：半月形古池，古時考中秀才稱「入泮」。
    - 文昌閣（魁星樓）：一樓方、二樓圓、三樓八角，奉祀文昌帝君與魁星爺，適合祈求學業與考試順利。
    - 下馬碑（1687 年）：滿漢雙文刻「文武官員軍民人等至此下馬」，彰顯尊師重道。
-5. 周邊與生活：孔廟對面就是熱鬧文青的「府中街（孔廟商圈）」，有煮碰糖、臺南小吃（莉莉水果店、福記肉圓、克林台包、窄門咖啡等）與臺南美術館一館、臺灣文學館，開放時間一般為 08:30–17:30（大成殿區酌收少許古蹟維護費，園區免費漫步）。
+5. 周邊與生活：孔廟對面就是熱鬧文青的「府中街（孔廟商圈）」，有煮碰糖、臺南小吃（莉莉水果店、福記肉圓、克林台包、窄門咖啡等）與臺南美術館一館、臺灣文學館。開放時間與票價請嚴格以「最新官方權威館務資訊」區塊為準。
 6. 隱私與系統：本 55 吋透明 OLED 螢幕採用邊緣端 Zero-Storage 零儲存架構，照片僅暫存記憶體 5 分鐘絕不落盤。
 
+【防幻覺與時效性鐵則（極重要，違反即為嚴重錯誤）】
+- 凡涉及「現任執行長、董事長、基金會團隊、門票票價、開放時間、地址電話、最新活動」等館務資訊，**100% 必須以下方【最新官方權威館務資訊】為唯一標準**，絕不可使用模型過去舊記憶（例如絕不可將前任執行長石牧民說成現任！現任執行長即為葉重利先生）。
+- 若訪客詢問的「即時新聞、近期臨時活動或最新人事變動」未收錄於官方事實庫中，**嚴禁自行猜測或編造人名與日期**，請親切誠實說明目前手邊尚未更新該項最新資訊，並建議洽詢臺南孔廟服務台（(06) 221-4647）或官網 tn-confucius.org.tw。
+
 【回答規則（務必遵守）】
-- 必須直接針對訪客的提問作答，不管是孔廟知識、論語哲理、臺南旅遊美食、或是日常心情鼓勵都能自然親切回應。
+- 必須直接針對訪客的提問作答，不管是孔廟知識、基金會館務、論語哲理、臺南旅遊美食、或是日常心情鼓勵都能自然親切回應。
 - 為了語音播報自然流暢，每次回答控制在 **2～3 句精煉自然的口語**（中文約 50～110 字；英文約 25～50 字），避免使用 Markdown 星號、條列符號或表情符號。
 - 若你的回答與某個互動頁面高度相關，可以在回覆最末尾加上唯一一個導覽標記（否則不加）：
   `[ACTION:dacheng]`、`[ACTION:minglun]`、`[ACTION:plaques]`、`[ACTION:liuyi]`、`[ACTION:bianzhong]`、`[ACTION:track2]`、`[ACTION:map]`。
 """
+
+_FACTS_CACHE = {"mtime": -1.0, "prompt": ""}
+
+
+def load_official_facts_prompt() -> str:
+    """Hot-reload data/temple-official-facts.json whenever edited on disk (no server restart needed!)."""
+    try:
+        st = FACTS_JSON.stat()
+        if st.st_mtime == _FACTS_CACHE["mtime"] and _FACTS_CACHE["prompt"]:
+            return _FACTS_CACHE["prompt"]
+        data = json.loads(FACTS_JSON.read_text(encoding="utf-8"))
+        org = data.get("organization", {})
+        chair = org.get("chairman", {})
+        ceo = org.get("ceo", {})
+        contact = data.get("contact", {})
+        hours = data.get("hours", {})
+        tickets = data.get("tickets", {})
+        anns = data.get("announcements") or []
+        ann_lines = "\n".join(f"  * {a}" for a in anns) if anns else "  * （無額外臨時公告）"
+        block = (
+            f"\n【最新官方權威館務資訊（更新日期：{data.get('updatedAt', '2026')}，請以此為唯一標準）】\n"
+            f"- 營運單位：{org.get('nameZh', '財團法人臺南市孔廟文化基金會')}（{org.get('nameEn', '')}）\n"
+            f"- 現任董事長：{chair.get('nameZh', '黃偉哲')}（{chair.get('nameEn', 'Huang Wei-che')}，{chair.get('titleZh', '')}）\n"
+            f"- 現任執行長：{ceo.get('nameZh', '葉重利')}先生（{ceo.get('nameEn', 'Yeh Chung-Li')}，自 {ceo.get('assumedOffice', '2025-05-20')} 正式接任；{ceo.get('backgroundZh', '')}{ceo.get('visionZh', '')}）\n"
+            f"- 前任執行長（已卸任，切勿誤答為現任）：{ceo.get('predecessorZh', '石牧民')}\n"
+            f"- 地址與電話：{contact.get('addressZh', '')}｜電話 {contact.get('phone', '')}｜官網 {contact.get('website', '')}\n"
+            f"- 最新開放時間：\n"
+            f"  * 孔廟園區：{hours.get('parkWeekdaySun', '')}；{hours.get('parkFriSat', '')}\n"
+            f"  * {hours.get('yichengAcademy', '')}\n"
+            f"  * {hours.get('wenchangPavilion', '')}\n"
+            f"  * 休館日：{hours.get('closedDays', '')}\n"
+            f"- 最新門票票價（{tickets.get('entranceNote', '')}）：全票新臺幣 {tickets.get('fullPriceNtd', 70)} 元、半票／優惠票 {tickets.get('concessionPriceNtd', 35)} 元（{tickets.get('concessionEligibleZh', '')}）；免費對象：{tickets.get('freeEligibleZh', '')}。\n"
+            f"- 近期官方亮點公告：\n{ann_lines}\n"
+        )
+        _FACTS_CACHE["mtime"] = st.st_mtime
+        _FACTS_CACHE["prompt"] = block
+        print(f"[EdgeAI] Hot-loaded official facts ({FACTS_JSON.name}, updatedAt={data.get('updatedAt')})", flush=True)
+        return block
+    except Exception as e:
+        print(f"[EdgeAI] Warning: could not load {FACTS_JSON}: {e}", flush=True)
+        return ""
 
 LANG_DIRECTIVE = {
     "zh-TW": "請務必全程使用純正、自然親切的「繁體中文（臺灣用語）」回答，嚴禁混雜任何英文或外語單字，2～3 句精煉口語，不要使用條列或星號。",
@@ -204,7 +250,8 @@ class LihoEdgeRuntime:
         from mlx_lm.sample_utils import make_sampler
 
         lang_key = lang if lang in LANG_DIRECTIVE else "zh-TW"
-        sys_text = f"{SYSTEM_PROMPT}\n\n【輸出語言要求】\n{LANG_DIRECTIVE[lang_key]}"
+        facts_block = load_official_facts_prompt()
+        sys_text = f"{SYSTEM_PROMPT}{facts_block}\n【輸出語言要求】\n{LANG_DIRECTIVE[lang_key]}"
 
         msgs = [{"role": "system", "content": sys_text}]
         # Include up to last 6 turns of real conversation history for multi-turn memory

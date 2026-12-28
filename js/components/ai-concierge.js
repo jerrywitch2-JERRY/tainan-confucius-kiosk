@@ -16,6 +16,46 @@ import { playBronzeBell } from '../core/audio-engine.js';
 import { renderLihoMotionHtml, activateLihoMotion, switchLihoMotion } from './liho-motion.js';
 
 let activeConciergeSingleton = null;
+let officialFactsCache = null;
+
+async function ensureOfficialFactsLoaded() {
+  if (officialFactsCache) return officialFactsCache;
+  try {
+    const res = await fetch('./data/temple-official-facts.json', { cache: 'no-cache' });
+    if (res.ok) {
+      officialFactsCache = await res.json();
+    }
+  } catch {
+    // Fallback cleanly to built-in 2026 official facts below
+  }
+  return officialFactsCache;
+}
+
+function buildOfficialFactsSummary() {
+  const f = officialFactsCache;
+  if (!f) {
+    return (
+      '【最新官方權威館務資訊（2026）】財團法人臺南市孔廟文化基金會現任董事長為黃偉哲市長，現任執行長為葉重利（Yeh Chung-Li，2025年5月20日接任，前任為石牧民），致力以設計思維與ESG永續打造優雅生活文化場域。' +
+      '地址：臺南市中西區南門路2號，電話：(06)221-4647，官網：tn-confucius.org.tw。' +
+      '開放時間：週一至週四及週日 08:30–17:20，週五及週六夜間延長開放 08:30–21:00（20:30停售票）。' +
+      '門票（2026/1/30起由東大成坊購票）：全票70元、半票35元，臺南市民、未滿6歲、70歲以上長者及臺南市各校學生憑證免費。'
+    );
+  }
+  const org = f.organization || {};
+  const chair = org.chairman || {};
+  const ceo = org.ceo || {};
+  const c = f.contact || {};
+  const h = f.hours || {};
+  const tk = f.tickets || {};
+  return (
+    `【最新官方權威館務資訊（更新：${f.updatedAt || '2026'}，請以此為唯一標準，切勿將前任執行長說成現任）】` +
+    `${org.nameZh || '財團法人臺南市孔廟文化基金會'}現任董事長為${chair.nameZh || '黃偉哲'}（${chair.titleZh || ''}），` +
+    `現任執行長為${ceo.nameZh || '葉重利'}（${ceo.nameEn || 'Yeh Chung-Li'}，自${ceo.assumedOffice || '2025-05-20'}接任；${ceo.backgroundZh || ''}${ceo.visionZh || ''}；前任執行長為${ceo.predecessorZh || '石牧民'}）。` +
+    `地址：${c.addressZh || ''}，電話：${c.phone || ''}，官網：${c.website || ''}。` +
+    `開放時間：${h.parkWeekdaySun || ''}；${h.parkFriSat || ''}；${h.yichengAcademy || ''}；${h.wenchangPavilion || ''}；休館日：${h.closedDays || ''}。` +
+    `門票（${tk.entranceNote || ''}）：全票${tk.fullPriceNtd || 70}元、半票${tk.concessionPriceNtd || 35}元（${tk.concessionEligibleZh || ''}）；免費：${tk.freeEligibleZh || ''}。`
+  );
+}
 
 export function openAiConcierge() {
   if (activeConciergeSingleton && typeof activeConciergeSingleton.open === 'function') {
@@ -162,7 +202,7 @@ const KNOWLEDGE_GRAPH = [
   {
     voiceId: 'ai_kb_liho',
     keywords: [
-      '禮虎', 'liho', 'li-ho', '名字', '誰', '敔', '幾歲', '生日', '自我介紹',
+      '禮虎', 'liho', 'li-ho', '名字', '你是誰', '禮虎是誰', '請問你是', '敔', '幾歲', '生日', '自我介紹',
       'named', 'origin', 'who are you', '名前', '由来', 'リホ', '이름', '리호',
     ],
     reply: {
@@ -325,6 +365,59 @@ const KNOWLEDGE_GRAPH = [
     },
   },
   {
+    voiceId: null,
+    keywords: [
+      '執行長', '葉重利', '董事長', '黃偉哲', '基金會', '石牧民', '館長', '負責人', '現任',
+      'ceo', 'executive director', 'director', 'chairman', 'foundation', 'yeh chung-li', 'chung-li',
+      '執行長', '理事長', '財団', '代表', '집행장', '이사장', '재단', '대표',
+    ],
+    getDynamicReply: (lang) => {
+      const org = officialFactsCache?.organization;
+      const ceoNameZh = org?.ceo?.nameZh || '葉重利';
+      const ceoNameEn = org?.ceo?.nameEn || 'Yeh Chung-Li';
+      const chairNameZh = org?.chairman?.nameZh || '黃偉哲';
+      const chairNameEn = org?.chairman?.nameEn || 'Mayor Huang Wei-che';
+      const map = {
+        'zh-TW': `財團法人臺南市孔廟文化基金會現任執行長是「${ceoNameZh}」先生（2025 年 5 月 20 日正式接任），董事長為臺南市長${chairNameZh}！${ceoNameZh}執行長曾深耕文化藝術與永續二十四年，正以設計思維與 ESG 理念，帶領全臺首學成為更優雅、親近當代生活的文化場域！`,
+        en: `The current Executive Director (CEO) of the Tainan Confucius Temple Cultural Foundation is Mr. ${ceoNameEn} (appointed May 20, 2025), with ${chairNameEn} serving as Chairman. With 24 years of cultural and sustainability leadership, he brings design thinking and ESG innovation to Taiwan's First Academy!`,
+        ja: `財団法人台南市孔子廟文化基金会の現任執行長は${ceoNameZh}（イエ・チョンリー）氏（2025年5月就任）、理事長は${chairNameZh}台南市長です。デザイン思考とサステナビリティの理念で、全臺首学の魅力を現代に発信しています！`,
+        ko: `재단법인 타이난시 공묘문화기금회의 현임 집행장은 ${ceoNameZh}(예중리) 씨(2025년 5월 취임)이며, 이사장은 ${chairNameZh} 타이난 시장입니다. 디자인 사고와 ESG 지속가능성 이념으로 전대수학의 품격을 현대적으로 확장하고 있어요!`,
+      };
+      return map[lang] || map['zh-TW'];
+    },
+    action: null,
+  },
+  {
+    voiceId: null,
+    keywords: [
+      '門票', '票價', '收費', '免費', '開放時間', '幾點開', '幾點關', '晚上', '夜間', '休館', '地址', '電話', '怎麼去',
+      'ticket', 'admission', 'fee', 'price', 'open', 'hours', 'night', 'address', 'phone',
+      '入館料', '料金', 'チケット', '開館時間', '営業時間', '夜間', '住所',
+      '입장료', '티켓', '요금', '개관', '운영시간', '야간', '주소',
+    ],
+    getDynamicReply: (lang) => {
+      const tk = officialFactsCache?.tickets;
+      const full = tk?.fullPriceNtd || 70;
+      const half = tk?.concessionPriceNtd || 35;
+      const map = {
+        'zh-TW': `臺南孔廟週一至週四與週日開放 08:30 至 17:20，每週五及週六更延長夜間開放至 21:00（20:30 停止售票）！自 2026 年起由東大成坊購票入園，全票 ${full} 元、半票 ${half} 元；臺南市民、未滿 6 歲兒童、70 歲以上長者及臺南各校學生憑證皆免費入場喔！`,
+        en: `Tainan Confucius Temple is open 08:30–17:20 Sun–Thu, and stays open late until 21:00 on Fridays and Saturdays (last ticket 20:30). Admission from the East Dacheng Gate is NT$${full} (NT$${half} concession; free for Tainan residents, children under 6, and seniors 70+ with ID).`,
+        ja: `台南孔子廟は日〜木曜 08:30〜17:20、金・土曜は夜間延長で 21:00 まで開館（最終受付 20:30）しています。入館料は一般 ${full} 元、優待 ${half} 元です（台南市民・6歳未満・70歳以上は証明書提示で無料）。`,
+        ko: `타이난 공묘는 일~목 08:30~17:20, 금·토요일은 야간 연장으로 21:00까지 개방합니다(매표 마감 20:30). 입장료는 일반 ${full}원, 할인 ${half}원이며 타이난 시민·6세 미만·70세 이상은 신분증 제시 시 무료예요!`,
+      };
+      return map[lang] || map['zh-TW'];
+    },
+    action: {
+      label: {
+        'zh-TW': '前往 3D 鳥瞰互動地圖 →',
+        en: 'Explore 3D Aerial Map →',
+        ja: '3D 鳥瞰マップへ →',
+        ko: '3D 조감도 보러 가기 →',
+      },
+      target: SCREENS.T1_MAP,
+    },
+  },
+  {
     voiceId: 'ai_kb_privacy',
     keywords: [
       '隱私', '照片', '拍照', '儲存', '安全',
@@ -371,9 +464,13 @@ function matchOfflineKnowledge(question, lang) {
     }
   }
   if (best) {
+    const replyText =
+      typeof best.getDynamicReply === 'function'
+        ? best.getDynamicReply(lang)
+        : best.reply[lang] || best.reply['zh-TW'];
     return {
       voiceId: best.voiceId,
-      reply: best.reply[lang] || best.reply['zh-TW'],
+      reply: replyText,
       action: best.action
         ? {
             label: best.action.label[lang] || best.action.label['zh-TW'],
@@ -454,6 +551,7 @@ async function askLocalEdgeAi(question, history, lang) {
 }
 
 async function askGeminiLive(question, apiKey, lang) {
+  await ensureOfficialFactsLoaded();
   const langInstruction = {
     'zh-TW': '請用溫潤、親切的繁體中文，以 2~3 句精簡回答。',
     en: 'Please reply warmly and concisely in natural English in 2-3 sentences.',
@@ -461,6 +559,7 @@ async function askGeminiLive(question, apiKey, lang) {
     ko: '따뜻하고 친절한 한국어로 2~3문장으로 간결하게 답해주세요.',
   }[lang] || '請用繁體中文精簡回答。';
 
+  const officialFacts = buildOfficialFactsSummary();
   const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
     method: 'POST',
     headers: {
@@ -469,7 +568,7 @@ async function askGeminiLive(question, apiKey, lang) {
     },
     body: JSON.stringify({
       model: 'gemini-4-hydrogen',
-      system_instruction: `你是臺南孔廟 360 歲的文化守護大使「禮虎 Li-Ho」（原型來自祭孔古樂器敔）。注意臺南孔廟為「六佾舞」而非八佾舞。${langInstruction}`,
+      system_instruction: `你是臺南孔廟 360 歲的文化守護大使「禮虎 Li-Ho」（原型來自祭孔古樂器敔）。注意臺南孔廟為「六佾舞」而非八佾舞。${officialFacts} 若問到未收錄的即時變動資訊，切勿猜測或以舊資料作答，請引導洽詢 (06)221-4647 或官網 tn-confucius.org.tw。${langInstruction}`,
       input: question,
       store: false,
     }),
@@ -550,6 +649,7 @@ function encodeFloatChunksToWav16k(chunks, srcSampleRate) {
 }
 
 export function mountAiConcierge(overlayEl, { onClose } = {}) {
+  ensureOfficialFactsLoaded();
   let activeLang = appState.lang;
   let shellMounted = false;
   let isOpen = false;

@@ -1,0 +1,47 @@
+{
+  "updatedAt": "2026-12-28",
+  "organization": {
+    "nameZh": "財團法人臺南市孔廟文化基金會",
+    "nameEn": "Tainan Confucius Temple Cultural Foundation",
+    "chairman": {
+      "nameZh": "黃偉哲",
+      "nameEn": "Huang Wei-che",
+      "titleZh": "董事長（臺南市市長兼任）",
+      "titleEn": "Chairman (Mayor of Tainan City)"
+    },
+    "ceo": {
+      "nameZh": "葉重利",
+      "nameEn": "Yeh Chung-Li",
+      "titleZh": "現任執行長",
+      "titleEn": "Executive Director (CEO)",
+      "assumedOffice": "2025-05-20",
+      "backgroundZh": "曾任台南企業文化藝術基金會執行長達 24 年，榮獲「永生鳳凰獎」，長年深耕文化資產保存、環境永續與社會設計（曾推動巴克禮紀念公園永續行動、土溝農村美術館等）。",
+      "visionZh": "以專業經理人視角、設計思維與 ESG／USR 永續理念守護全臺首學，讓臺南孔廟成為真誠典雅、活力親近的優雅生活文化場域。",
+      "predecessorZh": "石牧民（前任執行長，任期 2023 年 9 月至 2024 年底）"
+    }
+  },
+  "contact": {
+    "addressZh": "700 臺南市中西區南門路 2 號",
+    "addressEn": "No. 2, Nanmen Rd., West Central Dist., Tainan City 700, Taiwan",
+    "phone": "(06) 221-4647",
+    "website": "https://www.tn-confucius.org.tw"
+  },
+  "hours": {
+    "parkWeekdaySun": "週一至週四、週日 08:30–17:20",
+    "parkFriSat": "週五及週六 08:30–21:00（夜間延長開放，20:30 停止售票）",
+    "yichengAcademy": "以成書院：週一至週日 09:00–17:00（中午 12:00–14:00 休息）",
+    "wenchangPavilion": "文昌閣：每週六、日及國定假日 09:00–17:20（中午 12:00–13:30 休息）",
+    "closedDays": "小年夜、除夕及政府公告天然災害停止上班日"
+  },
+  "tickets": {
+    "effectiveDate": "2026-01-30",
+    "entranceNote": "自 2026 年 1 月 30 日起由「全臺首學」東大成坊起購票入園",
+    "fullPriceNtd": 70,
+    "concessionPriceNtd": 35,
+    "concessionEligibleZh": "6 歲以上學生、滿 65 歲以上長者、20 人以上團體",
+    "freeEligibleZh": "臺南市民、未滿 6 歲兒童、臺南市各校學生、滿 70 歲以上長者、身心障礙者及陪同者 1 名、志工（憑相關證明證件）"
+  },
+  "announcements": [
+    "2026 年起每週五、週六晚間延長開放至 21:00，歡迎夜間漫步全臺首學感受古蹟光影之美。"
+  ]
+}
