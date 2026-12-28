@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8" />
-  <title>全臺首學・臺南孔廟｜多模態智慧導覽系統架構圖（v9.7）</title>
+  <title>臺南孔廟多模態智慧導覽系統架構圖（三欄直式泳道流程圖）</title>
   <style>
     @page {
       size: A4 portrait;
@@ -20,730 +20,324 @@
     html, body {
       width: 210mm;
       height: 297mm;
-      background: #FAF7F1;
-      color: #221B18;
-      font-family: "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
+      background: #FFFFFF;
       overflow: hidden;
+      font-family: "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
     }
 
-    .page {
+    svg {
+      display: block;
       width: 210mm;
       height: 297mm;
-      padding: 10.5mm 11.5mm 9mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      background:
-        radial-gradient(circle at 92% 4%, rgba(184, 138, 59, 0.08), transparent 36%),
-        radial-gradient(circle at 8% 96%, rgba(168, 28, 44, 0.06), transparent 38%),
-        #FAF7F1;
     }
 
-    /* Subtle museum outer border */
-    .page::before {
-      content: "";
-      position: absolute;
-      inset: 5mm;
-      border: 0.45mm solid rgba(184, 138, 59, 0.48);
-      border-radius: 3mm;
-      pointer-events: none;
+    .lane-title {
+      font-size: 12px;
+      font-weight: 700;
+      fill: #1F1F1F;
+      text-anchor: middle;
     }
 
-    /* ================= HEADER ================= */
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 4mm;
-      border-bottom: 0.6mm solid #A81C2C;
-      position: relative;
+    .lane-sub {
+      font-size: 9.5px;
+      font-weight: 500;
+      fill: #4A4A4A;
+      text-anchor: middle;
     }
 
-    .header::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1.4mm;
-      height: 0.25mm;
-      background: rgba(184, 138, 59, 0.7);
+    .node-bold {
+      font-size: 11px;
+      font-weight: 700;
+      fill: #1A1A1A;
+      text-anchor: middle;
     }
 
-    .header-left {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2mm;
+    .node-text {
+      font-size: 10.2px;
+      font-weight: 500;
+      fill: #222222;
+      text-anchor: middle;
     }
 
-    .kicker {
-      font-size: 8.2pt;
+    .node-sub {
+      font-size: 9px;
+      font-weight: 400;
+      fill: #3E3E3E;
+      text-anchor: middle;
+    }
+
+    .edge-label {
+      font-size: 9.2px;
       font-weight: 600;
-      letter-spacing: 0.16em;
-      color: #A81C2C;
+      fill: #2B2B2B;
     }
 
-    .title {
-      font-family: "Songti TC", "Noto Serif TC", "STSong", serif;
-      font-size: 16.4pt;
+    .doc-title {
+      font-size: 12.5px;
       font-weight: 700;
-      color: #1D1614;
-      letter-spacing: 0.03em;
-      line-height: 1.2;
-      white-space: nowrap;
+      fill: #1E1E1E;
     }
 
-    .subtitle {
-      font-size: 8.5pt;
-      color: #5D5149;
-      letter-spacing: 0.03em;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 3mm;
-      flex-shrink: 0;
-    }
-
-    .ver-stack {
-      text-align: right;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 1mm;
-    }
-
-    .ver-pill {
-      display: inline-block;
-      background: #A81C2C;
-      color: #FFF9EE;
-      font-size: 7.6pt;
-      font-weight: 700;
-      padding: 0.9mm 2.8mm;
-      border-radius: 99px;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-    }
-
-    .ver-meta {
-      font-size: 7.3pt;
-      color: #77685C;
-    }
-
-    .liho-badge {
-      width: 14.5mm;
-      height: 14.5mm;
-      border-radius: 50%;
-      background: #FFFDF8;
-      border: 0.45mm solid rgba(184, 138, 59, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 1.2mm;
-      box-shadow: 0 1mm 2.5mm rgba(34, 27, 24, 0.08);
-    }
-
-    .liho-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    /* ================= LAYER SHELL ================= */
-    .layer {
-      background: #FFFFFF;
-      border: 0.35mm solid rgba(145, 125, 102, 0.34);
-      border-radius: 2.8mm;
-      padding: 3.6mm 4.2mm 4mm;
-      box-shadow: 0 0.8mm 2.4mm rgba(29, 22, 20, 0.04);
-      position: relative;
-    }
-
-    .layer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 2.8mm;
-    }
-
-    .layer-title-group {
-      display: flex;
-      align-items: center;
-      gap: 2.2mm;
-    }
-
-    .layer-num {
-      font-size: 7.5pt;
-      font-weight: 700;
-      padding: 0.6mm 2.2mm;
-      border-radius: 1.2mm;
-      color: #FFFFFF;
-      letter-spacing: 0.06em;
-    }
-
-    .layer-name {
-      font-family: "Songti TC", "Noto Serif TC", "STSong", serif;
-      font-size: 11.4pt;
-      font-weight: 700;
-      color: #1F1815;
-      letter-spacing: 0.03em;
-    }
-
-    .layer-tag {
-      font-size: 7.5pt;
-      color: #77685C;
-      letter-spacing: 0.04em;
-    }
-
-    /* Layer theme colors */
-    .l1 { border-left: 1.3mm solid #8C6D3F; }
-    .l1 .layer-num { background: #8C6D3F; }
-
-    .l2 { border-left: 1.3mm solid #A81C2C; }
-    .l2 .layer-num { background: #A81C2C; }
-
-    .l3 {
-      background: linear-gradient(135deg, #161C28 0%, #1F2636 100%);
-      border: 0.35mm solid #2E3A52;
-      border-left: 1.3mm solid #D6A54A;
-      color: #F6EFE2;
-    }
-    .l3 .layer-num { background: #D6A54A; color: #191512; }
-    .l3 .layer-name { color: #FFF4DC; }
-    .l3 .layer-tag { color: #B9C4D8; }
-
-    .l4 { border-left: 1.3mm solid #1B4274; }
-    .l4 .layer-num { background: #1B4274; }
-
-    /* ================= GRIDS & CARDS ================= */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 3mm;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 3.2mm;
-    }
-
-    .card {
-      background: #FCFBF8;
-      border: 0.3mm solid rgba(150, 130, 108, 0.28);
-      border-radius: 2mm;
-      padding: 2.6mm 3mm;
-    }
-
-    .card-head {
-      display: flex;
-      align-items: center;
-      gap: 1.8mm;
-      margin-bottom: 1.3mm;
-    }
-
-    .icon-dot {
-      width: 4.8mm;
-      height: 4.8mm;
-      border-radius: 1.2mm;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .card-title {
-      font-size: 9pt;
-      font-weight: 700;
-      color: #241C19;
-    }
-
-    .card-desc {
-      font-size: 7.7pt;
-      line-height: 1.48;
-      color: #544942;
-    }
-
-    /* Layer 2 Onboarding Strip */
-    .onboarding-bar {
-      background: linear-gradient(90deg, #FDF7EC 0%, #FFFDF8 50%, #FDF7EC 100%);
-      border: 0.3mm solid rgba(184, 138, 59, 0.45);
-      border-radius: 2mm;
-      padding: 2mm 3mm;
-      margin-bottom: 2.8mm;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5mm;
-    }
-
-    .ob-label {
-      font-size: 7.6pt;
-      font-weight: 700;
-      color: #8C6422;
-      white-space: nowrap;
-      padding-right: 1.5mm;
-      border-right: 0.3mm solid rgba(184, 138, 59, 0.4);
-    }
-
-    .ob-steps {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 7.6pt;
-      color: #362C27;
-    }
-
-    .ob-step {
-      background: #FFFFFF;
-      border: 0.28mm solid rgba(184, 138, 59, 0.4);
-      border-radius: 1.2mm;
-      padding: 0.7mm 2mm;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .ob-arrow {
-      color: #B88A3B;
-      font-weight: 700;
-      font-size: 8.5pt;
-    }
-
-    /* Dual Tracks */
-    .track-card {
-      border-radius: 2.2mm;
-      padding: 2.8mm 3.2mm;
-      border: 0.35mm solid transparent;
-    }
-
-    .track-red {
-      background: #FFF9F9;
-      border-color: rgba(168, 28, 44, 0.32);
-    }
-
-    .track-blue {
-      background: #F7FAFF;
-      border-color: rgba(27, 66, 116, 0.32);
-    }
-
-    .track-badge {
-      display: inline-block;
-      font-size: 7.2pt;
-      font-weight: 700;
-      padding: 0.5mm 2mm;
-      border-radius: 99px;
-      color: #FFFFFF;
-      margin-bottom: 1.4mm;
-    }
-
-    .track-red .track-badge { background: #A81C2C; }
-    .track-blue .track-badge { background: #1B4274; }
-
-    .track-title {
-      font-family: "Songti TC", "Noto Serif TC", serif;
-      font-size: 10.2pt;
-      font-weight: 700;
-      color: #1F1815;
-      margin-bottom: 1.5mm;
-    }
-
-    .flow-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 1.1mm;
-    }
-
-    .flow-list li {
-      font-size: 7.7pt;
-      line-height: 1.42;
-      color: #413732;
-      padding-left: 3.2mm;
-      position: relative;
-    }
-
-    .flow-list li::before {
-      content: "▪";
-      position: absolute;
-      left: 0;
-      top: 0;
-      font-size: 7.5pt;
-    }
-
-    .track-red .flow-list li::before { color: #A81C2C; }
-    .track-blue .flow-list li::before { color: #1B4274; }
-
-    /* Ask Li-Ho Floating Strip */
-    .ask-liho-bar {
-      margin-top: 2.6mm;
-      background: linear-gradient(90deg, #2A191B 0%, #3E1C21 50%, #2A191B 100%);
-      border: 0.35mm solid #C99D4E;
-      border-radius: 2mm;
-      padding: 2mm 3.4mm;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 3mm;
-      color: #FFF5E4;
-    }
-
-    .ask-left {
-      display: flex;
-      align-items: center;
-      gap: 2.2mm;
-    }
-
-    .ask-pill {
-      background: #D6A54A;
-      color: #1D1512;
-      font-size: 7.3pt;
-      font-weight: 700;
-      padding: 0.5mm 2.2mm;
-      border-radius: 99px;
-      white-space: nowrap;
-    }
-
-    .ask-text {
-      font-size: 7.45pt;
-      color: #F7EBDA;
-      white-space: nowrap;
-    }
-
-    .ask-lang {
-      font-size: 7.4pt;
-      color: #F0CA7B;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    /* Layer 3 Edge AI Dark Cards */
-    .gateway-strip {
-      background: rgba(255, 255, 255, 0.08);
-      border: 0.3mm solid rgba(214, 165, 74, 0.45);
-      border-radius: 1.8mm;
-      padding: 1.9mm 3.2mm;
-      margin-bottom: 2.8mm;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 7.9pt;
-    }
-
-    .gw-title {
-      font-weight: 700;
-      color: #F6D28B;
-    }
-
-    .gw-detail {
-      color: #D7E0F0;
-      font-size: 7.6pt;
-    }
-
-    .ai-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 0.3mm solid rgba(255, 255, 255, 0.16);
-      border-radius: 2mm;
-      padding: 2.5mm 2.8mm;
-    }
-
-    .ai-role {
-      font-size: 7.2pt;
-      font-weight: 700;
-      color: #F1C978;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.8mm;
-    }
-
-    .ai-model {
-      font-size: 8.6pt;
-      font-weight: 700;
-      color: #FFFFFF;
-      margin-bottom: 1.1mm;
-    }
-
-    .ai-desc {
-      font-size: 7.5pt;
-      line-height: 1.44;
-      color: #CAD5E8;
-    }
-
-    /* Layer 4 Cards */
-    .l4 .card {
-      background: #F9FAFC;
-      border-color: rgba(27, 66, 116, 0.22);
-    }
-
-    /* ================= VERTICAL FLOW CONNECTORS ================= */
-    .connector {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2.6mm;
-      height: 6.4mm;
-    }
-
-    .conn-pill {
-      background: #EFE7D8;
-      border: 0.25mm solid rgba(140, 109, 63, 0.35);
-      color: #5C4932;
-      font-size: 7.2pt;
-      font-weight: 600;
-      padding: 0.45mm 2.8mm;
-      border-radius: 99px;
-      letter-spacing: 0.03em;
-    }
-
-    /* ================= FOOTER ================= */
-    .footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 2.4mm;
-      border-top: 0.3mm solid rgba(145, 125, 102, 0.35);
-      font-size: 7.2pt;
-      color: #6E6055;
-    }
-
-    .footer-badges {
-      display: flex;
-      gap: 2mm;
-    }
-
-    .f-badge {
-      background: #EFE9DD;
-      color: #4A3D34;
-      padding: 0.4mm 2mm;
-      border-radius: 1mm;
-      font-weight: 600;
+    .doc-meta {
+      font-size: 9px;
+      fill: #666666;
     }
   </style>
 </head>
 <body>
-  <div class="page">
+  <svg viewBox="0 0 794 1123" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+        <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#262626" />
+      </marker>
+      <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#5A7D4A" />
+      </marker>
+    </defs>
 
-    <!-- HEADER -->
-    <header class="header">
-      <div class="header-left">
-        <div class="kicker">全臺首學・臺南孔廟｜財團法人臺南市孔廟文化基金會</div>
-        <h1 class="title">看見古禮的透明視界 — 多模態智慧導覽系統架構圖</h1>
-        <div class="subtitle">55 吋直立透明 OLED 智慧屏・離線邊緣 AI 四語語音導覽與 Zero-Storage 隱私架構</div>
-      </div>
-      <div class="header-right">
-        <div class="ver-stack">
-          <div><span class="ver-pill">v9.7 現行系統版</span></div>
-          <div class="ver-meta">單頁直式系統總覽</div>
-        </div>
-        <div class="liho-badge">
-          <img src="../assets/liho/welcome-arms.png" alt="禮虎 Li-Ho" />
-        </div>
-      </div>
-    </header>
+    <!-- Pure White Page Background -->
+    <rect x="0" y="0" width="794" height="1123" fill="#FFFFFF" />
 
-    <!-- LAYER 1: HARDWARE & SENSING -->
-    <section class="layer l1">
-      <div class="layer-head">
-        <div class="layer-title-group">
-          <span class="layer-num">LAYER 01</span>
-          <h2 class="layer-name">現場硬體與多模態感測層</h2>
-        </div>
-        <span class="layer-tag">Hardware &amp; Physical Sensing</span>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-head">
-            <span class="icon-dot" style="background:#F4E9D6;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8C6422" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
-            </span>
-            <span class="card-title">55" 直立透明 OLED 螢幕</span>
-          </div>
-          <p class="card-desc">9:16 直式顯示；純黑 <strong>#000000</strong> 像素不發光，直接穿透玻璃看見現場實體古蹟與石碑，觸控區符合人因高度。</p>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <span class="icon-dot" style="background:#F8E3E5;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#A81C2C" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0"/><path d="M2 12a10 10 0 0 1 20 0"/></svg>
-            </span>
-            <span class="card-title">空間感測與視覺鏡頭</span>
-          </div>
-          <p class="card-desc">1.5 公尺走近自動喚醒迎賓；體感偵測「古禮天揖」作揖姿勢；訪客離席 45 秒自動回純黑待機並清除暫存。</p>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <span class="icon-dot" style="background:#E3ECF8;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1B4274" stroke-width="2.2"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/></svg>
-            </span>
-            <span class="card-title">四語收音與定向音響</span>
-          </div>
-          <p class="card-desc">15 秒耐心收音陣列支援繁中／英／日／韓口語提問；播報 1:1 禮虎原音與雅樂十三音，具旁白避讓靜音機制。</p>
-        </div>
-      </div>
-    </section>
+    <!-- Compact Top Title Strip -->
+    <text x="16" y="25" class="doc-title">全臺首學・臺南孔廟 55 吋透明 OLED 多模態智慧導覽系統架構流程圖</text>
+    <text x="778" y="25" class="doc-meta" text-anchor="end">v9.7 現行版｜純黑 #000000 透明顯示・離線邊緣 AI・Zero-Storage 零儲存</text>
 
-    <!-- CONNECTOR 1 -> 2 -->
-    <div class="connector">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C6D3F" stroke-width="2.4"><path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>
-      <span class="conn-pill">觸控操作・1.5m 接近喚醒・即時語音收音 ⇄ 透明 OLED 畫面與原音回饋</span>
-    </div>
+    <!-- ================= 3 SWIMLANE COLUMNS ================= -->
+    <!-- Outer frame: x=14..780 (w=766), y=34..1106 (h=1072) -->
+    <!-- Lane 1: User (x=14..194, w=180, cx=104) -->
+    <rect x="14" y="34" width="180" height="40" fill="#EAEAEA" stroke="#7A7A7A" stroke-width="1" />
+    <rect x="14" y="74" width="180" height="1032" fill="#FFFFFF" stroke="#8C8C8C" stroke-width="1" />
+    <text x="104" y="52" class="lane-title">訪客 / 使用者 (User)</text>
+    <text x="104" y="66" class="lane-sub">感測喚醒・語音與體感互動</text>
 
-    <!-- LAYER 2: INTERACTIVE EXPERIENCE & DUAL TRACKS -->
-    <section class="layer l2">
-      <div class="layer-head">
-        <div class="layer-title-group">
-          <span class="layer-num">LAYER 02</span>
-          <h2 class="layer-name">互動體驗與雙軌應用層（Web Kiosk App）</h2>
-        </div>
-        <span class="layer-tag">四語動態切換：繁體中文 / EN / 日本語 / 한국어</span>
-      </div>
+    <!-- Lane 2: Local Kiosk Host (x=194..574, w=380, cx=384) -->
+    <rect x="194" y="34" width="380" height="40" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1" />
+    <rect x="194" y="74" width="380" height="1032" fill="#FFFFFF" stroke="#6C8EBF" stroke-width="1" />
+    <text x="384" y="52" class="lane-title">孔廟導覽主機 (Local Kiosk・55" 透明 OLED)</text>
+    <text x="384" y="66" class="lane-sub">單一埠閘道 (:8766)・四語 UI・雙軌互動與 Zero-Storage</text>
 
-      <!-- Onboarding Strip -->
-      <div class="onboarding-bar">
-        <span class="ob-label">迎賓入口</span>
-        <div class="ob-steps">
-          <span class="ob-step">S0 純黑待機</span>
-          <span class="ob-arrow">→</span>
-          <span class="ob-step">S1 書法手寫喚醒</span>
-          <span class="ob-arrow">→</span>
-          <span class="ob-step">S2 8秒純黑禮虎迎賓</span>
-          <span class="ob-arrow">→</span>
-          <span class="ob-step">S3 四語選擇</span>
-          <span class="ob-arrow">→</span>
-          <span class="ob-step">S4 雙軌主大廳</span>
-        </div>
-      </div>
+    <!-- Lane 3: Edge AI Engine (x=574..780, w=206, cx=677) -->
+    <rect x="574" y="34" width="206" height="40" fill="#D5E8D4" stroke="#82B366" stroke-width="1" />
+    <rect x="574" y="74" width="206" height="1032" fill="#FFFFFF" stroke="#82B366" stroke-width="1" />
+    <text x="677" y="52" class="lane-title">邊緣 AI 引擎 (Edge AI)</text>
+    <text x="677" y="66" class="lane-sub">M4 Pro / Jetson 離線模型 (:8767)</text>
 
-      <!-- Dual Tracks -->
-      <div class="grid-2">
-        <div class="track-card track-red">
-          <span class="track-badge">軌道一｜深度文化探索</span>
-          <h3 class="track-title">多模態智慧導覽</h3>
-          <ul class="flow-list">
-            <li><strong>20 景手繪 3D 鳥瞰圖</strong>：9 大可點擊古蹟熱點與動態禮虎導覽。</li>
-            <li><strong>大成殿／明倫堂雙態特色頁</strong>：點選 5 大建築光點展開高清實景特寫，3D 建築縮為左下角定位小窗，右側 12 篇禮虎統一等高解說。</li>
-            <li><strong>御匾虛擬巡禮</strong>：康熙「萬世師表」、雍正「生民未有」、乾隆「與天地參」等歷代御匾賞析。</li>
-            <li><strong>六佾舞影音＆雅樂十三音</strong>：36 位佾生籥翟解構、三獻禮與古樂聲波播放。</li>
-          </ul>
-        </div>
-        <div class="track-card track-blue">
-          <span class="track-badge">軌道二｜互動闖關集章</span>
-          <h3 class="track-title">君子養成記（三印闖關）</h3>
-          <ul class="flow-list">
-            <li><strong>關卡 1・古禮天揖（知禮印）</strong>：鏡頭對準禮虎作揖剪影完成行禮，頒發動態儒學藍印章。</li>
-            <li><strong>關卡 2・青銅編鐘（識樂印）</strong>：實景還原 16 枚（十二律＋四清聲）青銅編鐘，敲奏古調過關。</li>
-            <li><strong>關卡 3・論語接龍（明思印）</strong>：互動文意配對與禮虎即時舉圈／舉叉回饋。</li>
-            <li><strong>關卡 4・數位君子御守</strong>：集滿三印合成專屬紀念御守，掃描 QR Code 立即帶走。</li>
-          </ul>
-        </div>
-      </div>
+    <!-- ================= RIGHT LANE: SYSTEM INFO & OFFICIAL FACTS ================= -->
+    <!-- Subtle Edge Deployment Spec Box (Top of Lane 3) -->
+    <rect x="592" y="92" width="170" height="72" rx="6" fill="#F6FAF4" stroke="#82B366" stroke-width="1" stroke-dasharray="4 3" />
+    <text x="677" y="111" class="node-bold" fill="#2E5623">地端離線架構摘要</text>
+    <text x="677" y="127" class="node-sub">反向代理：serve.rb (:8766)</text>
+    <text x="677" y="141" class="node-sub">AI 服務：liho_ai_server (:8767)</text>
+    <text x="677" y="155" class="node-sub">可選備援：GitHub Pages / Gemini</text>
 
-      <!-- Ask Li-Ho Cross-Screen Bar -->
-      <div class="ask-liho-bar">
-        <div class="ask-left">
-          <span class="ask-pill">跨頁常駐浮層</span>
-          <span class="ask-text"><strong>「問問禮虎」AI 智慧導覽</strong> — 15 秒耐心收音列＋自由提問＋1:1 禮虎即時原音朗讀＋古蹟分頁一鍵直達</span>
-        </div>
-        <span class="ask-lang">中 / EN / 日 / 韓</span>
-      </div>
-    </section>
+    <!-- Official Facts Hot-Reload Box (Feeds into LLM) -->
+    <rect x="592" y="538" width="170" height="72" rx="8" fill="#FFF8E1" stroke="#D6B656" stroke-width="1.2" />
+    <text x="677" y="558" class="node-bold">官方權威事實庫（熱載入）</text>
+    <text x="677" y="574" class="node-sub">temple-official-facts.json</text>
+    <text x="677" y="588" class="node-sub">現任執行長葉重利・2026 票價</text>
+    <text x="677" y="602" class="node-sub">週五六夜間開放至 21:00</text>
 
-    <!-- CONNECTOR 2 -> 3 -->
-    <div class="connector">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A81C2C" stroke-width="2.4"><path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>
-      <span class="conn-pill">單一埠同源通訊（http://主機:8766）：POST /api/stt・/api/chat・/api/tts・HTTP 206 串流</span>
-    </div>
+    <!-- ================= MIDDLE LANE: TOP ONBOARDING SPINE ================= -->
+    <!-- 1. System Start (Green Oval) -->
+    <ellipse cx="384" cy="108" rx="54" ry="22" fill="#D5E8D4" stroke="#82B366" stroke-width="1.3" />
+    <text x="384" y="112" class="node-bold">系統啟動</text>
 
-    <!-- LAYER 3: EDGE AI ENGINE -->
-    <section class="layer l3">
-      <div class="layer-head">
-        <div class="layer-title-group">
-          <span class="layer-num">LAYER 03</span>
-          <h2 class="layer-name">邊緣端 AI 大腦與單埠閘道層</h2>
-        </div>
-        <span class="layer-tag">離線地端運算：Apple M4 Pro 驗證主機 ⇄ 現場 NVIDIA Jetson Orin</span>
-      </div>
+    <!-- Arrow Start -> Standby -->
+    <line x1="384" y1="130" x2="384" y2="152" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
 
-      <div class="gateway-strip">
-        <span class="gw-title">單一入口反向代理閘道（serve.rb :8766）</span>
-        <span class="gw-detail">同時提供靜態頁面、影片／音訊 206 分片串流，並將所有 /api/* 轉送至本機 AI 核心（:8767）</span>
-      </div>
+    <!-- 2. Standby Box (Yellow Rounded Rect) -->
+    <rect x="280" y="154" width="208" height="50" rx="8" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.3" />
+    <text x="384" y="175" class="node-bold">待機狀態 (State 0)</text>
+    <text x="384" y="192" class="node-sub">純黑 #000000 透明顯示實體古蹟石碑</text>
 
-      <div class="grid-3">
-        <div class="ai-card">
-          <div class="ai-role">① 四語離線語音辨識（STT）</div>
-          <div class="ai-model">Whisper Large v3 Turbo</div>
-          <p class="ai-desc">接收 16kHz WAV 音訊，內建臺南孔廟專屬詞庫（六佾舞、葉重利、鴟鴞等），四語約 0.5 秒精準轉字。</p>
-        </div>
-        <div class="ai-card">
-          <div class="ai-role">② 文化智慧對話大腦（LLM）</div>
-          <div class="ai-model">Qwen2.5-7B-Instruct</div>
-          <p class="ai-desc">多輪自然對談＋防幻覺鐵則；即時熱載入最新官方事實，嚴守「六佾舞」等正確史實與 2026 館務資訊。</p>
-        </div>
-        <div class="ai-card">
-          <div class="ai-role">③ 1:1 禮虎原音合成（TTS）</div>
-          <div class="ai-model">Qwen3-TTS 1.7B Base</div>
-          <p class="ai-desc">以原廠「Neo_子墨_穩健」聲紋即時復刻四語回覆，搭配 168 支四語離線預錄原音達到零延遲播報。</p>
-        </div>
-      </div>
-    </section>
+    <!-- Left Lane: Proximity Sensor Diamond -->
+    <polygon points="104,148 172,179 104,210 36,179" fill="#F2F2F2" stroke="#666666" stroke-width="1.2" />
+    <text x="104" y="176" class="node-text">距離感測觸發</text>
+    <text x="104" y="190" class="node-sub">（訪客走近 1.5m）</text>
+    <!-- Arrow: Proximity -> Standby -->
+    <line x1="172" y1="179" x2="278" y2="179" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
 
-    <!-- CONNECTOR 3 -> 4 -->
-    <div class="connector">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B4274" stroke-width="2.4"><path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>
-      <span class="conn-pill">檔案變更自動熱重載（免重開伺服器）・影音素材快取・記憶體定時清零</span>
-    </div>
+    <!-- Arrow Standby -> Welcome & Lang -->
+    <line x1="384" y1="204" x2="384" y2="230" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
 
-    <!-- LAYER 4: DATA, ASSETS & PRIVACY -->
-    <section class="layer l4">
-      <div class="layer-head">
-        <div class="layer-title-group">
-          <span class="layer-num">LAYER 04</span>
-          <h2 class="layer-name">權威資料、素材與 Zero-Storage 隱私層</h2>
-        </div>
-        <span class="layer-tag">Single Source of Truth &amp; Privacy-by-Design</span>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-head">
-            <span class="icon-dot" style="background:#E3ECF8;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1B4274" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            </span>
-            <span class="card-title">官方權威事實庫（熱載入）</span>
-          </div>
-          <p class="card-desc"><code>temple-official-facts.json</code> 統一管理基金會現任領導（葉重利執行長）、2026 票價與夜間開放，修改即刻生效。</p>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <span class="icon-dot" style="background:#F4E9D6;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8C6422" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </span>
-            <span class="card-title">透明 OLED 高清素材庫</span>
-          </div>
-          <p class="card-desc">11 支原生純黑 1080×1080 禮虎精華動畫、大成殿／明倫堂實景特寫照、20 景 3D 地圖與 168 支四語原音檔。</p>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <span class="icon-dot" style="background:#E4F3EA;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1C6B42" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </span>
-            <span class="card-title">Zero-Storage 與雲端備援</span>
-          </div>
-          <p class="card-desc">訪客照片僅暫存本機 RAM ≤ 5 分鐘絕不寫入硬碟；另支援 GitHub Pages 靜態展示與可選 Gemini API 連線。</p>
-        </div>
-      </div>
-    </section>
+    <!-- 3. Welcome & Language Select (Soft Blue Rounded Rect) -->
+    <rect x="266" y="232" width="236" height="54" rx="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.3" />
+    <text x="384" y="253" class="node-bold">迎賓動畫與四語選擇 (S1～S3)</text>
+    <text x="384" y="270" class="node-sub">書法手寫 → 8秒純黑禮虎迎賓 → 選擇語系</text>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-      <div>全臺首學・臺南孔廟 55 吋透明 OLED 多模態智慧導覽系統架構圖（2026）</div>
-      <div class="footer-badges">
-        <span class="f-badge">純黑 #000000 透明顯示</span>
-        <span class="f-badge">100% 離線邊緣 AI</span>
-        <span class="f-badge">Zero-Storage 隱私</span>
-      </div>
-    </footer>
+    <!-- Left Lane: User Language Selection -->
+    <rect x="36" y="239" width="136" height="40" fill="#FFFFFF" stroke="#333333" stroke-width="1.2" />
+    <text x="104" y="256" class="node-text">使用者點選語系</text>
+    <text x="104" y="270" class="node-sub">（繁中 / EN / 日 / 韓）</text>
+    <!-- Arrow: User Lang -> Blue Box -->
+    <line x1="172" y1="259" x2="264" y2="259" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
 
-  </div>
+    <!-- Arrow Welcome -> Track Decision -->
+    <line x1="384" y1="286" x2="384" y2="310" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- 4. Dual Track Decision Diamond (Orange-Yellow) -->
+    <polygon points="384,312 468,350 384,388 300,350" fill="#FFE6CC" stroke="#D79B00" stroke-width="1.3" />
+    <text x="384" y="346" class="node-bold">雙軌主大廳 (S4)</text>
+    <text x="384" y="361" class="node-sub">使用者點選哪一條軌道？</text>
+
+    <!-- Branch Left: Track 1 (cx=294) -->
+    <polyline points="300,350 294,350 294,412" fill="none" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+    <rect x="220" y="366" width="66" height="16" fill="#FFFFFF" />
+    <text x="253" y="378" class="edge-label" text-anchor="middle">軌道一</text>
+
+    <!-- Branch Right: Track 2 (cx=482) -->
+    <polyline points="468,350 482,350 482,412" fill="none" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+    <rect x="492" y="366" width="66" height="16" fill="#FFFFFF" />
+    <text x="525" y="378" class="edge-label" text-anchor="middle">軌道二</text>
+
+    <!-- ================= TRACK 1 (LEFT BRANCH, cx=294) ================= -->
+    <!-- Bold Entry: Track 1 -->
+    <rect x="222" y="414" width="144" height="36" rx="5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+    <text x="294" y="436" class="node-bold">進入：多模態智慧導覽</text>
+    <line x1="294" y1="450" x2="294" y2="470" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- Track 1 Content Box (Yellow) -->
+    <rect x="222" y="472" width="144" height="54" rx="8" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.3" />
+    <text x="294" y="490" class="node-bold">3D 鳥瞰圖（20景）</text>
+    <text x="294" y="504" class="node-sub">大成殿／明倫堂實景特寫</text>
+    <text x="294" y="517" class="node-sub">御匾巡禮・六佾舞・雅樂</text>
+    <line x1="294" y1="526" x2="294" y2="546" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- Track 1 Speech Callout: Ask Li-Ho -->
+    <path d="M 222,548 H 366 V 592 H 302 L 290,606 L 290,592 H 222 Z" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.3" />
+    <text x="294" y="567" class="node-bold">開啟「問問禮虎」</text>
+    <text x="294" y="582" class="node-sub">「請問想了解孔廟什麼？」</text>
+
+    <!-- Arrow: Callout Left -> User Voice Input -->
+    <polyline points="222,570 104,570 104,606" fill="none" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- Left Lane: User Voice Question -->
+    <rect x="34" y="608" width="140" height="44" fill="#FFFFFF" stroke="#333333" stroke-width="1.2" />
+    <text x="104" y="627" class="node-text">使用者四語口述提問</text>
+    <text x="104" y="642" class="node-sub">（15 秒耐心收音列）</text>
+
+    <!-- Arrow: User Voice Input -> Silence/Send Diamond -->
+    <polyline points="104,652 104,692 220,692" fill="none" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- Track 1 Decision Diamond: Voice Pause / Manual Send -->
+    <polygon points="294,656 366,692 294,728 222,692" fill="#FFE6CC" stroke="#D79B00" stroke-width="1.3" />
+    <text x="294" y="689" class="node-text">停頓 &gt; 2.2 秒</text>
+    <text x="294" y="703" class="node-sub">或點「完成送出」？</text>
+
+    <!-- No Loop (Continue Listening) -->
+    <polyline points="294,728 294,748 342,748 342,707" fill="none" stroke="#262626" stroke-width="1.2" marker-end="url(#arrow)" />
+    <rect x="298" y="740" width="40" height="13" fill="#FFFFFF" />
+    <text x="318" y="750" class="edge-label" text-anchor="middle" style="font-size:8.4px;">未滿繼續</text>
+
+    <!-- Track 1 Output Box (Purple): Play 1:1 Li-Ho Voice -->
+    <rect x="222" y="832" width="144" height="58" rx="8" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.3" />
+    <text x="294" y="852" class="node-bold">播放 1:1 禮虎原音</text>
+    <text x="294" y="867" class="node-sub">顯示回覆文字＆</text>
+    <text x="294" y="881" class="node-sub">古蹟分頁一鍵直達按鈕</text>
+
+    <!-- Arrow: Track 1 Output -> Return Standby Oval -->
+    <polyline points="294,890 294,974 384,974 384,998" fill="none" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- ================= TRACK 2 (RIGHT BRANCH, cx=482) ================= -->
+    <!-- Bold Entry: Track 2 -->
+    <rect x="410" y="414" width="144" height="36" rx="5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+    <text x="482" y="436" class="node-bold">進入：君子養成記</text>
+    <line x1="482" y1="450" x2="482" y2="470" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- Track 2 Stage 1-3 Overview (Yellow) -->
+    <rect x="410" y="472" width="144" height="54" rx="8" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.3" />
+    <text x="482" y="490" class="node-bold">三關修煉任務引導</text>
+    <text x="482" y="504" class="node-sub">1. 古禮天揖（知禮印）</text>
+    <text x="482" y="517" class="node-sub">2. 青銅編鐘・3. 論語接龍</text>
+    <line x1="482" y1="526" x2="482" y2="546" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- Track 2 Interactive Stage Media (Purple) -->
+    <rect x="410" y="548" width="144" height="52" rx="8" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.3" />
+    <text x="482" y="566" class="node-bold">顯示互動畫面＆音效</text>
+    <text x="482" y="580" class="node-sub">禮虎作揖剪影／16 枚編鐘</text>
+    <text x="482" y="593" class="node-sub">禮虎舉圈・舉叉動畫回饋</text>
+    <line x1="482" y1="600" x2="482" y2="620" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- Track 2 Prompt (Purple) -->
+    <rect x="410" y="622" width="144" height="40" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.3" />
+    <text x="482" y="639" class="node-text">提示：「對準作揖／</text>
+    <text x="482" y="653" class="node-text">敲奏編鐘／完成答題」</text>
+
+    <!-- Vertical Line down through y=692 corridor to Track 2 Decision Diamond -->
+    <line x1="482" y1="662" x2="482" y2="730" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- Track 2 Decision Diamond: Camera & Touch Pass Check -->
+    <polygon points="482,732 554,772 482,812 410,772" fill="#FFE6CC" stroke="#D79B00" stroke-width="1.3" />
+    <text x="482" y="768" class="node-text">鏡頭偵測作揖＆</text>
+    <text x="482" y="782" class="node-sub">三關挑戰是否過關？</text>
+
+    <!-- Track 2 Retry Loop (No -> Back to Prompt) -->
+    <polyline points="554,772 565,772 565,642 556,642" fill="none" stroke="#262626" stroke-width="1.2" marker-end="url(#arrow)" />
+    <text x="562" y="720" class="edge-label" text-anchor="end" style="font-size:8.4px;">未完成重試</text>
+
+    <!-- Left Lane: User Gesture / Touch Trigger -> Track 2 Diamond (clean corridor y=772!) -->
+    <polygon points="104,740 174,772 104,804 34,772" fill="#F2F2F2" stroke="#666666" stroke-width="1.2" />
+    <text x="104" y="769" class="node-text">使用者體感互動</text>
+    <text x="104" y="783" class="node-sub">（作揖／敲鐘／答題）</text>
+    <line x1="174" y1="772" x2="408" y2="772" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- Vertical Line from Track 2 Diamond -> Award Box (passes cleanly through y=861 corridor) -->
+    <line x1="482" y1="812" x2="482" y2="900" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+    <rect x="486" y="818" width="58" height="14" fill="#FFFFFF" />
+    <text x="515" y="829" class="edge-label" text-anchor="middle" style="font-size:8.6px;">過關 (Yes)</text>
+
+    <!-- Track 2 Completion Box (Green): 3 Seals + Digital Omamori -->
+    <rect x="410" y="902" width="144" height="54" rx="8" fill="#D5E8D4" stroke="#82B366" stroke-width="1.3" />
+    <text x="482" y="920" class="node-bold">頒發三枚儒學藍印章</text>
+    <text x="482" y="934" class="node-sub">合成「數位君子御守」</text>
+    <text x="482" y="947" class="node-sub">掃描 QR Code 立即下載</text>
+
+    <!-- Arrow: Track 2 Completion -> Return Standby Oval -->
+    <polyline points="482,956 482,974 384,974 384,998" fill="none" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- ================= RIGHT LANE: 3-STAGE EDGE AI PIPELINE ================= -->
+    <!-- Corridor 1 (y=692): Track 1 Silence Diamond -> Col 3 Whisper STT -->
+    <line x1="366" y1="692" x2="590" y2="692" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+    <rect x="380" y="681" width="84" height="14" fill="#FFFFFF" />
+    <text x="422" y="691" class="edge-label" text-anchor="middle" style="font-size:8.6px;">達標 / 手動送出</text>
+
+    <!-- AI Step 1: Whisper STT -->
+    <rect x="592" y="666" width="170" height="52" rx="8" fill="#D5E8D4" stroke="#82B366" stroke-width="1.3" />
+    <text x="677" y="685" class="node-bold">Whisper Large v3 Turbo</text>
+    <text x="677" y="700" class="node-sub">四語離線語音轉文字 (STT)</text>
+    <text x="677" y="712" class="node-sub">繁中 / EN / 日 / 韓 ~0.5s</text>
+    <line x1="677" y1="718" x2="677" y2="740" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- AI Step 2: Qwen2.5 LLM -->
+    <rect x="592" y="742" width="170" height="56" rx="8" fill="#D5E8D4" stroke="#82B366" stroke-width="1.3" />
+    <text x="677" y="761" class="node-bold">Qwen2.5-7B-Instruct</text>
+    <text x="677" y="776" class="node-sub">文化智慧對話 (LLM＋防幻覺)</text>
+    <text x="677" y="790" class="node-sub">嚴守六佾舞與最新館務事實</text>
+
+    <!-- Arrow: Official Facts Box -> Qwen2.5 LLM (along clean right rail x=771) -->
+    <polyline points="762,574 772,574 772,770 764,770" fill="none" stroke="#5A7D4A" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arrow-muted)" />
+
+    <!-- Arrow: LLM -> TTS -->
+    <line x1="677" y1="798" x2="677" y2="830" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+
+    <!-- AI Step 3: Qwen3-TTS -->
+    <rect x="592" y="832" width="170" height="58" rx="8" fill="#D5E8D4" stroke="#82B366" stroke-width="1.3" />
+    <text x="677" y="852" class="node-bold">Qwen3-TTS 1.7B Base</text>
+    <text x="677" y="867" class="node-sub">1:1 禮虎原廠聲紋即時合成</text>
+    <text x="677" y="881" class="node-sub">＋168 支四語離線原音庫</text>
+
+    <!-- Corridor 2 (y=861): Col 3 TTS -> Track 1 Purple Output Box -->
+    <line x1="592" y1="861" x2="368" y2="861" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+    <rect x="502" y="849" width="66" height="14" fill="#FFFFFF" />
+    <text x="535" y="859" class="edge-label" text-anchor="middle" style="font-size:8.4px;">回傳原音與回覆</text>
+
+    <!-- ================= BOTTOM RETURN TO STANDBY & ZERO-STORAGE LOOP ================= -->
+    <ellipse cx="384" cy="1032" rx="108" ry="32" fill="#EFEFEF" stroke="#666666" stroke-width="1.3" />
+    <text x="384" y="1028" class="node-bold">閒置 45 秒 / 互動結束</text>
+    <text x="384" y="1044" class="node-sub">清除 RAM 影像 (Zero-Storage) 返回待機</text>
+
+    <!-- Classic Left-Gutter Return Loop straight back up to Standby (x=206) -->
+    <polyline points="384,1064 384,1090 206,1090 206,179 278,179" fill="none" stroke="#262626" stroke-width="1.3" marker-end="url(#arrow)" />
+  </svg>
 </body>
 </html>
