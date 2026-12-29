@@ -54,7 +54,7 @@ const BRIEFING_UI = {
 const STAGE_SPECS = {
   s1: {
     voiceId: 't2_s1_brief',
-    clip: 'greet',
+    clip: 'bow_loop',
     kicker: {
       'zh-TW': 'STAGE 01 / 04 · 知禮印任務',
       en: 'STAGE 01 / 04 · ETIQUETTE SEAL',
@@ -76,7 +76,7 @@ const STAGE_SPECS = {
   },
   s2: {
     voiceId: 't2_s2_brief',
-    clip: 'eureka',
+    clip: 'bell_strike_loop',
     kicker: {
       'zh-TW': 'STAGE 02 / 04 · 識樂印任務',
       en: 'STAGE 02 / 04 · MUSIC SEAL',

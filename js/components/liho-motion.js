@@ -18,9 +18,11 @@ export const LIHO_CLIPS = {
   read_analects: { src: './assets/liho/motion/read_analects.mp4?v=95', poster: './assets/liho/motion/read_analects.png?v=95', alt: '禮虎研讀論語動態' },
   correct:       { src: './assets/liho/motion/correct.mp4?v=95',       poster: './assets/liho/motion/correct.png?v=95',       alt: '禮虎舉圈答對動態' },
   wrong:         { src: './assets/liho/motion/wrong.mp4?v=95',         poster: './assets/liho/motion/wrong.png?v=95',         alt: '禮虎舉叉鼓勵動態' },
-  seal_zhili:    { src: './assets/liho/motion/seal_zhili.mp4?v=95',    poster: './assets/liho/motion/seal_zhili.png?v=95',    alt: '禮虎頒發知禮印章動態' },
-  seal_shiyue:   { src: './assets/liho/motion/seal_shiyue.mp4?v=95',   poster: './assets/liho/motion/seal_shiyue.png?v=95',   alt: '禮虎頒發識樂印章動態' },
-  seal_mingsi:   { src: './assets/liho/motion/seal_mingsi.mp4?v=95',   poster: './assets/liho/motion/seal_mingsi.png?v=95',   alt: '禮虎頒發明思印章動態' },
+  seal_zhili:       { src: './assets/liho/motion/seal_zhili.mp4?v=95',        poster: './assets/liho/motion/seal_zhili.png?v=95',        alt: '禮虎頒發知禮印章動態' },
+  seal_shiyue:      { src: './assets/liho/motion/seal_shiyue.mp4?v=95',       poster: './assets/liho/motion/seal_shiyue.png?v=95',       alt: '禮虎頒發識樂印章動態' },
+  seal_mingsi:      { src: './assets/liho/motion/seal_mingsi.mp4?v=95',       poster: './assets/liho/motion/seal_mingsi.png?v=95',       alt: '禮虎頒發明思印章動態' },
+  bow_loop:         { src: './assets/liho/motion/bow_loop.mp4?v=101',         poster: './assets/liho/motion/bow_loop.png?v=101',         alt: '禮虎雙手作揖上下擺動動態' },
+  bell_strike_loop: { src: './assets/liho/motion/bell_strike_loop.mp4?v=101', poster: './assets/liho/motion/bell_strike_loop.png?v=101', alt: '禮虎敲打青銅編鐘動態' },
 };
 
 let duckingWired = false;

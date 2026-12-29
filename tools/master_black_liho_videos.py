@@ -24,19 +24,22 @@ VIDEO_SRC_DIR = os.path.join(BASE_SRC, "禮虎動畫黑底1080x1080_4秒精華�
 PROJ_DIR = os.path.join(BASE_SRC, "tainan-confucius-kiosk")
 MOTION_OUT_DIR = os.path.join(PROJ_DIR, "assets", "liho", "motion")
 
-# (source_filename, slug, poster_ratio, x_shift_px)
+# (source_filename, slug, poster_ratio, x_shift_px, max_frames, keep_audio)
 VIDEO_SPECS = [
-    ("禮虎歡迎參觀-黑.mp4", "welcome",       0.82,  0),
-    ("禮虎揮揮手-黑.mp4",   "wave",          0.45, 22),
-    ("禮虎握手-黑.mp4",     "greet",         0.50,  0),
-    ("禮虎抱抱-黑.mp4",     "hug",           0.55,  0),
-    ("禮虎靈感來了-黑.mp4", "eureka",        0.65,  0),
-    ("禮虎閱讀論語-黑.mp4", "read_analects", 0.50,  0),
-    ("禮虎手舉圈圈-黑.mp4", "correct",       0.60,  0),
-    ("禮虎手舉叉叉-黑.mp4", "wrong",         0.60,  0),
-    ("禮虎知禮印章-黑.mp4", "seal_zhili",    0.88,  0),
-    ("禮虎識樂印章-黑.mp4", "seal_shiyue",   0.88,  0),
-    ("禮虎明思印章-黑.mp4", "seal_mingsi",   0.96,  0),
+    ("禮虎歡迎參觀-黑.mp4", "welcome",          0.82,    0, None, True),
+    ("禮虎揮揮手-黑.mp4",   "wave",             0.45,   22, None, True),
+    ("禮虎握手-黑.mp4",     "greet",            0.50,    0, None, True),
+    ("禮虎抱抱-黑.mp4",     "hug",              0.55,    0, None, True),
+    ("禮虎靈感來了-黑.mp4", "eureka",           0.65,    0, None, True),
+    ("禮虎閱讀論語-黑.mp4", "read_analects",    0.50,    0, None, True),
+    ("禮虎手舉圈圈-黑.mp4", "correct",          0.60,    0, None, True),
+    ("禮虎手舉叉叉-黑.mp4", "wrong",            0.60,    0, None, True),
+    ("禮虎知禮印章-黑.mp4", "seal_zhili",       0.88,    0, None, True),
+    ("禮虎識樂印章-黑.mp4", "seal_shiyue",      0.88,    0, None, True),
+    ("禮虎明思印章-黑.mp4", "seal_mingsi",      0.96,    0, None, True),
+    # v10.1 Pre-stamp centered pure-action loops for Track 2 Stage 1 & Stage 2 briefings
+    ("禮虎知禮印章-黑.mp4", "bow_loop",         0.48, -158,   52, False),
+    ("禮虎識樂印章-黑.mp4", "bell_strike_loop", 0.35, -118,   52, False),
 ]
 
 BLACK_FLOOR = 6  # Clamp near-black codec noise (0..6) to exact #000000
@@ -63,7 +66,15 @@ def clean_black_frame(bgr: np.ndarray, x_shift: int = 0) -> np.ndarray:
     return out
 
 
-def master_clip(src_name: str, slug: str, poster_ratio: float, x_shift: int, ffmpeg_bin: str) -> None:
+def master_clip(
+    src_name: str,
+    slug: str,
+    poster_ratio: float,
+    x_shift: int,
+    max_frames: int | None,
+    keep_audio: bool,
+    ffmpeg_bin: str,
+) -> None:
     src_path = os.path.join(VIDEO_SRC_DIR, src_name)
     out_mp4 = os.path.join(MOTION_OUT_DIR, f"{slug}.mp4")
     out_png = os.path.join(MOTION_OUT_DIR, f"{slug}.png")
@@ -78,7 +89,8 @@ def master_clip(src_name: str, slug: str, poster_ratio: float, x_shift: int, ffm
     w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
-    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    raw_total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    total = min(raw_total, max_frames) if max_frames else raw_total
     poster_idx = min(max(0, total - 1), int(round(total * poster_ratio)))
 
     cmd = [
@@ -89,9 +101,12 @@ def master_clip(src_name: str, slug: str, poster_ratio: float, x_shift: int, ffm
         "-s", f"{w}x{h}",
         "-r", f"{fps:.3f}",
         "-i", "-",
-        "-i", src_path,
-        "-map", "0:v:0",
-        "-map", "1:a?",
+    ]
+    if keep_audio:
+        cmd += ["-i", src_path, "-map", "0:v:0", "-map", "1:a?"]
+    else:
+        cmd += ["-map", "0:v:0", "-an"]
+    cmd += [
         "-c:v", "libx264",
         "-profile:v", "high",
         "-pix_fmt", "yuv420p",
@@ -101,12 +116,10 @@ def master_clip(src_name: str, slug: str, poster_ratio: float, x_shift: int, ffm
         "-color_trc", "bt709",
         "-crf", "20",
         "-preset", "medium",
-        "-c:a", "aac",
-        "-b:a", "128k",
-        "-movflags", "+faststart",
-        "-shortest",
-        out_mp4,
     ]
+    if keep_audio:
+        cmd += ["-c:a", "aac", "-b:a", "128k", "-shortest"]
+    cmd += ["-movflags", "+faststart", out_mp4]
 
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     t0 = time.time()
@@ -114,6 +127,8 @@ def master_clip(src_name: str, slug: str, poster_ratio: float, x_shift: int, ffm
     saved_poster = False
 
     while True:
+        if max_frames is not None and idx >= max_frames:
+            break
         ok, frame = cap.read()
         if not ok:
             break
@@ -166,10 +181,10 @@ def main():
     print(f"Using bundled ffmpeg: {ffmpeg_bin}")
     print("=== v9.5 Native Black-Background 1080x1080 OLED Mastering ===")
     t_all = time.time()
-    for src_name, slug, poster_ratio, x_shift in VIDEO_SPECS:
+    for src_name, slug, poster_ratio, x_shift, max_frames, keep_audio in VIDEO_SPECS:
         if only and slug not in only:
             continue
-        master_clip(src_name, slug, poster_ratio, x_shift, ffmpeg_bin)
+        master_clip(src_name, slug, poster_ratio, x_shift, max_frames, keep_audio, ffmpeg_bin)
 
     total_mb = sum(
         os.path.getsize(os.path.join(MOTION_OUT_DIR, f))
