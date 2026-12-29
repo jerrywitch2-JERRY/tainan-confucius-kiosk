@@ -258,11 +258,11 @@ export function renderState2Welcome(container) {
       if (snap.speaking && !snap.paused && snap.lineId === 's2_intro') {
         const env = (lipData.envelopes && (lipData.envelopes[appState.lang] || lipData.envelopes['zh-TW'])) || [];
         if (env.length > 0) {
-          const audioEl = lihoVoice.activeAudio;
+          const audioEl = lihoVoice.currentAudio;
           const idx =
             audioEl && Number.isFinite(audioEl.currentTime)
               ? Math.floor(audioEl.currentTime * fps)
-              : Math.floor((snap.progress || 0) * Math.max(1, env.length - 1));
+              : Math.floor(((snap.progress || 0) / 100) * Math.max(1, env.length - 1));
           targetOpen = env[Math.min(env.length - 1, Math.max(0, idx))] || 0;
         }
       }
