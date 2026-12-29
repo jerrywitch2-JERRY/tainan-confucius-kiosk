@@ -13,78 +13,6 @@ import { lihoVoice } from '../core/liho-voice.js';
 import { renderLihoMotionHtml, activateLihoMotion } from '../components/liho-motion.js';
 
 let activeTimers = [];
-let s2LipSyncCache = null;
-
-async function loadS2LipSyncData() {
-  if (s2LipSyncCache) return s2LipSyncCache;
-  try {
-    const res = await fetch('./assets/liho/motion/welcome_lipsync.json?v=102');
-    if (res.ok) {
-      s2LipSyncCache = await res.json();
-    }
-  } catch {
-    // Graceful fallback: video plays normally without mouth overlay
-  }
-  return s2LipSyncCache;
-}
-
-function drawLihoMouth2D(ctx, frameTuple, openness) {
-  ctx.clearRect(0, 0, 1080, 1080);
-  if (!frameTuple || openness < 0.08) return;
-
-  const [cx, topY, spanW, _availH, modeInt] = frameTuple;
-  const isFront = modeInt === 1;
-  const mw = spanW * (isFront ? 0.72 : 0.68) * (0.8 + 0.22 * openness);
-  const maxOpen = isFront ? 24.5 : 22.0;
-  const mh = 6.5 + (maxOpen - 6.5) * Math.pow(openness, 0.95);
-  const y0 = topY - 1.0;
-  const x0 = cx - mw * 0.5;
-  const x1 = cx + mw * 0.5;
-  const y1 = y0 + mh;
-
-  ctx.save();
-  // D-shaped friendly smile cavity opening strictly BELOW all 3 white upper teeth (zero head distortion!)
-  ctx.beginPath();
-  ctx.moveTo(x0, y0);
-  ctx.quadraticCurveTo(cx, y0 - 2.6, x1, y0);
-  ctx.bezierCurveTo(x1, y0 + mh * 0.88, cx + mw * 0.28, y1, cx, y1);
-  ctx.bezierCurveTo(cx - mw * 0.28, y1, x0, y0 + mh * 0.88, x0, y0);
-  ctx.closePath();
-
-  ctx.fillStyle = 'rgba(138, 38, 42, 0.98)';
-  ctx.fill();
-
-  // Warm coral-pink tongue on open vowels, clipped cleanly inside the mouth cavity
-  if (openness > 0.4 && mh >= 13.5) {
-    ctx.save();
-    ctx.clip();
-    ctx.beginPath();
-    ctx.ellipse(cx, y1 - mh * 0.16, mw * 0.28, mh * 0.28, 0, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(228, 114, 108, 0.96)';
-    ctx.fill();
-    ctx.restore();
-  }
-
-  // Hand-drawn matching warm brown ink outline (#4E443B) along lower lip
-  ctx.beginPath();
-  ctx.moveTo(x1, y0);
-  ctx.bezierCurveTo(x1, y0 + mh * 0.88, cx + mw * 0.28, y1, cx, y1);
-  ctx.bezierCurveTo(cx - mw * 0.28, y1, x0, y0 + mh * 0.88, x0, y0);
-  ctx.strokeStyle = '#4E443B';
-  ctx.lineWidth = 4.6;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.stroke();
-
-  // Subtle upper lip shadow right beneath the 3 white teeth
-  ctx.beginPath();
-  ctx.moveTo(x0 + 2, y0);
-  ctx.quadraticCurveTo(cx, y0 - 2.2, x1 - 2, y0);
-  ctx.strokeStyle = 'rgba(78, 68, 59, 0.78)';
-  ctx.lineWidth = 2.2;
-  ctx.stroke();
-  ctx.restore();
-}
 
 function clearActTimers() {
   activeTimers.forEach(clearTimeout);
@@ -216,76 +144,23 @@ export function renderState2Welcome(container) {
     <div class="welcome-art-wrap" id="welcome-stage" role="button" tabindex="0" aria-label="禮虎自我介紹與歡迎參觀">
       <button type="button" class="skip-pill-btn" id="btn-s2-skip">略過 ⏭</button>
       <div class="s2-welcome-motion-stage">
-        <div class="s2-welcome-box">
-          ${renderLihoMotionHtml({
-            id: 's2-welcome-video',
-            clip: 'welcome',
-            loop: false,
-            sfx: true,
-            sfxVol: 0.36,
-            className: 's2-welcome-video',
-          })}
-          <canvas
-            id="s2-lipsync-canvas"
-            class="s2-lipsync-canvas"
-            width="1080"
-            height="1080"
-            aria-hidden="true"
-          ></canvas>
-        </div>
+        ${renderLihoMotionHtml({
+          id: 's2-welcome-video',
+          clip: 'welcome',
+          loop: false,
+          sfx: true,
+          sfxVol: 0.36,
+          className: 's2-welcome-video',
+        })}
       </div>
     </div>
   `;
   activateLihoMotion(container);
 
-  const videoEl = container.querySelector('#s2-welcome-video');
-  const lipCanvas = container.querySelector('#s2-lipsync-canvas');
-  const lipCtx = lipCanvas ? lipCanvas.getContext('2d') : null;
-  let lipRafId = null;
-  let lipData = null;
-  let smoothedOpen = 0;
-
-  loadS2LipSyncData().then((d) => {
-    lipData = d;
-  });
-
-  const tickLipSync = () => {
-    if (!lipCtx || !videoEl || !videoEl.isConnected) return;
-    if (lipData && lipData.frames && lipData.frames.length) {
-      const fps = lipData.fps || 24;
-      const snap = lihoVoice.getStatus();
-      let targetOpen = 0;
-      if (snap.speaking && !snap.paused && snap.lineId === 's2_intro') {
-        const env = (lipData.envelopes && (lipData.envelopes[appState.lang] || lipData.envelopes['zh-TW'])) || [];
-        if (env.length > 0) {
-          const audioEl = lihoVoice.currentAudio;
-          const idx =
-            audioEl && Number.isFinite(audioEl.currentTime)
-              ? Math.floor(audioEl.currentTime * fps)
-              : Math.floor(((snap.progress || 0) / 100) * Math.max(1, env.length - 1));
-          targetOpen = env[Math.min(env.length - 1, Math.max(0, idx))] || 0;
-        }
-      }
-      smoothedOpen = targetOpen > smoothedOpen
-        ? smoothedOpen * 0.25 + targetOpen * 0.75
-        : smoothedOpen * 0.45 + targetOpen * 0.55;
-      if (smoothedOpen < 0.06) smoothedOpen = 0;
-
-      const vIdx = Math.min(
-        lipData.frames.length - 1,
-        Math.max(0, Math.floor((videoEl.currentTime || 0) * fps))
-      );
-      drawLihoMouth2D(lipCtx, lipData.frames[vIdx], smoothedOpen);
-    }
-    lipRafId = requestAnimationFrame(tickLipSync);
-  };
-  lipRafId = requestAnimationFrame(tickLipSync);
-
   let leaving = false;
   const proceed = () => {
     if (leaving) return;
     leaving = true;
-    if (lipRafId) cancelAnimationFrame(lipRafId);
     clearActTimers();
     lihoVoice.stop();
     const wrap = container.querySelector('#welcome-stage');
@@ -320,7 +195,6 @@ export function renderState2Welcome(container) {
   container.querySelector('#welcome-stage').addEventListener('click', proceed);
 
   return () => {
-    if (lipRafId) cancelAnimationFrame(lipRafId);
     clearActTimers();
     lihoVoice.stop();
   };
