@@ -23,6 +23,7 @@ import { lihoVoice } from '../core/liho-voice.js';
 import { startCamera, stopCamera, captureFrameToRam, renderMockVisitorScene } from '../core/media-privacy.js';
 import { drawQrToCanvas } from '../core/qrcode.js';
 import { renderTrack2FooterHtml } from './track2-footer.js';
+import { renderStageBriefing, renderHelpPillHtml, bindHelpPill } from './track2-briefing.js';
 import { renderLihoMotionHtml, activateLihoMotion } from '../components/liho-motion.js';
 
 function loadImage(src) {
@@ -202,12 +203,19 @@ export function renderTrack2Stage4(container, { showToast }) {
   appState.seals.wisdom = true;
   if (appState.score < 300) appState.score = 300;
 
+  if (step === 'confirm' && !(appState.stageBriefed && appState.stageBriefed.s4)) {
+    return renderStageBriefing(container, 's4');
+  }
+
   if (step === 'confirm') {
     const existingPhoto = getActiveVisitorPhoto();
     container.innerHTML = `
       <div class="t2-screen">
         <div class="t2-stage-header">
-          <span class="t2-stage-kicker">${t(lang, 'stage4Kicker')}</span>
+          <div class="t2-stage-kicker-row">
+            <span class="t2-stage-kicker">${t(lang, 'stage4Kicker')}</span>
+            ${renderHelpPillHtml(lang)}
+          </div>
           <h2 class="t2-stage-title">${t(lang, 'stage4Title')}</h2>
           <p class="t2-stage-sub">${t(lang, 'stage4Sub')}</p>
         </div>
@@ -253,6 +261,7 @@ export function renderTrack2Stage4(container, { showToast }) {
 
     const thumbCanvas = container.querySelector('#s4-fallback-thumb');
     if (thumbCanvas) renderMockVisitorScene(thumbCanvas);
+    bindHelpPill(container, 's4');
 
     const videoEl = container.querySelector('#s4-video');
     const mockCanvas = container.querySelector('#s4-mock-canvas');

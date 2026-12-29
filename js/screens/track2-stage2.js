@@ -13,6 +13,7 @@ import { BIANZHONG_BELLS, BIANZHONG_MELODY } from '../core/temple-data.js';
 import { playBronzeBell, playBellSequence } from '../core/audio-engine.js';
 import { lihoVoice } from '../core/liho-voice.js';
 import { renderTrack2FooterHtml } from './track2-footer.js';
+import { renderStageBriefing, renderHelpPillHtml, bindHelpPill } from './track2-briefing.js';
 import { renderLihoMotionHtml, activateLihoMotion } from '../components/liho-motion.js';
 
 function renderBronzeBellSvg(bell) {
@@ -103,6 +104,9 @@ export function renderTrack2Stage2(container) {
   const lang = appState.lang;
   let currentStep = 0;
   let completed = appState.seals.music;
+  if (!completed && !(appState.stageBriefed && appState.stageBriefed.s2)) {
+    return renderStageBriefing(container, 's2');
+  }
   let stopDemo = null;
 
   const topBells = BIANZHONG_BELLS.filter((b) => b.tier === 'top');
@@ -127,7 +131,10 @@ export function renderTrack2Stage2(container) {
   container.innerHTML = `
     <div class="t2-screen">
       <div class="t2-stage-header">
-        <span class="t2-stage-kicker">${t(lang, 'stage2Kicker')}</span>
+        <div class="t2-stage-kicker-row">
+          <span class="t2-stage-kicker">${t(lang, 'stage2Kicker')}</span>
+          ${renderHelpPillHtml(lang)}
+        </div>
         <h2 class="t2-stage-title">${t(lang, 'stage2Title')}</h2>
         <p class="t2-stage-sub">${t(lang, 'stage2Sub')}</p>
       </div>
@@ -285,6 +292,7 @@ export function renderTrack2Stage2(container) {
   };
 
   container.querySelector('#btn-demo-bells').addEventListener('click', runDemo);
+  bindHelpPill(container, 's2');
 
   const replayBtn = container.querySelector('#btn-replay-ensemble');
   if (replayBtn) replayBtn.addEventListener('click', runDemo);

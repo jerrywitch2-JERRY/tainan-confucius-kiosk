@@ -50,6 +50,12 @@ export const appState = {
   stage3PromptIndex: 0,
   stage4Step: 'confirm', // 'confirm' | 'result'
   selectedPhotoSource: 'stage1', // 'stage1' | 'retake'
+  stageBriefed: {
+    s1: false,
+    s2: false,
+    s3: false,
+    s4: false,
+  },
 
   // Zero-Storage RAM Buffer (Never written to disk)
   ramBuffer: {
@@ -156,6 +162,7 @@ export function resetTrack2Progress() {
   appState.stage1Step = 'quiz';
   appState.stage4Step = 'confirm';
   appState.selectedPhotoSource = 'stage1';
+  appState.stageBriefed = { s1: false, s2: false, s3: false, s4: false };
   wipeRamBuffer('track2-reset');
 }
 

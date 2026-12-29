@@ -174,6 +174,30 @@ export const LIHO_SCRIPT = {
     ja: '三献の礼は初献・亜献・終献から成り、最後に禮虎の原型「敔」を鳴らして厳かに結びます。',
     ko: '삼헌례는 초헌·아헌·종헌으로 이어지며, 마지막에 리호의 원형 악기 어(敔)로 장엄히 마칩니다.',
   },
+  t2_s1_brief: {
+    'zh-TW': '歡迎挑戰君子養成記第一關！先回答一題古禮小測驗，再對準螢幕上的禮虎剪影擺出天揖作揖姿勢拍照，就能獲得知禮印喔！',
+    en: 'Welcome to Stage One! Answer a quick etiquette question, then align with my bow silhouette for a photo to earn the Etiquette Seal!',
+    ja: '第一関へようこそ！古礼クイズに答えてから、禮虎のシルエットに合わせて作揖ポーズで撮影すると知礼印をゲットできます！',
+    ko: '첫 번째 관문에 오신 걸 환영해요! 고례 퀴즈를 맞히고 리호 실루엣에 맞춰 읍례 포즈로 촬영하면 지례인을 받을 수 있어요!',
+  },
+  t2_s2_brief: {
+    'zh-TW': '來到第二關青銅編鐘囉！先聽一段示範旋律，再依序敲擊發亮的古鐘演奏八拍雅樂，就能贏得識樂印！',
+    en: 'Welcome to Stage Two, Bronze Bells! Listen to the demo melody, then strike the glowing bells in order to earn the Music Seal!',
+    ja: '第二関は青銅編鐘です！お手本の旋律を聴いて、光る鐘を順番に叩いて雅楽を奏でると識楽印を獲得できます！',
+    ko: '두 번째 관문은 청동 편종이에요! 시범 멜로디를 듣고 빛나는 종을 순서대로 두드려 연주하면 식악인을 얻을 수 있어요!',
+  },
+  t2_s3_brief: {
+    'zh-TW': '第三關是杏壇論語接龍！請看螢幕上的論語上句，直接開口唸出下句，或點選下方正確卡片，就能解鎖明思印喔！',
+    en: 'Stage Three is the Analects Relay! Read the opening phrase aloud to complete the quote, or tap the matching card below to unlock the Wisdom Seal!',
+    ja: '第三関は論語リレーです！上の句に続く言葉を声に出すか、下の正しいカードを選んで明思印を解放しましょう！',
+    ko: '세 번째 관문은 논어 이어말하기예요! 화면의 앞구절에 이어질 문장을 말하거나 아래 정답 카드를 눌러 명사인을 획득하세요!',
+  },
+  t2_s4_brief: {
+    'zh-TW': '恭喜集滿三枚君子印章！最後一關可以沿用剛剛的作揖照或重新自拍，合成你的專屬數位君子御守，掃描二維碼帶回家喔！',
+    en: 'You collected all three Scholar Seals! In this final stage, keep your bow photo or retake one to mint your personal Digital Omamori via QR code!',
+    ja: '三つの印章コンプリートおめでとう！最後は先ほどの写真か再撮影であなただけのデジタル御守を作り、QRコードでお持ち帰りください！',
+    ko: '세 개의 군자 인장을 모두 모으셨어요! 마지막 단계에서 사진으로 나만의 디지털 군자 부적을 만들고 QR 코드로 저장해 보세요!',
+  },
   t2_s1_intro: {
     'zh-TW': '歡迎來到君子修煉第一關！請問在杏壇向夫子請益時，應該行哪一種揖禮呢？',
     en: 'Welcome to Stage 1! When paying respect to Confucius at Apricot Altar, which ancient bow is proper?',

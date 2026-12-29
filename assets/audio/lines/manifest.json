@@ -43,7 +43,11 @@
     "ai_kb_music": "ai_kb_music.m4a",
     "ai_kb_exam": "ai_kb_exam.m4a",
     "ai_kb_privacy": "ai_kb_privacy.m4a",
-    "ai_kb_fallback": "ai_kb_fallback.m4a"
+    "ai_kb_fallback": "ai_kb_fallback.m4a",
+    "t2_s1_brief": "t2_s1_brief.m4a",
+    "t2_s2_brief": "t2_s2_brief.m4a",
+    "t2_s3_brief": "t2_s3_brief.m4a",
+    "t2_s4_brief": "t2_s4_brief.m4a"
   },
   "sources": {
     "t2_s1_award": "OFFICIAL_MP3",
@@ -87,7 +91,11 @@
     "ai_kb_music": "CLONED_NEO_ZIMO",
     "ai_kb_exam": "CLONED_NEO_ZIMO",
     "ai_kb_privacy": "CLONED_NEO_ZIMO",
-    "ai_kb_fallback": "CLONED_NEO_ZIMO"
+    "ai_kb_fallback": "CLONED_NEO_ZIMO",
+    "t2_s1_brief": "CLONED_NEO_ZIMO",
+    "t2_s2_brief": "CLONED_NEO_ZIMO",
+    "t2_s3_brief": "CLONED_NEO_ZIMO",
+    "t2_s4_brief": "CLONED_NEO_ZIMO"
   },
   "filesByLang": {
     "zh-TW": {
@@ -132,7 +140,11 @@
       "ai_kb_music": "ai_kb_music.m4a",
       "ai_kb_exam": "ai_kb_exam.m4a",
       "ai_kb_privacy": "ai_kb_privacy.m4a",
-      "ai_kb_fallback": "ai_kb_fallback.m4a"
+      "ai_kb_fallback": "ai_kb_fallback.m4a",
+      "t2_s1_brief": "t2_s1_brief.m4a",
+      "t2_s2_brief": "t2_s2_brief.m4a",
+      "t2_s3_brief": "t2_s3_brief.m4a",
+      "t2_s4_brief": "t2_s4_brief.m4a"
     },
     "en": {
       "s1_wake": "en/s1_wake.m4a",
@@ -176,7 +188,11 @@
       "ai_kb_music": "en/ai_kb_music.m4a",
       "ai_kb_exam": "en/ai_kb_exam.m4a",
       "ai_kb_privacy": "en/ai_kb_privacy.m4a",
-      "ai_kb_fallback": "en/ai_kb_fallback.m4a"
+      "ai_kb_fallback": "en/ai_kb_fallback.m4a",
+      "t2_s1_brief": "en/t2_s1_brief.m4a",
+      "t2_s2_brief": "en/t2_s2_brief.m4a",
+      "t2_s3_brief": "en/t2_s3_brief.m4a",
+      "t2_s4_brief": "en/t2_s4_brief.m4a"
     },
     "ja": {
       "s1_wake": "ja/s1_wake.m4a",
@@ -220,7 +236,11 @@
       "ai_kb_music": "ja/ai_kb_music.m4a",
       "ai_kb_exam": "ja/ai_kb_exam.m4a",
       "ai_kb_privacy": "ja/ai_kb_privacy.m4a",
-      "ai_kb_fallback": "ja/ai_kb_fallback.m4a"
+      "ai_kb_fallback": "ja/ai_kb_fallback.m4a",
+      "t2_s1_brief": "ja/t2_s1_brief.m4a",
+      "t2_s2_brief": "ja/t2_s2_brief.m4a",
+      "t2_s3_brief": "ja/t2_s3_brief.m4a",
+      "t2_s4_brief": "ja/t2_s4_brief.m4a"
     },
     "ko": {
       "s1_wake": "ko/s1_wake.m4a",
@@ -264,7 +284,11 @@
       "ai_kb_music": "ko/ai_kb_music.m4a",
       "ai_kb_exam": "ko/ai_kb_exam.m4a",
       "ai_kb_privacy": "ko/ai_kb_privacy.m4a",
-      "ai_kb_fallback": "ko/ai_kb_fallback.m4a"
+      "ai_kb_fallback": "ko/ai_kb_fallback.m4a",
+      "t2_s1_brief": "ko/t2_s1_brief.m4a",
+      "t2_s2_brief": "ko/t2_s2_brief.m4a",
+      "t2_s3_brief": "ko/t2_s3_brief.m4a",
+      "t2_s4_brief": "ko/t2_s4_brief.m4a"
     }
   },
   "sourcesByLang": {
@@ -310,7 +334,11 @@
       "ai_kb_music": "CLONED_NEO_ZIMO",
       "ai_kb_exam": "CLONED_NEO_ZIMO",
       "ai_kb_privacy": "CLONED_NEO_ZIMO",
-      "ai_kb_fallback": "CLONED_NEO_ZIMO"
+      "ai_kb_fallback": "CLONED_NEO_ZIMO",
+      "t2_s1_brief": "CLONED_NEO_ZIMO",
+      "t2_s2_brief": "CLONED_NEO_ZIMO",
+      "t2_s3_brief": "CLONED_NEO_ZIMO",
+      "t2_s4_brief": "CLONED_NEO_ZIMO"
     },
     "en": {
       "s1_wake": "CLONED_NEO_ZIMO",
@@ -354,7 +382,11 @@
       "ai_kb_music": "CLONED_NEO_ZIMO",
       "ai_kb_exam": "CLONED_NEO_ZIMO",
       "ai_kb_privacy": "CLONED_NEO_ZIMO",
-      "ai_kb_fallback": "CLONED_NEO_ZIMO"
+      "ai_kb_fallback": "CLONED_NEO_ZIMO",
+      "t2_s1_brief": "CLONED_NEO_ZIMO",
+      "t2_s2_brief": "CLONED_NEO_ZIMO",
+      "t2_s3_brief": "CLONED_NEO_ZIMO",
+      "t2_s4_brief": "CLONED_NEO_ZIMO"
     },
     "ja": {
       "s1_wake": "CLONED_NEO_ZIMO",
@@ -398,7 +430,11 @@
       "ai_kb_music": "CLONED_NEO_ZIMO",
       "ai_kb_exam": "CLONED_NEO_ZIMO",
       "ai_kb_privacy": "CLONED_NEO_ZIMO",
-      "ai_kb_fallback": "CLONED_NEO_ZIMO"
+      "ai_kb_fallback": "CLONED_NEO_ZIMO",
+      "t2_s1_brief": "CLONED_NEO_ZIMO",
+      "t2_s2_brief": "CLONED_NEO_ZIMO",
+      "t2_s3_brief": "CLONED_NEO_ZIMO",
+      "t2_s4_brief": "CLONED_NEO_ZIMO"
     },
     "ko": {
       "s1_wake": "CLONED_NEO_ZIMO",
@@ -442,7 +478,11 @@
       "ai_kb_music": "CLONED_NEO_ZIMO",
       "ai_kb_exam": "CLONED_NEO_ZIMO",
       "ai_kb_privacy": "CLONED_NEO_ZIMO",
-      "ai_kb_fallback": "CLONED_NEO_ZIMO"
+      "ai_kb_fallback": "CLONED_NEO_ZIMO",
+      "t2_s1_brief": "CLONED_NEO_ZIMO",
+      "t2_s2_brief": "CLONED_NEO_ZIMO",
+      "t2_s3_brief": "CLONED_NEO_ZIMO",
+      "t2_s4_brief": "CLONED_NEO_ZIMO"
     }
   }
 }

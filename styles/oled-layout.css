@@ -4095,3 +4095,123 @@ body.bg-mode-pure .liho-motion-video {
   color: #f6ead4;
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
+
+/* ==========================================================================
+   v10.0 Track 2 Li-Ho Stage Mission Briefing & Header Help Pill
+   ========================================================================== */
+.t2-stage-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  margin-bottom: 0.2cqh;
+}
+
+.t2-help-pill {
+  padding: 0.28cqh 2cqw;
+  border-radius: 999px;
+  background: rgba(229, 185, 92, 0.14);
+  border: 1px solid rgba(229, 185, 92, 0.55);
+  color: #ffe8a3;
+  font-family: var(--font-ui);
+  font-size: 2cqw;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 150ms var(--ease-scholar), background 180ms;
+}
+
+.t2-help-pill:hover {
+  transform: scale(1.04);
+  background: rgba(229, 185, 92, 0.28);
+}
+
+.t2-briefing-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqh;
+  padding: 1cqh 1cqw 2cqh;
+  animation: fadeUpSoft 420ms var(--ease-scholar) forwards;
+}
+
+.t2-briefing-liho-wrap {
+  width: 56cqw;
+  height: 29cqh;
+  display: grid;
+  place-items: center;
+  mix-blend-mode: lighten;
+}
+
+.t2-briefing-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.t2-briefing-card {
+  width: 100%;
+  padding: 2.2cqh 3.4cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqh;
+}
+
+.t2-briefing-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.t2-briefing-badge {
+  font-family: var(--font-ui);
+  font-size: 2.2cqw;
+  font-weight: 700;
+  color: var(--color-ritual-gold);
+  letter-spacing: 0.08em;
+}
+
+.t2-briefing-copy {
+  font-family: var(--font-ui);
+  font-size: 3cqw;
+  line-height: 1.55;
+  color: #fff8eb;
+  text-align: left;
+}
+
+.t2-briefing-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.1cqw;
+  padding-top: 0.4cqh;
+}
+
+.t2-briefing-step {
+  padding: 0.55cqh 2.1cqw;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(229, 185, 92, 0.42);
+  color: #f6ead4;
+  font-family: var(--font-ui);
+  font-size: 2.2cqw;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.t2-briefing-arrow {
+  color: var(--color-ritual-gold);
+  font-weight: 700;
+  font-size: 2.4cqw;
+}
+
+.t2-briefing-start-btn {
+  width: 78%;
+  padding: 1.85cqh 4cqw;
+  font-size: 3.5cqw;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 26px rgba(229, 185, 92, 0.35);
+}

@@ -12,12 +12,16 @@ import { playBronzeBell, playWoodenYuStrike } from '../core/audio-engine.js';
 import { lihoVoice } from '../core/liho-voice.js';
 import { startVoiceRecognition } from '../core/media-privacy.js';
 import { renderTrack2FooterHtml } from './track2-footer.js';
+import { renderStageBriefing, renderHelpPillHtml, bindHelpPill } from './track2-briefing.js';
 import { renderLihoMotionHtml, activateLihoMotion, switchLihoMotion } from '../components/liho-motion.js';
 
 export function renderTrack2Stage3(container, { showToast }) {
   const lang = appState.lang;
   const item = ANALECTS_BANK[appState.stage3PromptIndex % ANALECTS_BANK.length];
   let solved = appState.seals.wisdom;
+  if (!solved && !(appState.stageBriefed && appState.stageBriefed.s3)) {
+    return renderStageBriefing(container, 's3');
+  }
   let fallbackTriggered = appState.simHighNoise;
   let fallbackCountdown = 8;
   let fallbackTimer = null;
@@ -31,7 +35,10 @@ export function renderTrack2Stage3(container, { showToast }) {
   container.innerHTML = `
     <div class="t2-screen">
       <div class="t2-stage-header">
-        <span class="t2-stage-kicker">${t(lang, 'stage3Kicker')}</span>
+        <div class="t2-stage-kicker-row">
+          <span class="t2-stage-kicker">${t(lang, 'stage3Kicker')}</span>
+          ${renderHelpPillHtml(lang)}
+        </div>
         <h2 class="t2-stage-title">${t(lang, 'stage3Title')}</h2>
         <p class="t2-stage-sub">${t(lang, 'stage3Sub')}</p>
       </div>
@@ -125,6 +132,7 @@ export function renderTrack2Stage3(container, { showToast }) {
   `;
 
   activateLihoMotion(container);
+  bindHelpPill(container, 's3');
   const s3QuizLiho = container.querySelector('#s3-quiz-liho');
   let s3ResetTimer = null;
 

@@ -12,6 +12,7 @@ import { playBronzeBell, playWoodenYuStrike } from '../core/audio-engine.js';
 import { lihoVoice } from '../core/liho-voice.js';
 import { startCamera, stopCamera, captureFrameToRam, renderMockVisitorScene } from '../core/media-privacy.js';
 import { renderTrack2FooterHtml } from './track2-footer.js';
+import { renderStageBriefing, renderHelpPillHtml, bindHelpPill } from './track2-briefing.js';
 import { renderLihoMotionHtml, activateLihoMotion, switchLihoMotion } from '../components/liho-motion.js';
 
 function buildTianyiSilhouetteSvg() {
@@ -39,6 +40,9 @@ function buildTianyiSilhouetteSvg() {
 export function renderTrack2Stage1(container, { showToast }) {
   const lang = appState.lang;
   const step = appState.stage1Step || 'quiz';
+  if (step === 'quiz' && !appState.seals.etiquette && !(appState.stageBriefed && appState.stageBriefed.s1)) {
+    return renderStageBriefing(container, 's1');
+  }
   let countdownTimer = null;
 
   const cleanup = () => {
@@ -50,7 +54,10 @@ export function renderTrack2Stage1(container, { showToast }) {
     container.innerHTML = `
       <div class="t2-screen">
         <div class="t2-stage-header">
-          <span class="t2-stage-kicker">${t(lang, 'stage1Kicker')}</span>
+          <div class="t2-stage-kicker-row">
+            <span class="t2-stage-kicker">${t(lang, 'stage1Kicker')}</span>
+            ${renderHelpPillHtml(lang)}
+          </div>
           <h2 class="t2-stage-title">${t(lang, 'stage1Title')}</h2>
           <p class="t2-stage-sub">${t(lang, 'stage1Sub')}</p>
         </div>
@@ -88,6 +95,7 @@ export function renderTrack2Stage1(container, { showToast }) {
     `;
 
     activateLihoMotion(container);
+    bindHelpPill(container, 's1');
     const quizLiho = container.querySelector('#s1-quiz-liho');
     let resetQuizTimer = null;
 
