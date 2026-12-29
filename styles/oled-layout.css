@@ -2277,6 +2277,67 @@ body.bg-mode-dacheng .backdrop-dacheng {
   pointer-events: none;
 }
 
+/* Classical Vertical Calligraphy Colophon (《論語・學而》 + Vermilion Scholar Seal) */
+.cal-colophon {
+  position: absolute;
+  left: 17.5cqw;
+  top: 63.5cqh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1cqh;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.calligraphy-art-wrap.writing .cal-colophon {
+  animation: colophonFadeIn 720ms var(--ease-scholar) 2520ms forwards;
+}
+
+.cal-colophon-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-display);
+  font-size: 2.95cqw;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: rgba(242, 224, 186, 0.86);
+  text-shadow: 0 0 14px rgba(229, 185, 92, 0.26);
+  line-height: 1;
+}
+
+.cal-colophon-seal {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  width: 4cqw;
+  height: 5.4cqw;
+  display: grid;
+  place-items: center;
+  border: 1.4px solid rgba(200, 16, 46, 0.88);
+  border-radius: 0.5cqw;
+  background: rgba(200, 16, 46, 0.16);
+  color: rgba(236, 56, 78, 0.96);
+  font-family: var(--font-display);
+  font-size: 1.75cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  box-shadow: 0 0 12px rgba(200, 16, 46, 0.3);
+}
+
+@keyframes colophonFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* State 2: Official Li-Ho Welcome (02-liho-welcome.jpg) */
 .welcome-art-wrap {
   position: relative;

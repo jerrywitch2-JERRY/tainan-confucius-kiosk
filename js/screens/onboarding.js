@@ -75,6 +75,11 @@ export function renderState1Calligraphy(container) {
         class="cal-col-img cal-col-left"
       />
       <span class="brush-tip brush-tip-left" aria-hidden="true"></span>
+
+      <aside class="cal-colophon" aria-label="出處落款：論語學而">
+        <span class="cal-colophon-text">《論語・學而》</span>
+        <span class="cal-colophon-seal" aria-hidden="true">首學</span>
+      </aside>
     </div>
   `;
 
