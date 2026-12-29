@@ -3607,7 +3607,7 @@ body.bg-mode-pure .liho-motion-video {
   mix-blend-mode: lighten;
 }
 
-/* Onboarding State 2 Welcome Video (Full-stage centered transparent floating) */
+/* Onboarding State 2 Welcome Video + Zero-Distortion 2D Lip-Sync Box (Exact 1:1 registration!) */
 .s2-welcome-motion-stage {
   position: absolute;
   inset: 0;
@@ -3619,9 +3619,27 @@ body.bg-mode-pure .liho-motion-video {
   animation: scaleFadeIn 500ms var(--ease-scholar) forwards;
 }
 
+.s2-welcome-box {
+  position: relative;
+  width: min(92cqw, 52cqh);
+  aspect-ratio: 1 / 1;
+}
+
 .s2-welcome-video {
-  width: 92cqw;
-  max-height: 52cqh;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: normal !important;
+}
+
+.s2-lipsync-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
 }
 
 /* State 3 & State 4 Top Mascot Waving Video (Dead-Center via left/right/margin, immune to transform animations!) */
